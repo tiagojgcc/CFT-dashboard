@@ -2,6 +2,83 @@
   "nota": "Jornal do CFT. Ficheiro PÚBLICO (repositório público): nunca nomes, contactos, emails nem valores de famílias. Os números de inscrições e pagamentos são calculados no Dashboard, não vêm daqui.",
   "edicoes": [
     {
+      "data": "2026-11-29",
+      "numero": 3,
+      "manchete": "Domingo calmo antes do segundo post",
+      "lead": "Hoje não foi possível ler a lista de inscrições nem a Meta, por isso os números de ontem não foram confirmados. O próximo post sai terça, 1 de dezembro, às 21:00.",
+      "noticias": [
+        {
+          "titulo": "Inscrições por confirmar hoje",
+          "texto": "A contagem da lista de inscrições não foi feita esta manhã, porque o browser usado para a ler não estava ligado. A última contagem confirmada foi de duas inscrições, ontem. A faixa de cima do Dashboard mostra o número atualizado.",
+          "link": "inscricoes"
+        },
+        {
+          "titulo": "Redes sem verificação",
+          "texto": "Não foi possível confirmar na Meta o que saiu ontem nem o que está agendado. Pelo calendário, o segundo post está marcado para terça, 1 de dezembro, às 21:00, no Facebook e no Instagram.",
+          "link": "comunicacao"
+        }
+      ],
+      "sugestao": {
+        "titulo": "Uma mensagem pessoal a cada família já inscrita",
+        "texto": "Escrever duas ou três linhas a cada família que já se inscreveu: obrigado pela confiança, a confirmação chegou bem, e um contacto direto para qualquer dúvida até julho. Com poucas inscrições ainda, cabe em poucos minutos e é o melhor momento para o fazer.",
+        "quem": "Miguel",
+        "tempo": "10 minutos",
+        "porque": "em 2026, 36% das inscrições vieram por indicação de um colega e «sentir-me informado» foi o ponto mais fraco do questionário (3,9 em 5). Quem se sente bem acompanhado desde o primeiro dia fala do CFT a outras famílias.",
+        "link": "comunicacao"
+      },
+      "pendentes": [
+        {
+          "titulo": "Nova apólice de seguro para julho",
+          "texto": "A de 2026 só cobria 4 dias e 37 pessoas. Para 2027 é preciso cobrir de 11 a 24 de julho e cerca de 120 atletas, incluindo as noites e os dias de chegada e partida. Falta a resposta da mediadora sobre a franquia de 50 €.",
+          "quem": "Tiago"
+        },
+        {
+          "titulo": "Regulamento formal à espera de advogado",
+          "texto": "A versão nova está pronta, mas só se publica depois da ata e dos estatutos finais e de uma revisão jurídica. Até lá vale o regulamento atual.",
+          "quem": "Tiago"
+        }
+      ],
+      "decidido": [],
+      "julho": [
+        {
+          "area": "Datas e pavilhão",
+          "estado": "ok",
+          "nota": "11–17 e 18–24 de julho, confirmados pelo Miguel."
+        },
+        {
+          "area": "Seguro",
+          "estado": "pend",
+          "nota": "Nova apólice para 2 semanas e cerca de 120 atletas."
+        },
+        {
+          "area": "Alojamento",
+          "estado": "conf",
+          "nota": "Capacidade das duas semanas e quartos por idade e género."
+        },
+        {
+          "area": "Refeições",
+          "estado": "conf",
+          "nota": "O fornecedor vai precisar da lista de alergias e dietas."
+        },
+        {
+          "area": "Chegada e partida",
+          "estado": "conf",
+          "nota": "Ponto e hora para as famílias."
+        },
+        {
+          "area": "Regulamento",
+          "estado": "ok",
+          "rotulo": "Em vigor (v1)",
+          "nota": "Versão formal à espera de revisão jurídica."
+        }
+      ],
+      "fora": [
+        {
+          "texto": "Sem novidades reais encontradas hoje. Continuamos sem ver outro campo residencial de basquetebol no Norte com inscrições abertas para 2027."
+        }
+      ]
+    },
+    {
       "data": "2026-11-28",
       "numero": 2,
       "manchete": "Primeira noite nas redes e já são duas inscrições",
