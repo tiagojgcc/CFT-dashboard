@@ -2,6 +2,88 @@
   "nota": "Jornal do CFT. Ficheiro PÚBLICO (repositório público): nunca nomes, contactos, emails nem valores de famílias. Os números de inscrições e pagamentos são calculados no Dashboard, não vêm daqui.",
   "edicoes": [
     {
+      "data": "2026-12-01",
+      "numero": 5,
+      "manchete": "Segundo post sai hoje às 21:00",
+      "lead": "Pelo calendário, o segundo post do CFT sai esta terça às 21:00, no Facebook e no Instagram. Faltam 23 dias para acabar o preço de Natal.",
+      "noticias": [
+        {
+          "titulo": "Inscrições por confirmar hoje",
+          "texto": "A lista de inscrições não foi lida esta manhã, porque o browser usado para a contar não estava ligado. É o quarto dia seguido sem contagem; a última confirmada continua a ser a de sábado, com duas inscrições. A faixa de cima do Dashboard mostra o número atualizado.",
+          "link": "inscricoes"
+        },
+        {
+          "titulo": "Segundo post hoje às 21:00",
+          "texto": "O segundo post está no calendário para hoje às 21:00, nas duas redes. O agendamento não foi confirmado hoje na Meta. Seguem-se posts a 4, 8, 12, 15 e 18 de dezembro e uma story com ligação para a inscrição a 10 de dezembro.",
+          "link": "comunicacao"
+        },
+        {
+          "titulo": "Faltam 23 dias para o preço de Natal",
+          "texto": "Até 24 de dezembro a semana custa 350 € (315 € com desconto). A partir de 25 de dezembro passa a 375 € (335 € com desconto). Quem se inscreve até ao Natal recebe o postal no email de confirmação.",
+          "link": "inscricoes"
+        }
+      ],
+      "sugestao": {
+        "titulo": "Enviar a mensagem de WhatsApp aos treinadores",
+        "texto": "Se ainda não saiu, enviar aos treinadores dos clubes a mensagem de WhatsApp que já está escrita, com o link da inscrição e o preço de Natal até 24 de dezembro. Se já saiu, responder a quem tenha feito perguntas.",
+        "quem": "Miguel",
+        "tempo": "10 minutos",
+        "porque": "em 2026, 38% das inscrições chegaram por indicação do treinador. As famílias confiam no treinador do filho, e sabê-lo agora dá-lhes tempo para aproveitar o preço de Natal (menos 25 € por semana).",
+        "link": "comunicacao"
+      },
+      "pendentes": [
+        {
+          "titulo": "Nova apólice de seguro para julho",
+          "texto": "A de 2026 só cobria 4 dias e 37 pessoas. Para 2027 é preciso cobrir de 11 a 24 de julho e cerca de 120 atletas, incluindo as noites e os dias de chegada e partida. Falta a resposta da mediadora sobre a franquia de 50 €.",
+          "quem": "Tiago"
+        },
+        {
+          "titulo": "Regulamento formal à espera de advogado",
+          "texto": "A versão nova está pronta, mas só se publica depois da ata e dos estatutos finais e de uma revisão jurídica. Até lá vale o regulamento atual.",
+          "quem": "Tiago"
+        }
+      ],
+      "decidido": [],
+      "julho": [
+        {
+          "area": "Datas e pavilhão",
+          "estado": "ok",
+          "nota": "11–17 e 18–24 de julho, confirmados pelo Miguel."
+        },
+        {
+          "area": "Seguro",
+          "estado": "pend",
+          "nota": "Nova apólice para 2 semanas e cerca de 120 atletas."
+        },
+        {
+          "area": "Alojamento",
+          "estado": "conf",
+          "nota": "Capacidade das duas semanas e quartos por idade e género."
+        },
+        {
+          "area": "Refeições",
+          "estado": "conf",
+          "nota": "O fornecedor vai precisar da lista de alergias e dietas."
+        },
+        {
+          "area": "Chegada e partida",
+          "estado": "conf",
+          "nota": "Ponto e hora para as famílias."
+        },
+        {
+          "area": "Regulamento",
+          "estado": "ok",
+          "rotulo": "Em vigor (v1)",
+          "nota": "Versão formal à espera de revisão jurídica."
+        }
+      ],
+      "fora": [
+        {
+          "texto": "Sem novidades reais encontradas hoje. A pesquisa não mostrou outro campo residencial de basquetebol em Portugal com inscrições abertas para 2027."
+        }
+      ]
+    },
+    {
       "data": "2026-11-30",
       "numero": 4,
       "manchete": "Amanhã sai o segundo post",
