@@ -2,6 +2,88 @@
   "nota": "Jornal do CFT. Ficheiro PÚBLICO (repositório público): nunca nomes, contactos, emails nem valores de famílias. Os números de inscrições e pagamentos são calculados no Dashboard, não vêm daqui.",
   "edicoes": [
     {
+      "data": "2026-12-03",
+      "numero": 7,
+      "manchete": "Terceiro post sai amanhã às 21:00",
+      "lead": "Pelo calendário, o terceiro post do CFT sai esta sexta, 4 de dezembro, às 21:00. Faltam 21 dias para acabar o preço de Natal de 350 €.",
+      "noticias": [
+        {
+          "titulo": "Inscrições por confirmar hoje",
+          "texto": "A lista de inscrições não foi lida esta manhã, porque o browser usado para a contar não estava ligado. É o sexto dia seguido sem contagem; a última confirmada continua a ser a de sábado, com duas inscrições. A faixa de cima do Dashboard mostra o número atualizado.",
+          "link": "inscricoes"
+        },
+        {
+          "titulo": "Terceiro post marcado para sexta",
+          "texto": "O próximo post está agendado para amanhã, 4 de dezembro, às 21:00, no Facebook e no Instagram. A seguir vêm o post de 8 de dezembro e a story com ligação para a inscrição a 10 de dezembro. A publicação de ontem e os agendamentos não foram confirmados hoje na Meta.",
+          "link": "comunicacao"
+        },
+        {
+          "titulo": "Ficha de inscrição pergunta pelas alergias",
+          "texto": "A página de inscrição pede quatro dados de saúde: alergias alimentares, alergias a medicamentos, medicação regular e doenças, cada um com um campo para explicar. Estas respostas vão alimentar a lista que o fornecedor de refeições e os treinadores vão precisar em julho.",
+          "link": "inscricoes"
+        }
+      ],
+      "sugestao": {
+        "titulo": "Confirmar com as famílias as alergias alimentares indicadas",
+        "texto": "Abrir as inscrições já feitas no Dashboard e, em cada uma que indique alergia alimentar ou medicação, ver se a explicação chega para a cozinha e para os treinadores. Se estiver vaga (por exemplo, só «frutos secos»), escrever à família a pedir o pormenor: que alimentos, que reação e o que fazer.",
+        "quem": "Miguel",
+        "tempo": "10 minutos",
+        "porque": "é a informação que mais pesa na segurança dos atletas e na confiança dos pais. Fazer agora, com poucas inscrições, cria o hábito antes de chegarem as dezenas de 2026 (cerca de 72 atletas).",
+        "link": "inscricoes"
+      },
+      "pendentes": [
+        {
+          "titulo": "Nova apólice de seguro para julho",
+          "texto": "A de 2026 só cobria 4 dias e 37 pessoas. Para 2027 é preciso cobrir de 11 a 24 de julho e cerca de 120 atletas, incluindo as noites e os dias de chegada e partida. Falta a resposta da mediadora sobre a franquia de 50 €.",
+          "quem": "Tiago"
+        },
+        {
+          "titulo": "Regulamento formal à espera de advogado",
+          "texto": "A versão nova está pronta, mas só se publica depois da ata e dos estatutos finais e de uma revisão jurídica. Até lá vale o regulamento atual.",
+          "quem": "Tiago"
+        }
+      ],
+      "decidido": [],
+      "julho": [
+        {
+          "area": "Datas e pavilhão",
+          "estado": "ok",
+          "nota": "11–17 e 18–24 de julho, confirmados pelo Miguel."
+        },
+        {
+          "area": "Seguro",
+          "estado": "pend",
+          "nota": "Nova apólice para 2 semanas e cerca de 120 atletas."
+        },
+        {
+          "area": "Alojamento",
+          "estado": "conf",
+          "nota": "Capacidade das duas semanas e quartos por idade e género."
+        },
+        {
+          "area": "Refeições",
+          "estado": "conf",
+          "nota": "O fornecedor vai precisar da lista de alergias e dietas."
+        },
+        {
+          "area": "Chegada e partida",
+          "estado": "conf",
+          "nota": "Ponto e hora para as famílias."
+        },
+        {
+          "area": "Regulamento",
+          "estado": "ok",
+          "rotulo": "Em vigor (v1)",
+          "nota": "Versão formal à espera de revisão jurídica."
+        }
+      ],
+      "fora": [
+        {
+          "texto": "Sem novidades reais encontradas hoje. A pesquisa não mostrou outro campo residencial de basquetebol em Portugal com inscrições abertas para 2027."
+        }
+      ]
+    },
+    {
       "data": "2026-12-02",
       "numero": 6,
       "manchete": "Próximo post sai sexta às 21:00",
