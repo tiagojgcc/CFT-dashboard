@@ -2,6 +2,93 @@
   "nota": "Jornal do CFT. Ficheiro PÚBLICO (repositório público): nunca nomes, contactos, emails nem valores de famílias. Os números de inscrições e pagamentos são calculados no Dashboard, não vêm daqui.",
   "edicoes": [
     {
+      "data": "2026-12-10",
+      "numero": 14,
+      "manchete": "Hoje às 21:00 sai a story com ligação para a inscrição",
+      "lead": "Esta noite sai a segunda story com ligação direta para a página de inscrição, e no sábado o quinto post. Faltam 14 dias para acabar o preço de Natal de 350 € (315 € com desconto).",
+      "noticias": [
+        {
+          "titulo": "Inscrições por confirmar hoje",
+          "texto": "A lista de inscrições não foi lida esta manhã, porque o browser usado para a contar não estava ligado. É o 13.º dia seguido sem contagem; a última confirmada continua a ser a de 28 de novembro, com duas inscrições. A faixa de cima do Dashboard mostra o número atualizado.",
+          "link": "inscricoes"
+        },
+        {
+          "titulo": "Story desta noite e post de sábado",
+          "texto": "Pelo calendário, a story com ligação para a inscrição sai hoje, quinta, às 21:00, e o quinto post no sábado, dia 12, também às 21:00. Depois seguem-se o post de terça, dia 15, e as stories de 21 e 24 de dezembro a lembrar o fim do preço de Natal. Os agendamentos não foram confirmados hoje na Meta.",
+          "link": "comunicacao"
+        },
+        {
+          "titulo": "Tiago regressa no domingo",
+          "texto": "As férias do Tiago terminam a 13 de dezembro, daqui a três dias. Até lá, o Miguel continua a gerir sozinho; os pontos que dependem do Tiago continuam na lista de pendentes abaixo, sem mudanças desde ontem.",
+          "link": "plano"
+        }
+      ],
+      "sugestao": {
+        "titulo": "Juntar as perguntas mais feitas e as respostas",
+        "texto": "Ver no geral@ as perguntas que as famílias fizeram em 2026 e nestas semanas, escolher as cinco que mais se repetem (por exemplo horários, o que levar, pagamentos) e escrever para cada uma uma resposta de duas linhas. Guardar no Plano, para que qualquer um dos dois responda igual e depressa.",
+        "quem": "Miguel",
+        "tempo": "20 minutos",
+        "porque": "a story de hoje vai trazer famílias novas com as mesmas dúvidas; respostas iguais e rápidas evitam confusão. No questionário de 2026, «sentir-me informado» foi o ponto mais fraco (3,9/5).",
+        "link": "comunicacao"
+      },
+      "pendentes": [
+        {
+          "titulo": "Corrigir a frase da página inicial do site",
+          "texto": "Trocar «as inscrições abrem a 27 de novembro» por um texto de inscrições abertas. Os créditos do site já renovaram.",
+          "quem": "Tiago"
+        },
+        {
+          "titulo": "Nova apólice de seguro para julho",
+          "texto": "A de 2026 só cobria 4 dias e 37 pessoas. Para 2027 é preciso cobrir de 11 a 24 de julho e cerca de 120 atletas, incluindo as noites e os dias de chegada e partida. Falta a resposta da mediadora sobre a franquia de 50 €.",
+          "quem": "Tiago"
+        },
+        {
+          "titulo": "Regulamento formal à espera de advogado",
+          "texto": "A versão nova está pronta, mas só se publica depois da ata e dos estatutos finais e de uma revisão jurídica. Até lá vale o regulamento atual.",
+          "quem": "Tiago"
+        }
+      ],
+      "decidido": [],
+      "julho": [
+        {
+          "area": "Datas e pavilhão",
+          "estado": "ok",
+          "nota": "11–17 e 18–24 de julho, confirmados pelo Miguel."
+        },
+        {
+          "area": "Seguro",
+          "estado": "pend",
+          "nota": "Nova apólice para 2 semanas e cerca de 120 atletas."
+        },
+        {
+          "area": "Alojamento",
+          "estado": "conf",
+          "nota": "Capacidade das duas semanas e quartos por idade e género."
+        },
+        {
+          "area": "Refeições",
+          "estado": "conf",
+          "nota": "O fornecedor vai precisar da lista de alergias e dietas."
+        },
+        {
+          "area": "Chegada e partida",
+          "estado": "conf",
+          "nota": "Ponto e hora para as famílias."
+        },
+        {
+          "area": "Regulamento",
+          "estado": "ok",
+          "rotulo": "Em vigor (v1)",
+          "nota": "Versão formal à espera de revisão jurídica."
+        }
+      ],
+      "fora": [
+        {
+          "texto": "Sem novidades reais encontradas hoje. A pesquisa não mostrou outro campo residencial de basquetebol em Portugal com inscrições abertas para 2027."
+        }
+      ]
+    },
+    {
       "data": "2026-12-09",
       "numero": 13,
       "manchete": "Amanhã sai a story com ligação para a inscrição",
