@@ -2,6 +2,93 @@
   "nota": "Jornal do CFT. Ficheiro PÚBLICO (repositório público): nunca nomes, contactos, emails nem valores de famílias. Os números de inscrições e pagamentos são calculados no Dashboard, não vêm daqui.",
   "edicoes": [
     {
+      "data": "2026-12-14",
+      "numero": 18,
+      "manchete": "Duas inscrições, dez dias para o preço de Natal",
+      "lead": "A lista de inscrições voltou a ser lida esta manhã: continuam duas, ambas de 27 de novembro. O preço de 350 € (315 € com desconto) vale até dia 24.",
+      "noticias": [
+        {
+          "titulo": "Inscrições contadas outra vez",
+          "texto": "Pela primeira vez desde 28 de novembro, a lista foi lida diretamente, sem precisar do browser. Há duas inscrições, ambas na semana 2 e feitas a 27 de novembro, e as duas famílias receberam o email de confirmação. Não entrou nenhuma inscrição nova nos últimos 17 dias, o que dá peso ao fim do preço de Natal como argumento nas próximas publicações.",
+          "link": "inscricoes"
+        },
+        {
+          "titulo": "Post amanhã e agendamento de janeiro hoje",
+          "texto": "O próximo post sai amanhã, terça, às 21:00, e o seguinte na sexta, dia 18; não foi possível confirmar hoje na Meta o que saiu no fim de semana. Esta noite a tarefa semanal tenta agendar os posts de janeiro, mas só o consegue com o browser do Tiago ligado. Se não estiver, os posts de janeiro ficam por agendar.",
+          "link": "comunicacao"
+        },
+        {
+          "titulo": "Primeira semana de trabalho a dois",
+          "texto": "Com o Tiago de volta, há três pontos à espera dele: a frase da página inicial do site, a nova apólice de seguro e o regulamento formal. A proposta de chegada e partida, as datas importantes e o dia típico no campo, sugeridos nos últimos dias, ficam para rever a dois.",
+          "link": "plano"
+        }
+      ],
+      "sugestao": {
+        "titulo": "Decidir como as famílias recebem notícias durante a semana do campo",
+        "texto": "Combinar numa nota do Plano, em poucas linhas, o que as famílias recebem enquanto os filhos estão no campo: se há fotos ou um resumo por dia, por onde chegam, a que horas, e a quem ligar numa urgência. Assim, a resposta é a mesma quando um pai pergunta, e pode entrar no regulamento e no email de julho.",
+        "quem": "Tiago e Miguel",
+        "tempo": "20 minutos",
+        "porque": "no questionário de 2026, «sentir-me informado» foi o ponto mais fraco (3,9/5), e a semana em que os filhos estão fora é quando os pais mais procuram notícias.",
+        "link": "plano"
+      },
+      "pendentes": [
+        {
+          "titulo": "Corrigir a frase da página inicial do site",
+          "texto": "Trocar «as inscrições abrem a 27 de novembro» por um texto de inscrições abertas. Os créditos do site já renovaram.",
+          "quem": "Tiago"
+        },
+        {
+          "titulo": "Nova apólice de seguro para julho",
+          "texto": "A de 2026 só cobria 4 dias e 37 pessoas. Para 2027 é preciso cobrir de 11 a 24 de julho e cerca de 120 atletas, incluindo as noites e os dias de chegada e partida. Falta a resposta da mediadora sobre a franquia de 50 €.",
+          "quem": "Tiago"
+        },
+        {
+          "titulo": "Regulamento formal à espera de advogado",
+          "texto": "A versão nova está pronta, mas só se publica depois da ata e dos estatutos finais e de uma revisão jurídica. Até lá vale o regulamento atual.",
+          "quem": "Tiago"
+        }
+      ],
+      "decidido": [],
+      "julho": [
+        {
+          "area": "Datas e pavilhão",
+          "estado": "ok",
+          "nota": "11–17 e 18–24 de julho, confirmados pelo Miguel."
+        },
+        {
+          "area": "Seguro",
+          "estado": "pend",
+          "nota": "Nova apólice para 2 semanas e cerca de 120 atletas."
+        },
+        {
+          "area": "Alojamento",
+          "estado": "conf",
+          "nota": "Capacidade das duas semanas e quartos por idade e género."
+        },
+        {
+          "area": "Refeições",
+          "estado": "conf",
+          "nota": "O fornecedor vai precisar da lista de alergias e dietas."
+        },
+        {
+          "area": "Chegada e partida",
+          "estado": "conf",
+          "nota": "Ponto e hora para as famílias."
+        },
+        {
+          "area": "Regulamento",
+          "estado": "ok",
+          "rotulo": "Em vigor (v1)",
+          "nota": "Versão formal à espera de revisão jurídica."
+        }
+      ],
+      "fora": [
+        {
+          "texto": "Sem novidades reais encontradas hoje. A pesquisa não mostrou outro campo residencial de basquetebol em Portugal com inscrições abertas para 2027."
+        }
+      ]
+    },
+    {
       "data": "2026-12-13",
       "numero": 17,
       "manchete": "O Tiago volta hoje; faltam 11 dias para o preço de Natal",
