@@ -20,15 +20,16 @@
   .main { padding: 28px 16px 80px; }
   nav.toc { display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 14px 0 22px; border-bottom: 1px solid var(--beige-mid); font-size: 14px; }
   section { padding-top: 26px; scroll-margin-top: 70px; }
-  h2 { font-family: var(--font-display); font-weight: 400; font-size: 32px; line-height: 1; margin: 0 0 10px; }
-  h2 span { color: var(--green-dark); }
-  ol, ul { padding-left: 22px; margin: 0; display: grid; gap: 6px; }
+  h2 { font-family: var(--font-display); font-weight: 400; font-size: 30px; line-height: 1.05; margin: 0 0 10px; }
+  h2 span { color: var(--green-dark); display: block; font-family: var(--font-condensed); font-weight: 700; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 4px; }
+  ol, ul { padding-left: 24px; margin: 0; display: grid; gap: 6px; }
+  ol ol, ol ul { margin-top: 6px; }
+  ol.al { list-style: lower-alpha; }
   table { border-collapse: collapse; width: 100%; font-size: 15px; margin: 6px 0 12px; }
   th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--beige-mid); }
   th { font-family: var(--font-condensed); letter-spacing: .08em; text-transform: uppercase; font-size: 13px; color: var(--mid-gray); }
-  .note { background: var(--off-white); border-left: 4px solid var(--green-bright); padding: 12px 14px; border-radius: 4px; font-size: 15px; margin-top: 10px; }
   footer { margin-top: 40px; font-size: 14px; color: var(--mid-gray); }
-  @media print { .top, nav.toc { display: none; } .hero { background: none; color: #000; padding: 0; } h1 { color: #000; } }
+  @media print { .top, nav.toc { display: none; } .hero { background: none; color: #000; padding: 0; } h1 { color: #000; } .hero p { color: #000; } }
 </style>
 </head>
 <body>
@@ -36,130 +37,169 @@
   <a href="/"><img src="assets/logo_CFT.png" alt="CFT – Campo de Formação Técnica"></a>
   <a href="inscricao.html">Inscrição →</a>
 </header>
-<section class="hero" style="padding-top:40px"><div class="hero-in">
-  <div class="eyebrow">5ª edição · Julho 2027 · Ponte da Barca</div>
+<section class="hero"><div class="hero-in">
+  <div class="eyebrow">5.ª edição · Julho 2027 · Ponte da Barca</div>
   <h1>Regulamento</h1>
-  <p>Regras do Campo de Formação Técnica 2027. Ao fazer a inscrição, o encarregado de educação declara que leu e aceita este regulamento.</p>
-  <p style="margin-top:8px;font-size:14px">Versão 1 · 20 de novembro de 2026</p>
+  <p>Regulamento do Campo de Formação Técnica 2027. A submissão da inscrição implica a leitura e a aceitação integral do presente Regulamento pelo Encarregado de Educação.</p>
+  <p style="margin-top:8px;font-size:14px">Versão 2 · 14 de dezembro de 2026</p>
 </div></section>
 
 <main class="main">
   <nav class="toc">
-    <a href="#r1">1. Organização</a><a href="#r2">2. Datas e vagas</a><a href="#r3">3. Inscrição</a><a href="#r4">4. Preços</a><a href="#r5">5. Pagamento</a><a href="#r6">6. Descontos</a><a href="#r7">7. Desistências</a><a href="#r8">8. Saúde e seguro</a><a href="#r9">9. Funcionamento</a><a href="#r10">10. Comportamento</a><a href="#r11">11. Imagens</a><a href="#r12">12. Dados pessoais</a><a href="#r13">13. Outros</a>
+    <a href="#a1">1.º Objeto</a><a href="#a2">2.º Organização</a><a href="#a3">3.º Definições</a><a href="#a4">4.º Datas e vagas</a><a href="#a5">5.º Inscrição</a><a href="#a6">6.º Preço</a><a href="#a7">7.º Pagamento</a><a href="#a8">8.º Descontos</a><a href="#a9">9.º Desistência</a><a href="#a10">10.º Saúde</a><a href="#a11">11.º Seguro</a><a href="#a12">12.º Funcionamento</a><a href="#a13">13.º Conduta</a><a href="#a14">14.º Responsabilidade</a><a href="#a15">15.º Imagens</a><a href="#a16">16.º Dados pessoais</a><a href="#a17">17.º Disposições finais</a>
   </nav>
 
-  <section id="r1"><h2><span>1.</span> Organização</h2>
-    <p>O Campo de Formação Técnica (CFT) é organizado pela APDFE (Associação de Promoção do Desporto em Férias Escolares). Contacto: <a href="mailto:geral@camposft.com">geral@camposft.com</a>.</p>
+  <section id="a1"><h2><span>Artigo 1.º</span> Objeto</h2>
+    <p>O presente Regulamento estabelece as condições de inscrição, pagamento, participação e funcionamento do Campo de Formação Técnica 2027 (doravante «CFT»), campo de férias de basquetebol destinado a crianças e jovens.</p>
   </section>
 
-  <section id="r2"><h2><span>2.</span> Datas, idades e vagas</h2>
+  <section id="a2"><h2><span>Artigo 2.º</span> Entidade organizadora</h2>
     <ol>
-      <li>O CFT 2027 decorre em Ponte da Barca, em duas semanas: semana 1, de 11 a 17 de julho; semana 2, de 18 a 24 de julho de 2027.</li>
-      <li>É destinado a atletas dos 8 aos 16 anos (nascidos entre 2011 e 2019).</li>
-      <li>Há 60 vagas por semana. As vagas são ocupadas pela ordem de inscrição com comprovativo de pagamento. Quando uma semana esgota, as novas inscrições ficam em lista de espera.</li>
-      <li>Os quartos e os grupos de treino são definidos pelos treinadores, de acordo com a idade e o nível de cada atleta.</li>
+      <li>O CFT é organizado pela APDFE – Associação Promoção e Desporto em Férias Escolares, associação de direito privado sem fins lucrativos, pessoa coletiva n.º 517 438 941, com sede na Rua José Ribeiro Vieira de Castro, n.º 99, 2.º Esq., 4820-273 Fafe (doravante «Organização»).</li>
+      <li>Todas as comunicações dirigidas à Organização devem ser enviadas para o endereço eletrónico <a href="mailto:geral@camposft.com">geral@camposft.com</a>.</li>
     </ol>
   </section>
 
-  <section id="r3"><h2><span>3.</span> Inscrição</h2>
-    <ol>
-      <li>A inscrição é feita em <a href="inscricao.html">camposft.com/inscricao.html</a> pelo encarregado de educação.</li>
-      <li>A inscrição só fica completa com o envio do comprovativo de pagamento (do sinal ou do valor total).</li>
-      <li>O encarregado de educação é responsável pela veracidade dos dados, em especial os de saúde.</li>
-      <li>Depois de enviar, o encarregado de educação recebe um email com o resumo da inscrição. A organização só volta a contactar se houver algum problema com o pagamento ou com os dados.</li>
+  <section id="a3"><h2><span>Artigo 3.º</span> Definições</h2>
+    <p>Para efeitos do presente Regulamento, entende-se por:</p>
+    <ol class="al">
+      <li><b>Encarregado de Educação</b>: o progenitor ou representante legal que efetua a inscrição do Atleta;</li>
+      <li><b>Atleta</b>: o menor inscrito no CFT;</li>
+      <li><b>Participante interno</b>: o Atleta que pernoita no alojamento do CFT;</li>
+      <li><b>Participante externo</b>: o Atleta que participa nas atividades do CFT e não pernoita no alojamento;</li>
+      <li><b>Sinal</b>: o montante de 130 € (cento e trinta euros) por semana, pago no ato da inscrição.</li>
     </ol>
   </section>
 
-  <section id="r4"><h2><span>4.</span> Preços por semana</h2>
-    <p>O preço de interno depende da data da inscrição:</p>
-    <table>
-      <tr><th>Inscrição</th><th>Interno</th><th>Com desconto (10%)</th></tr>
-      <tr><td>Campanha de Natal: até 24 de dezembro de 2026</td><td>350 €</td><td>315 €</td></tr>
-      <tr><td>De 25 de dezembro de 2026 a 31 de março de 2027</td><td>375 €</td><td>335 €</td></tr>
-      <tr><td>Depois de 31 de março de 2027</td><td>395 €</td><td>355 €</td></tr>
-    </table>
-    <p>Externo (participa no campo e dorme em casa): 290 € por semana.</p>
-  </section>
-
-  <section id="r5"><h2><span>5.</span> Pagamento</h2>
+  <section id="a4"><h2><span>Artigo 4.º</span> Datas, local, destinatários e vagas</h2>
     <ol>
-      <li>O pagamento é feito por transferência bancária para a conta da APDFE indicada na inscrição.</li>
-      <li>Pode pagar de uma de duas formas, com o mesmo valor total:
-        <ul><li>tudo de uma vez, no momento da inscrição; ou</li><li>um sinal de 130 € por semana na inscrição, e o resto até 21 de junho de 2027.</li></ul></li>
-      <li>Perto de 21 de junho a organização envia um lembrete a quem ainda tiver valor em falta. Se o resto não for pago até essa data, a organização envia um aviso por email. Se continuar por pagar 7 dias depois do aviso, a inscrição é anulada, a vaga passa para a lista de espera e o sinal não é devolvido.</li>
-      <li>Não há desconto por pagar tudo de uma vez.</li>
+      <li>O CFT realiza-se em Ponte da Barca, em duas semanas:
+        <ol class="al"><li>1.ª semana: de 11 a 17 de julho de 2027;</li><li>2.ª semana: de 18 a 24 de julho de 2027.</li></ol></li>
+      <li>O CFT destina-se a Atletas com idades compreendidas entre os 8 e os 16 anos, nascidos entre 2011 e 2019.</li>
+      <li>Cada semana dispõe de 60 (sessenta) vagas, preenchidas por ordem de inscrição completa, nos termos do n.º 3 do artigo 5.º. Esgotadas as vagas, as inscrições seguintes integram uma lista de espera.</li>
+      <li>A distribuição dos Atletas pelos quartos e pelos grupos de treino compete à equipa técnica, atendendo à idade e ao nível de cada Atleta.</li>
     </ol>
   </section>
 
-  <section id="r6"><h2><span>6.</span> Descontos</h2>
+  <section id="a5"><h2><span>Artigo 5.º</span> Inscrição</h2>
     <ol>
-      <li>Têm preço com desconto (ver tabela do ponto 4):
-        <ul><li>irmãos inscritos no CFT 2027;</li><li>atletas inscritos nas duas semanas;</li><li>atletas de um clube com 8 ou mais inscrições no CFT 2027 (cada semana conta como uma inscrição).</li></ul></li>
-      <li>Os descontos não são acumuláveis, e aplicam-se só a internos.</li>
-      <li>O desconto de clube é aplicado quando o clube chega às 8 inscrições: é descontado no valor que falta pagar ou, se já estiver tudo pago, a diferença é devolvida para o IBAN indicado na inscrição.</li>
+      <li>A inscrição é efetuada pelo Encarregado de Educação, através do formulário disponível em <a href="inscricao.html">camposft.com/inscricao.html</a>.</li>
+      <li>O Encarregado de Educação declara que dispõe de poderes para representar o Atleta e para autorizar a sua participação no CFT, nos termos do presente Regulamento.</li>
+      <li>A inscrição considera-se completa apenas após o envio do comprovativo de pagamento do Sinal ou do valor total.</li>
+      <li>O Encarregado de Educação é responsável pela veracidade, exatidão e atualização dos dados prestados, em especial dos dados de saúde.</li>
+      <li>Após a submissão, é enviado ao Encarregado de Educação, por correio eletrónico, um resumo da inscrição.</li>
     </ol>
   </section>
 
-  <section id="r7"><h2><span>7.</span> Desistências e devoluções</h2>
+  <section id="a6"><h2><span>Artigo 6.º</span> Preço</h2>
     <ol>
-      <li>O sinal (130 € por semana) nunca é devolvido nem transferido para outro atleta ou outra edição.</li>
-      <li>Em caso de desistência comunicada por email até 21 de junho de 2027, é devolvido tudo o que foi pago além do sinal.</li>
-      <li>Depois de 21 de junho, só há devolução (do valor além do sinal) por motivo de saúde comprovado por atestado médico.</li>
-      <li>As devoluções são feitas por transferência para o IBAN indicado na inscrição.</li>
-      <li>Se a organização cancelar uma semana, devolve a totalidade do valor pago para essa semana.</li>
+      <li>O preço por semana do Participante interno é determinado pela data de submissão da inscrição, nos seguintes termos:
+        <table>
+          <tr><th>Data de inscrição</th><th>Preço</th><th>Preço com desconto</th></tr>
+          <tr><td>Até 24 de dezembro de 2026</td><td>350 €</td><td>315 €</td></tr>
+          <tr><td>De 25 de dezembro de 2026 a 31 de março de 2027</td><td>375 €</td><td>335 €</td></tr>
+          <tr><td>A partir de 1 de abril de 2027</td><td>395 €</td><td>355 €</td></tr>
+        </table></li>
+      <li>O preço por semana do Participante externo é de 290 € (duzentos e noventa euros), não lhe sendo aplicável qualquer desconto.</li>
+      <li>O preço do Participante interno inclui o alojamento, a alimentação e a participação nas atividades. O preço do Participante externo inclui a participação nas atividades, o almoço e os lanches da manhã e da tarde.</li>
     </ol>
   </section>
 
-  <section id="r8"><h2><span>8.</span> Saúde e seguro</h2>
+  <section id="a7"><h2><span>Artigo 7.º</span> Pagamento</h2>
     <ol>
-      <li>O encarregado de educação declara que o atleta está apto para a prática de basquetebol e informa na inscrição alergias, medicação e doenças relevantes. Qualquer alteração deve ser comunicada antes do início do campo.</li>
-      <li>A medicação habitual deve vir identificada com o nome do atleta e a posologia, e é entregue à organização no primeiro dia.</li>
-      <li>Em caso de lesão ou doença, a organização presta os primeiros cuidados, contacta o encarregado de educação e, se necessário, encaminha o atleta para os serviços de saúde.</li>
-      <li>Os atletas estão cobertos por um seguro de acidentes pessoais contratado pela organização durante as atividades do campo, que inclui morte, invalidez permanente e despesas de tratamento.</li>
-      <li>As despesas de tratamento têm uma franquia de 50 € por sinistro, que fica a cargo do encarregado de educação. O seguro paga o restante, até ao limite da apólice.</li>
+      <li>O pagamento é efetuado por transferência bancária para a conta da Organização indicada no formulário de inscrição.</li>
+      <li>O pagamento pode ser efetuado numa das seguintes modalidades, sendo o valor total idêntico em ambas:
+        <ol class="al"><li>pagamento integral, no ato da inscrição; ou</li><li>pagamento do Sinal, no ato da inscrição, e do remanescente até 21 de junho de 2027.</li></ol></li>
+      <li>Na falta de pagamento do remanescente no prazo previsto, a Organização notifica o Encarregado de Educação, por correio eletrónico, para proceder ao pagamento no prazo de 7 (sete) dias.</li>
+      <li>Decorrido o prazo referido no número anterior sem que o pagamento seja efetuado, a inscrição é anulada, a vaga é atribuída à lista de espera e o Sinal não é restituído.</li>
     </ol>
   </section>
 
-  <section id="r9"><h2><span>9.</span> Funcionamento</h2>
+  <section id="a8"><h2><span>Artigo 8.º</span> Descontos</h2>
     <ol>
-      <li>Os horários de chegada e de saída e a lista do que levar são enviados por email antes do início do campo.</li>
-      <li>A saída do atleta durante o campo só acontece com o encarregado de educação ou com quem este autorizar, de acordo com a resposta dada na inscrição.</li>
-      <li>A organização não se responsabiliza pela perda ou dano de objetos pessoais, incluindo telemóveis e outros equipamentos.</li>
+      <li>Beneficiam do preço com desconto previsto no n.º 1 do artigo 6.º os Participantes internos que se encontrem numa das seguintes situações:
+        <ol class="al"><li>irmãos inscritos no CFT 2027;</li><li>inscrição nas duas semanas;</li><li>pertença a um clube com 8 (oito) ou mais inscrições no CFT 2027, contando cada semana como uma inscrição.</li></ol></li>
+      <li>Os descontos não são cumuláveis entre si.</li>
+      <li>O desconto de clube é aplicado a partir do momento em que o clube atinja as 8 (oito) inscrições, sendo deduzido ao valor em dívida ou, encontrando-se o preço integralmente pago, restituída a diferença por transferência para o IBAN indicado na inscrição.</li>
     </ol>
   </section>
 
-  <section id="r10"><h2><span>10.</span> Comportamento</h2>
+  <section id="a9"><h2><span>Artigo 9.º</span> Desistência e cancelamento</h2>
     <ol>
-      <li>Os atletas devem respeitar treinadores, monitores, colegas, instalações e horários.</li>
-      <li>Comportamentos graves (violência, bullying, consumo de álcool, tabaco ou outras substâncias, ou danos intencionais) podem levar à saída do campo. Nesse caso o encarregado de educação vem buscar o atleta, sem direito a devolução.</li>
-      <li>Os danos causados intencionalmente são da responsabilidade do encarregado de educação.</li>
+      <li>Em caso de desistência, o Sinal não é restituído.</li>
+      <li>A desistência comunicada por correio eletrónico até 21 de junho de 2027 confere direito à restituição dos montantes pagos que excedam o Sinal.</li>
+      <li>Após 21 de junho de 2027, a restituição dos montantes que excedam o Sinal apenas tem lugar por motivo de saúde do Atleta, comprovado por atestado médico.</li>
+      <li>Em caso de cancelamento de uma semana por decisão da Organização, é restituída a totalidade dos montantes pagos relativos a essa semana.</li>
+      <li>As restituições são efetuadas por transferência para o IBAN indicado na inscrição.</li>
     </ol>
   </section>
 
-  <section id="r11"><h2><span>11.</span> Captação de imagens</h2>
+  <section id="a10"><h2><span>Artigo 10.º</span> Saúde</h2>
     <ol>
-      <li>Durante o campo são feitas fotografias e vídeos das atividades, que fazem parte da experiência e da divulgação do CFT.</li>
-      <li>Ao inscrever o atleta, o encarregado de educação autoriza a captação e a publicação dessas imagens no site, nas redes sociais e em materiais de divulgação do CFT e da APDFE, sem fins comerciais de terceiros e sem qualquer compensação.</li>
-      <li>As imagens não são vendidas nem cedidas a terceiros. Pedidos sobre uma imagem concreta (por exemplo, retirar uma publicação) podem ser enviados para <a href="mailto:geral@camposft.com">geral@camposft.com</a>.</li>
+      <li>O Encarregado de Educação declara que o Atleta se encontra apto para a prática de basquetebol e obriga-se a informar, no formulário de inscrição, quaisquer alergias, medicação e condições de saúde relevantes, bem como a comunicar à Organização qualquer alteração antes do início do CFT.</li>
+      <li>A medicação habitual deve ser entregue à Organização no primeiro dia, identificada com o nome do Atleta e acompanhada da respetiva posologia.</li>
+      <li>Em caso de doença ou lesão, a Organização presta os primeiros cuidados, contacta o Encarregado de Educação e, sempre que necessário, encaminha o Atleta para os serviços de saúde.</li>
     </ol>
   </section>
 
-  <section id="r12"><h2><span>12.</span> Dados pessoais</h2>
+  <section id="a11"><h2><span>Artigo 11.º</span> Seguro</h2>
     <ol>
-      <li>A APDFE é a responsável pelo tratamento dos dados recolhidos na inscrição, que são usados só para organizar o campo (inscrição, pagamentos, seguro, saúde e contactos).</li>
-      <li>Os dados de saúde são vistos apenas pela organização e pelos treinadores, na medida do necessário para a segurança do atleta.</li>
-      <li>Os dados são guardados durante o tempo necessário para a gestão do campo e para cumprir obrigações legais. O encarregado de educação pode pedir acesso, correção ou eliminação através de <a href="mailto:geral@camposft.com">geral@camposft.com</a>.</li>
+      <li>Os Atletas beneficiam de um seguro de acidentes pessoais contratado pela Organização, válido durante as atividades do CFT, nos termos e limites da respetiva apólice.</li>
+      <li>Cada sinistro está sujeito a uma franquia, de valor variável nos termos da apólice (geralmente cerca de 50 €), a cargo do Encarregado de Educação.</li>
     </ol>
   </section>
 
-  <section id="r13"><h2><span>13.</span> Outros</h2>
+  <section id="a12"><h2><span>Artigo 12.º</span> Funcionamento</h2>
     <ol>
-      <li>Os casos não previstos neste regulamento são decididos pela organização.</li>
-      <li>A organização pode ajustar o programa por razões de segurança ou de força maior.</li>
+      <li>Os horários de entrada e de saída e a lista de material necessário são comunicados por correio eletrónico antes do início do CFT.</li>
+      <li>Durante o CFT, o Atleta apenas pode sair acompanhado pelo Encarregado de Educação ou por pessoa por este autorizada no formulário de inscrição.</li>
+      <li>A Organização pode alterar o programa e os horários por razões de segurança, de saúde ou de força maior.</li>
     </ol>
   </section>
 
-  <footer>Regulamento CFT 2027 · versão 1, de 20 de novembro de 2026 · APDFE. Alterações a este regulamento não se aplicam a inscrições já feitas, salvo se forem a favor do inscrito.</footer>
+  <section id="a13"><h2><span>Artigo 13.º</span> Deveres de conduta</h2>
+    <ol>
+      <li>Os Atletas devem respeitar os treinadores, os monitores, os demais Atletas, as instalações e os horários.</li>
+      <li>São considerados comportamentos graves, designadamente, a violência física ou verbal, o <i>bullying</i>, o consumo de álcool, tabaco ou outras substâncias e a provocação intencional de danos.</li>
+      <li>A prática de comportamentos graves pode determinar o afastamento do Atleta do CFT, após contacto com o Encarregado de Educação, que deve assegurar a sua recolha. O afastamento não confere direito a qualquer restituição.</li>
+    </ol>
+  </section>
+
+  <section id="a14"><h2><span>Artigo 14.º</span> Responsabilidade</h2>
+    <ol>
+      <li>O Encarregado de Educação é responsável pelos danos causados intencionalmente pelo Atleta a pessoas, instalações ou equipamentos.</li>
+      <li>A Organização não se responsabiliza pela perda, furto ou dano de objetos pessoais, incluindo telemóveis e outros equipamentos eletrónicos, salvo nos casos de dolo ou culpa grave.</li>
+    </ol>
+  </section>
+
+  <section id="a15"><h2><span>Artigo 15.º</span> Captação e utilização de imagens</h2>
+    <ol>
+      <li>Durante o CFT são captadas fotografias e vídeos das atividades.</li>
+      <li>Com a inscrição, o Encarregado de Educação autoriza a captação e a utilização da imagem do Atleta no sítio na Internet, nas redes sociais e nos materiais de divulgação do CFT e da Organização, a título gratuito.</li>
+      <li>As imagens não são vendidas nem cedidas a terceiros para fins comerciais.</li>
+    </ol>
+  </section>
+
+  <section id="a16"><h2><span>Artigo 16.º</span> Proteção de dados pessoais</h2>
+    <ol>
+      <li>A Organização é a responsável pelo tratamento dos dados pessoais recolhidos na inscrição, nos termos do Regulamento (UE) 2016/679 (Regulamento Geral sobre a Proteção de Dados) e da Lei n.º 58/2019, de 8 de agosto.</li>
+      <li>Os dados são tratados exclusivamente para a organização do CFT, nomeadamente para a gestão da inscrição, dos pagamentos e do seguro, para a segurança e a saúde do Atleta e para as comunicações relativas ao CFT.</li>
+      <li>Os dados de saúde são acedidos apenas pela Organização e pela equipa técnica, na estrita medida do necessário para a segurança do Atleta, e comunicados à seguradora e aos serviços de saúde quando tal seja necessário.</li>
+      <li>Os dados são conservados pelo período necessário à gestão do CFT e ao cumprimento de obrigações legais.</li>
+      <li>O titular dos dados ou o seu representante legal pode exercer os direitos de acesso, retificação, apagamento, limitação, oposição e portabilidade através do endereço <a href="mailto:geral@camposft.com">geral@camposft.com</a>, e apresentar reclamação à Comissão Nacional de Proteção de Dados (<a href="https://www.cnpd.pt" target="_blank" rel="noopener">www.cnpd.pt</a>).</li>
+    </ol>
+  </section>
+
+  <section id="a17"><h2><span>Artigo 17.º</span> Disposições finais</h2>
+    <ol>
+      <li>Os casos omissos são resolvidos pela Organização, de acordo com a lei aplicável e segundo os princípios da boa-fé.</li>
+      <li>As alterações ao presente Regulamento não se aplicam às inscrições já efetuadas, salvo se forem mais favoráveis ao Encarregado de Educação.</li>
+      <li>Em caso de litígio, o Encarregado de Educação pode recorrer a uma entidade de resolução alternativa de litígios de consumo, designadamente o CIAB – Centro de Informação, Mediação e Arbitragem de Consumo (<a href="https://www.ciab.pt" target="_blank" rel="noopener">www.ciab.pt</a>). Mais informações em <a href="https://www.consumidor.gov.pt" target="_blank" rel="noopener">www.consumidor.gov.pt</a>.</li>
+      <li>O presente Regulamento rege-se pela lei portuguesa.</li>
+    </ol>
+  </section>
+
+  <footer>Regulamento CFT 2027 · versão 2, de 14 de dezembro de 2026 · APDFE – Associação Promoção e Desporto em Férias Escolares · NIPC 517 438 941.</footer>
 </main>
 </body>
 </html>
