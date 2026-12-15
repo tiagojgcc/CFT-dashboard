@@ -2,6 +2,109 @@
   "nota": "Jornal do CFT. Ficheiro PÚBLICO (repositório público): nunca nomes, contactos, emails nem valores de famílias. Os números de inscrições e pagamentos são calculados no Dashboard, não vêm daqui.",
   "edicoes": [
     {
+      "data": "2026-12-15",
+      "numero": 19,
+      "manchete": "Nove dias para o preço de Natal",
+      "lead": "Continuam duas inscrições, sem novidades desde 27 de novembro. Amanhã às 10:00 sai o lembrete às famílias de 2026, e o preço de 350 € (315 € com desconto) vale até dia 24.",
+      "noticias": [
+        {
+          "titulo": "Inscrições sem mexer",
+          "texto": "A lista foi lida esta manhã: há duas inscrições, ambas na semana 2, com o sinal confirmado no banco e o email de confirmação enviado. Não entrou nenhuma nova nos últimos 18 dias. Em 2026, por esta altura, havia nove, seis delas no primeiro dia.",
+          "link": "inscricoes"
+        },
+        {
+          "titulo": "Lembrete às famílias amanhã às 10:00",
+          "texto": "O email «Preço de Natal até 24 de dezembro» está agendado no geral@ para amanhã às 10:00, para 69 famílias de 2026 (as duas já inscritas ficam de fora). É o último contacto direto com estas famílias antes do fim do preço de Natal. Hoje às 21:00 sai também o post da semana; não foi possível confirmar na Meta o que saiu nos últimos dias.",
+          "link": "comunicacao"
+        },
+        {
+          "titulo": "Ontem ficou muito arrumado",
+          "texto": "A página inicial do site já diz que as inscrições estão abertas, o regulamento v2 foi publicado com idades dos 8 aos 18 anos, o seguro ficou igual ao de 2026 e a mensagem aos treinadores foi enviada. Em 2026, 38% das inscrições vieram por indicação do treinador, por isso os próximos dias dizem se a mensagem resultou.",
+          "link": "plano"
+        }
+      ],
+      "sugestao": {
+        "titulo": "Ler o lembrete de amanhã como se fosse um pai",
+        "texto": "Antes das 10:00 de amanhã, abrir o email agendado no geral@ e lê-lo do princípio ao fim: preço (350 €, 315 € com desconto), data limite 24 de dezembro, idades dos 8 aos 18 anos e o link de inscrição a funcionar no telemóvel. Se algo não bater certo com o que mudou ontem, corrigir antes de sair.",
+        "quem": "Tiago",
+        "tempo": "10 minutos",
+        "porque": "é o único email às 69 famílias antes do fim do preço de Natal, as idades e o regulamento mudaram ontem, e no questionário de 2026 «sentir-me informado» foi o ponto mais fraco (3,9/5).",
+        "link": "comunicacao"
+      },
+      "pendentes": [
+        {
+          "titulo": "Posts de janeiro por agendar?",
+          "texto": "A tarefa semanal precisa do browser do Tiago ligado para agendar na Meta, e esta manhã não estava. Convém confirmar no Meta Business Suite se janeiro já tem posts.",
+          "quem": "Tiago"
+        },
+        {
+          "titulo": "Rever finanças com os extratos bancários",
+          "texto": "Está no Plano desde 30 de novembro e continua por fazer.",
+          "quem": "Tiago"
+        },
+        {
+          "titulo": "Ligação direta à Meta",
+          "texto": "Tinha prazo para hoje no Plano. Sem ela, contar o que saiu nas redes depende do browser do Tiago.",
+          "quem": "Tiago"
+        }
+      ],
+      "decidido": [
+        {
+          "titulo": "Idades dos 8 aos 18 anos",
+          "texto": "Nascidos entre 2009 e 2019, em tudo: site, inscrição e regulamento."
+        },
+        {
+          "titulo": "Seguro igual a 2026",
+          "texto": "Com franquia de cerca de 50 €; o regulamento diz «franquia de valor variável»."
+        },
+        {
+          "titulo": "Equipamento",
+          "texto": "Cada atleta recebe cavada de basquetebol e calções."
+        }
+      ],
+      "julho": [
+        {
+          "area": "Datas e pavilhão",
+          "estado": "ok",
+          "nota": "11–17 e 18–24 de julho, confirmados pelo Miguel."
+        },
+        {
+          "area": "Seguro",
+          "estado": "ok",
+          "rotulo": "Tratado",
+          "nota": "Igual a 2026, franquia de cerca de 50 €."
+        },
+        {
+          "area": "Alojamento",
+          "estado": "ok",
+          "rotulo": "Igual a 2026",
+          "nota": "Confirmado a 14/12; quartos decididos pelos treinadores."
+        },
+        {
+          "area": "Refeições",
+          "estado": "ok",
+          "rotulo": "Igual a 2026",
+          "nota": "O fornecedor vai precisar da lista de alergias e dietas."
+        },
+        {
+          "area": "Chegada e partida",
+          "estado": "conf",
+          "nota": "Ponto e hora para as famílias."
+        },
+        {
+          "area": "Regulamento",
+          "estado": "ok",
+          "rotulo": "Em vigor (v2)",
+          "nota": "Publicado a 14/12, idades dos 8 aos 18."
+        }
+      ],
+      "fora": [
+        {
+          "texto": "Sem novidades reais encontradas hoje. A pesquisa não mostrou outro campo residencial de basquetebol em Portugal com inscrições abertas para 2027."
+        }
+      ]
+    },
+    {
       "data": "2026-12-14",
       "numero": 18,
       "manchete": "Duas inscrições, dez dias para o preço de Natal",
