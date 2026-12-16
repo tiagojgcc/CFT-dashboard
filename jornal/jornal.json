@@ -2,6 +2,101 @@
   "nota": "Jornal do CFT. Ficheiro PÚBLICO (repositório público): nunca nomes, contactos, emails nem valores de famílias. Os números de inscrições e pagamentos são calculados no Dashboard, não vêm daqui.",
   "edicoes": [
     {
+      "data": "2026-12-16",
+      "numero": 20,
+      "manchete": "Hoje sai o lembrete de Natal",
+      "lead": "Às 10:00 o email do preço de Natal chega às 69 famílias de 2026. Continuam duas inscrições, e faltam oito dias para o fim dos 350 € (315 € com desconto).",
+      "noticias": [
+        {
+          "titulo": "Duas inscrições, sem mudanças",
+          "texto": "A lista foi lida esta manhã: duas inscrições, ambas na semana 2, com o sinal confirmado e o email de confirmação enviado a cada família. Uma veio de quem já tinha participado e outra por indicação de um colega de equipa. Não entrou nenhuma nova desde 27 de novembro.",
+          "link": "inscricoes"
+        },
+        {
+          "titulo": "Lembrete às famílias às 10:00",
+          "texto": "O email «Preço de Natal até 24 de dezembro» está agendado no geral@ para hoje às 10:00, para 69 famílias de 2026. Em 2026 não entrou nenhuma inscrição entre 14 e 31 de dezembro, por isso as respostas a este email dizem muito sobre o resto do mês. Não foi possível confirmar na Meta o que saiu nas redes nos últimos dias.",
+          "link": "comunicacao"
+        },
+        {
+          "titulo": "Oito dias de preço de Natal",
+          "texto": "Até ao fim de 24 de dezembro, a semana custa 350 € (315 € com desconto). A partir de 25 de dezembro passa a 375 € (335 € com desconto). O post de 18 de dezembro e as stories de 21 e 24 estavam agendados para acompanhar esta reta final.",
+          "link": "pagamentos"
+        }
+      ],
+      "sugestao": {
+        "titulo": "Pedir às famílias inscritas que passem a palavra a um colega",
+        "texto": "Enviar às duas famílias já inscritas uma mensagem curta de agradecimento, com o link de inscrição e uma frase simples: se algum colega de equipa quiser vir na mesma semana, o preço de Natal vale até dia 24. Sem insistir e sem prometer nada em troca.",
+        "quem": "Tiago",
+        "tempo": "10 minutos",
+        "porque": "em 2026, 36% das inscrições chegaram por um colega ou amigo, uma das duas inscrições de 2027 veio assim, e quem vai com um amigo chega ao campo mais à vontade.",
+        "link": "inscricoes"
+      },
+      "pendentes": [
+        {
+          "titulo": "Confirmar que o lembrete saiu",
+          "texto": "Depois das 10:00, ver nos Enviados do geral@ se o email saiu e responder no mesmo dia a quem perguntar.",
+          "quem": "Tiago"
+        },
+        {
+          "titulo": "Posts de janeiro por agendar?",
+          "texto": "A tarefa semanal precisa do browser do Tiago ligado para agendar na Meta, e esta manhã não estava. O primeiro post de janeiro é a 12/1.",
+          "quem": "Tiago"
+        },
+        {
+          "titulo": "Rever finanças com os extratos bancários",
+          "texto": "Está no Plano desde 30 de novembro e continua por fazer.",
+          "quem": "Tiago"
+        },
+        {
+          "titulo": "Ligação direta à Meta",
+          "texto": "O prazo no Plano era ontem. Sem ela, saber o que saiu nas redes depende do browser do Tiago.",
+          "quem": "Tiago"
+        }
+      ],
+      "decidido": [],
+      "julho": [
+        {
+          "area": "Datas e pavilhão",
+          "estado": "ok",
+          "nota": "11–17 e 18–24 de julho, confirmados pelo Miguel."
+        },
+        {
+          "area": "Seguro",
+          "estado": "ok",
+          "rotulo": "Tratado",
+          "nota": "Igual a 2026, franquia de cerca de 50 €."
+        },
+        {
+          "area": "Alojamento",
+          "estado": "ok",
+          "rotulo": "Igual a 2026",
+          "nota": "Quartos decididos pelos treinadores."
+        },
+        {
+          "area": "Refeições",
+          "estado": "ok",
+          "rotulo": "Igual a 2026",
+          "nota": "O fornecedor vai precisar da lista de alergias e dietas."
+        },
+        {
+          "area": "Chegada e partida",
+          "estado": "conf",
+          "nota": "Ponto e hora para as famílias."
+        },
+        {
+          "area": "Regulamento",
+          "estado": "ok",
+          "rotulo": "Em vigor (v2)",
+          "nota": "Idades dos 8 aos 18."
+        }
+      ],
+      "fora": [
+        {
+          "texto": "Sem novidades reais encontradas hoje. A pesquisa não mostrou outro campo residencial de basquetebol em Portugal com inscrições abertas para 2027."
+        }
+      ]
+    },
+    {
       "data": "2026-12-15",
       "numero": 19,
       "manchete": "Nove dias para o preço de Natal",
