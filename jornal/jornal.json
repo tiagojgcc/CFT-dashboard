@@ -2,6 +2,101 @@
   "nota": "Jornal do CFT. Ficheiro PÚBLICO (repositório público): nunca nomes, contactos, emails nem valores de famílias. Os números de inscrições e pagamentos são calculados no Dashboard, não vêm daqui.",
   "edicoes": [
     {
+      "data": "2026-12-18",
+      "numero": 22,
+      "manchete": "Uma semana de julho ainda sem ninguém",
+      "lead": "Continuam duas inscrições, as duas na semana 2, e a semana 1 está vazia. Faltam seis dias para acabar o preço de Natal: 350 € (315 € com desconto) até ao fim de 24 de dezembro.",
+      "noticias": [
+        {
+          "titulo": "Duas inscrições, nenhuma na semana 1",
+          "texto": "A lista foi lida esta manhã: continuam duas inscrições, ambas na semana de 18 a 24 de julho, com o sinal confirmado e o email de confirmação enviado a cada família. A semana de 11 a 17 de julho ainda não tem nenhuma inscrição, e não entrou nenhuma nova desde 27 de novembro.",
+          "link": "inscricoes"
+        },
+        {
+          "titulo": "Hoje sai o post das 21:00",
+          "texto": "O post de 18 de dezembro estava agendado para as 21:00, seguido das stories de 21 e 24 de dezembro e do post de 25 de dezembro. O browser do Tiago não estava ligado esta manhã, por isso não foi possível confirmar na Meta que continuam agendados.",
+          "link": "comunicacao"
+        },
+        {
+          "titulo": "Lembrete de 16/12 ainda por confirmar",
+          "texto": "O email do preço de Natal às famílias de 2026 estava agendado no geral@ para quarta às 10:00. Daqui não se vê o geral@, por isso continua por confirmar que saiu e se houve respostas ou endereços devolvidos. Até agora não chegou nenhuma inscrição depois dele.",
+          "link": "comunicacao"
+        }
+      ],
+      "sugestao": {
+        "titulo": "Escrever a resposta para «é a primeira vez que dorme fora»",
+        "texto": "Escrever quatro ou cinco linhas para os pais de quem nunca dormiu fora de casa: quem dorme no quarto, quem está acordado à noite, como e quando os pais podem ligar, e o que acontece se a criança tiver saudades. Guardar no Plano para usar em respostas a famílias e, mais tarde, no email antes do campo.",
+        "quem": "Tiago",
+        "tempo": "20 minutos",
+        "porque": "este ano as idades começam nos 8 anos e, para muitas famílias novas, é a primeira semana longe de casa; é uma dúvida que pesa na decisão, e «sentir-me informado» foi o ponto mais fraco do questionário de 2026 (3,9/5).",
+        "link": "plano"
+      },
+      "pendentes": [
+        {
+          "titulo": "Confirmar que o lembrete de 16/12 saiu",
+          "texto": "Ver nos Enviados do geral@ e responder no mesmo dia a quem perguntou.",
+          "quem": "Tiago"
+        },
+        {
+          "titulo": "Agendar os posts de janeiro",
+          "texto": "A tarefa semanal precisa do browser do Tiago ligado para agendar na Meta. O primeiro post de janeiro é a 12/1.",
+          "quem": "Tiago"
+        },
+        {
+          "titulo": "Rever finanças com os extratos bancários",
+          "texto": "Está no Plano desde 30 de novembro e continua por fazer.",
+          "quem": "Tiago"
+        },
+        {
+          "titulo": "Ligação direta à Meta",
+          "texto": "O prazo no Plano era 15 de dezembro. Sem ela, saber o que saiu nas redes depende do browser do Tiago.",
+          "quem": "Tiago"
+        }
+      ],
+      "decidido": [],
+      "julho": [
+        {
+          "area": "Datas e pavilhão",
+          "estado": "ok",
+          "nota": "11–17 e 18–24 de julho, confirmados pelo Miguel."
+        },
+        {
+          "area": "Seguro",
+          "estado": "ok",
+          "rotulo": "Tratado",
+          "nota": "Igual a 2026, franquia de cerca de 50 €."
+        },
+        {
+          "area": "Alojamento",
+          "estado": "ok",
+          "rotulo": "Igual a 2026",
+          "nota": "Quartos decididos pelos treinadores."
+        },
+        {
+          "area": "Refeições",
+          "estado": "ok",
+          "rotulo": "Igual a 2026",
+          "nota": "O fornecedor vai precisar da lista de alergias e dietas."
+        },
+        {
+          "area": "Chegada e partida",
+          "estado": "conf",
+          "nota": "Ponto e hora para as famílias."
+        },
+        {
+          "area": "Regulamento",
+          "estado": "ok",
+          "rotulo": "Em vigor (v2)",
+          "nota": "Idades dos 8 aos 18."
+        }
+      ],
+      "fora": [
+        {
+          "texto": "Sem novidades reais encontradas hoje. A pesquisa não mostrou outro campo residencial de basquetebol em Portugal com inscrições abertas para 2027."
+        }
+      ]
+    },
+    {
       "data": "2026-12-17",
       "numero": 21,
       "manchete": "Sete dias para o preço de Natal",
