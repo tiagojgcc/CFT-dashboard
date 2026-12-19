@@ -2,6 +2,101 @@
   "nota": "Jornal do CFT. Ficheiro PÚBLICO (repositório público): nunca nomes, contactos, emails nem valores de famílias. Os números de inscrições e pagamentos são calculados no Dashboard, não vêm daqui.",
   "edicoes": [
     {
+      "data": "2026-12-19",
+      "numero": 23,
+      "manchete": "Cinco dias para o preço de Natal",
+      "lead": "Continuam duas inscrições, as duas na semana 2, e a semana 1 continua vazia. O preço de Natal, 350 € (315 € com desconto), acaba no fim de quinta, 24 de dezembro.",
+      "noticias": [
+        {
+          "titulo": "Lista igual à de ontem",
+          "texto": "A lista foi lida esta manhã: duas inscrições, ambas na semana de 18 a 24 de julho, com o sinal confirmado e o email de confirmação enviado a cada família. Não entrou nenhuma inscrição nova desde 27 de novembro, e a semana de 11 a 17 de julho ainda não tem ninguém.",
+          "link": "inscricoes"
+        },
+        {
+          "titulo": "Redes: post de ontem por confirmar",
+          "texto": "O post de 18 de dezembro estava agendado para as 21:00. Seguem-se as stories de 21 e 24 de dezembro e o post de 25 de dezembro. O browser do Tiago não estava ligado esta manhã, por isso não foi possível confirmar na Meta o que saiu e o que continua agendado.",
+          "link": "comunicacao"
+        },
+        {
+          "titulo": "Depois de 24/12 o preço sobe",
+          "texto": "A partir de 25 de dezembro a inscrição passa a 375 € (335 € com desconto), até 31 de março. Quem está a pensar inscrever-se tem os próximos cinco dias para ficar com o preço mais baixo; a story de 24 de dezembro é o último lembrete agendado antes da mudança.",
+          "link": "comunicacao"
+        }
+      ],
+      "sugestao": {
+        "titulo": "Escrever uma tabela de tamanhos do equipamento",
+        "texto": "Cada atleta recebe uma cavada de basquetebol e uns calções. Escrever uma pequena tabela com os tamanhos disponíveis e a idade ou altura a que costumam corresponder, com uma frase a dizer «na dúvida, escolha o tamanho acima». Guardar no Plano para pôr junto à pergunta do tamanho na página de inscrição no próximo deploy do site.",
+        "quem": "Miguel",
+        "tempo": "20 minutos",
+        "porque": "o tamanho é escolhido no formulário sem nenhuma referência, e um equipamento que não serve é das primeiras coisas que o atleta vê no campo; «sentir-me informado» foi o ponto mais fraco do questionário de 2026 (3,9/5).",
+        "link": "plano"
+      },
+      "pendentes": [
+        {
+          "titulo": "Confirmar que o lembrete de 16/12 saiu",
+          "texto": "Ver nos Enviados do geral@ e responder no mesmo dia a quem perguntou.",
+          "quem": "Tiago"
+        },
+        {
+          "titulo": "Agendar os posts de janeiro",
+          "texto": "A tarefa semanal precisa do browser do Tiago ligado para agendar na Meta. O primeiro post de janeiro é a 12/1.",
+          "quem": "Tiago"
+        },
+        {
+          "titulo": "Rever finanças com os extratos bancários",
+          "texto": "Está no Plano desde 30 de novembro e continua por fazer.",
+          "quem": "Tiago"
+        },
+        {
+          "titulo": "Ligação direta à Meta",
+          "texto": "O prazo no Plano era 15 de dezembro. Sem ela, saber o que saiu nas redes depende do browser do Tiago.",
+          "quem": "Tiago"
+        }
+      ],
+      "decidido": [],
+      "julho": [
+        {
+          "area": "Datas e pavilhão",
+          "estado": "ok",
+          "nota": "11–17 e 18–24 de julho, confirmados pelo Miguel."
+        },
+        {
+          "area": "Seguro",
+          "estado": "ok",
+          "rotulo": "Tratado",
+          "nota": "Igual a 2026, franquia de cerca de 50 €."
+        },
+        {
+          "area": "Alojamento",
+          "estado": "ok",
+          "rotulo": "Igual a 2026",
+          "nota": "Quartos decididos pelos treinadores."
+        },
+        {
+          "area": "Refeições",
+          "estado": "ok",
+          "rotulo": "Igual a 2026",
+          "nota": "O fornecedor vai precisar da lista de alergias e dietas."
+        },
+        {
+          "area": "Chegada e partida",
+          "estado": "conf",
+          "nota": "Ponto e hora para as famílias."
+        },
+        {
+          "area": "Regulamento",
+          "estado": "ok",
+          "rotulo": "Em vigor (v2)",
+          "nota": "Idades dos 8 aos 18."
+        }
+      ],
+      "fora": [
+        {
+          "texto": "Sem novidades reais encontradas hoje. A pesquisa não mostrou outro campo residencial de basquetebol em Portugal com inscrições abertas para 2027."
+        }
+      ]
+    },
+    {
       "data": "2026-12-18",
       "numero": 22,
       "manchete": "Uma semana de julho ainda sem ninguém",
