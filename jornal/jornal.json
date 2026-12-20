@@ -2,6 +2,101 @@
   "nota": "Jornal do CFT. Ficheiro PÚBLICO (repositório público): nunca nomes, contactos, emails nem valores de famílias. Os números de inscrições e pagamentos são calculados no Dashboard, não vêm daqui.",
   "edicoes": [
     {
+      "data": "2026-12-20",
+      "numero": 24,
+      "manchete": "Quatro dias de preço de Natal",
+      "lead": "A lista continua com duas inscrições, ambas na semana 2, e a semana 1 ainda sem ninguém. O preço de Natal, 350 € (315 € com desconto), vale até ao fim de quinta, 24 de dezembro.",
+      "noticias": [
+        {
+          "titulo": "Sem inscrições novas",
+          "texto": "A lista foi lida esta manhã: duas inscrições, as duas na semana de 18 a 24 de julho, com o sinal confirmado e o email de confirmação enviado a cada família. Não entra ninguém desde 27 de novembro, e a semana de 11 a 17 de julho continua vazia.",
+          "link": "inscricoes"
+        },
+        {
+          "titulo": "Story de amanhã é o próximo lembrete",
+          "texto": "Estão agendadas as stories de 21 e 24 de dezembro e o post de 25 de dezembro. O browser do Tiago não estava ligado esta manhã, por isso não foi possível confirmar na Meta se o post de 18 de dezembro saiu nem se o resto continua agendado.",
+          "link": "comunicacao"
+        },
+        {
+          "titulo": "A 25/12 o preço sobe",
+          "texto": "A partir de sexta, 25 de dezembro, a inscrição passa a 375 € (335 € com desconto), até 31 de março. Quem ainda está a decidir tem quatro dias para ficar com o preço mais baixo.",
+          "link": "comunicacao"
+        }
+      ],
+      "sugestao": {
+        "titulo": "Explicar às famílias como é dada a medicação no campo",
+        "texto": "Escrever um parágrafo curto para o Plano: quem guarda os medicamentos dos atletas, a que horas são dados, o que os pais devem pôr na mala (caixa com nome e indicação escrita) e como são avisados se houver alguma alteração. Fica pronto para o email de preparação antes do campo e para a página de inscrição no próximo deploy do site.",
+        "quem": "Tiago",
+        "tempo": "20 minutos",
+        "porque": "o formulário pergunta pela medicação regular mas não diz o que acontece depois, e é das dúvidas que mais pesam em quem deixa um filho a dormir fora; «sentir-me informado» foi o ponto mais fraco do questionário de 2026 (3,9/5).",
+        "link": "plano"
+      },
+      "pendentes": [
+        {
+          "titulo": "Confirmar que o lembrete de 16/12 saiu",
+          "texto": "Ver nos Enviados do geral@ e responder no mesmo dia a quem perguntou.",
+          "quem": "Tiago"
+        },
+        {
+          "titulo": "Agendar os posts de janeiro",
+          "texto": "A tarefa semanal precisa do browser do Tiago ligado para agendar na Meta. O primeiro post de janeiro é a 12/1.",
+          "quem": "Tiago"
+        },
+        {
+          "titulo": "Rever finanças com os extratos bancários",
+          "texto": "Está no Plano desde 30 de novembro e continua por fazer.",
+          "quem": "Tiago"
+        },
+        {
+          "titulo": "Ligação direta à Meta",
+          "texto": "O prazo no Plano era 15 de dezembro. Sem ela, saber o que saiu nas redes depende do browser do Tiago.",
+          "quem": "Tiago"
+        }
+      ],
+      "decidido": [],
+      "julho": [
+        {
+          "area": "Datas e pavilhão",
+          "estado": "ok",
+          "nota": "11–17 e 18–24 de julho, confirmados pelo Miguel."
+        },
+        {
+          "area": "Seguro",
+          "estado": "ok",
+          "rotulo": "Tratado",
+          "nota": "Igual a 2026, franquia de cerca de 50 €."
+        },
+        {
+          "area": "Alojamento",
+          "estado": "ok",
+          "rotulo": "Igual a 2026",
+          "nota": "Quartos decididos pelos treinadores."
+        },
+        {
+          "area": "Refeições",
+          "estado": "ok",
+          "rotulo": "Igual a 2026",
+          "nota": "O fornecedor vai precisar da lista de alergias e dietas."
+        },
+        {
+          "area": "Chegada e partida",
+          "estado": "conf",
+          "nota": "Ponto e hora para as famílias."
+        },
+        {
+          "area": "Regulamento",
+          "estado": "ok",
+          "rotulo": "Em vigor (v2)",
+          "nota": "Idades dos 8 aos 18."
+        }
+      ],
+      "fora": [
+        {
+          "texto": "Sem novidades reais encontradas hoje. A pesquisa não mostrou outro campo residencial de basquetebol em Portugal com inscrições abertas para 2027."
+        }
+      ]
+    },
+    {
       "data": "2026-12-19",
       "numero": 23,
       "manchete": "Cinco dias para o preço de Natal",
