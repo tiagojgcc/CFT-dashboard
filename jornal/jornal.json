@@ -2,6 +2,101 @@
   "nota": "Jornal do CFT. Ficheiro PÚBLICO (repositório público): nunca nomes, contactos, emails nem valores de famílias. Os números de inscrições e pagamentos são calculados no Dashboard, não vêm daqui.",
   "edicoes": [
     {
+      "data": "2026-12-21",
+      "numero": 25,
+      "manchete": "Última semana do preço de Natal",
+      "lead": "A lista continua com duas inscrições, ambas na semana 2, e a semana 1 ainda sem ninguém. O preço de Natal, 350 € (315 € com desconto), vale até ao fim de quinta-feira, 24 de dezembro.",
+      "noticias": [
+        {
+          "titulo": "Sem inscrições novas",
+          "texto": "A lista foi lida esta manhã: duas inscrições, as duas na semana de 18 a 24 de julho, com o sinal confirmado e o email de confirmação enviado a cada família. Não entra ninguém desde 27 de novembro, e a semana de 11 a 17 de julho continua vazia.",
+          "link": "inscricoes"
+        },
+        {
+          "titulo": "Story de hoje à noite",
+          "texto": "Está agendada uma story para hoje, 21 de dezembro, outra para quinta, 24, e o post de 25 de dezembro. O browser do Tiago não estava ligado esta manhã, por isso não foi possível confirmar na Meta se tudo continua agendado.",
+          "link": "comunicacao"
+        },
+        {
+          "titulo": "Na sexta o preço sobe",
+          "texto": "A partir de 25 de dezembro a inscrição passa a 375 € (335 € com desconto), até 31 de março. A opção externa mantém-se nos 290 €.",
+          "link": "comunicacao"
+        }
+      ],
+      "sugestao": {
+        "titulo": "Explicar com clareza o que inclui a opção externa",
+        "texto": "Escrever três linhas para o Plano sobre a opção externa (290 €): a que horas o atleta chega e sai, que inclui almoço e os lanches da manhã e da tarde, e quem o recebe à entrada. Fica pronto para responder a famílias que perguntem e para a página de inscrição no próximo deploy do site.",
+        "quem": "Miguel",
+        "tempo": "15 minutos",
+        "porque": "o preço do externo aparece no site mas o dia do atleta externo não está descrito, e as famílias da zona que não querem a dormida são as que mais perguntam; «sentir-me informado» foi o ponto mais fraco do questionário de 2026 (3,9/5).",
+        "link": "plano"
+      },
+      "pendentes": [
+        {
+          "titulo": "Confirmar que o lembrete de 16/12 saiu",
+          "texto": "Ver nos Enviados do geral@ e responder no mesmo dia a quem perguntou.",
+          "quem": "Tiago"
+        },
+        {
+          "titulo": "Agendar os posts de janeiro",
+          "texto": "A tarefa semanal precisa do browser do Tiago ligado para agendar na Meta. O primeiro post de janeiro é a 12/1.",
+          "quem": "Tiago"
+        },
+        {
+          "titulo": "Rever finanças com os extratos bancários",
+          "texto": "Está no Plano desde 30 de novembro e continua por fazer.",
+          "quem": "Tiago"
+        },
+        {
+          "titulo": "Ligação direta à Meta",
+          "texto": "O prazo no Plano era 15 de dezembro. Sem ela, saber o que saiu nas redes depende do browser do Tiago.",
+          "quem": "Tiago"
+        }
+      ],
+      "decidido": [],
+      "julho": [
+        {
+          "area": "Datas e pavilhão",
+          "estado": "ok",
+          "nota": "11–17 e 18–24 de julho, confirmados pelo Miguel."
+        },
+        {
+          "area": "Seguro",
+          "estado": "ok",
+          "rotulo": "Tratado",
+          "nota": "Igual a 2026, franquia de cerca de 50 €."
+        },
+        {
+          "area": "Alojamento",
+          "estado": "ok",
+          "rotulo": "Igual a 2026",
+          "nota": "Quartos decididos pelos treinadores."
+        },
+        {
+          "area": "Refeições",
+          "estado": "ok",
+          "rotulo": "Igual a 2026",
+          "nota": "O fornecedor vai precisar da lista de alergias e dietas."
+        },
+        {
+          "area": "Chegada e partida",
+          "estado": "conf",
+          "nota": "Ponto e hora para as famílias."
+        },
+        {
+          "area": "Regulamento",
+          "estado": "ok",
+          "rotulo": "Em vigor (v2)",
+          "nota": "Idades dos 8 aos 18."
+        }
+      ],
+      "fora": [
+        {
+          "texto": "Sem novidades reais encontradas hoje. A pesquisa não mostrou outro campo residencial de basquetebol em Portugal com inscrições abertas para 2027."
+        }
+      ]
+    },
+    {
       "data": "2026-12-20",
       "numero": 24,
       "manchete": "Quatro dias de preço de Natal",
