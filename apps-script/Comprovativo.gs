@@ -185,11 +185,11 @@ const SKILL_PROMPT =
 '\n' +
 '## Lista negra: NUNCA extrair valor destes contextos\n' +
 '- Capital social no rodapé legal (ex: "Capital Social: 1.391.779.674 €", "4.525.714.495,00 €", "Cap. Soc. EUR 314.938.565,00") — ARMADILHA MAIS FREQUENTE\n' +
-'- Número de conta / IBAN (ex: 000314774939020)\n' +
-'- Referência de operação (ex: 6922INE05166713, OP000001070)\n' +
-'- Cartão de cidadão (ex: CC31439321)\n' +
+'- Número de conta / IBAN (ex: 000000000000000)\n' +
+'- Referência de operação (ex: 0000ABC00000000, OP000000000)\n' +
+'- Cartão de cidadão (ex: CC00000000)\n' +
 '- NIF / NIPC\n' +
-'- Saldo disponível (ex: "Disponível 5008,24 €")\n' +
+'- Saldo disponível (ex: "Disponível 1234,56 €")\n' +
 '- Comissão / Imposto / IVA / Custos / Total\n' +
 '- Desconto narrado em descrição (ex: "considerando o desconto 75 euros")\n' +
 '- Print Id, ID documento\n' +
@@ -219,15 +219,15 @@ const SKILL_PROMPT =
 '\n' +
 'Ex 4 — "Montante: 330,00 € / Total custos 1,04 € / Cap. Soc. EUR 314.938.565,00" → 330.00\n' +
 '\n' +
-'Ex 5 — "Conta origem: 000314774939020 / Montante: 345,00 EUR" → 345.00\n' +
+'Ex 5 — "Conta origem: 000000000000000 / Montante: 345,00 EUR" → 345.00\n' +
 '\n' +
-'Ex 6 — "Descrição: Vicente Ferraria CC31439321 / Valor da Transferência: EUR 120,00 / Imposto: EUR 0,00" → 120.00\n' +
+'Ex 6 — "Descrição: Atleta Exemplo CC00000000 / Valor da Transferência: EUR 120,00 / Imposto: EUR 0,00" → 120.00\n' +
 '\n' +
-'Ex 7 — App: "Enviado 330 €" topo / "Disponível 5008,24 €" → 330.00\n' +
+'Ex 7 — App: "Enviado 330 €" topo / "Disponível 1234,56 €" → 330.00\n' +
 '\n' +
-'Ex 8 — "Pgt Gonçalo Reis (considerando o desconto 75 euros) / Montante: 220,00 EUR" → 220.00 (NÃO 75)\n' +
+'Ex 8 — "Pgt Atleta Exemplo (considerando o desconto 75 euros) / Montante: 220,00 EUR" → 220.00 (NÃO 75)\n' +
 '\n' +
-'Ex 9 — Talão MB: "IMPORTÂNCIA A TRANSFERIR: 295,00 EURO / N.CAIXA: 0010/0295/03 / CONTA: 002524237000001" → 295.00\n' +
+'Ex 9 — Talão MB: "IMPORTÂNCIA A TRANSFERIR: 295,00 EURO / N.CAIXA: 0000/0000/00 / CONTA: 000000000000000" → 295.00\n' +
 '\n' +
 'Ex 10 — Email: "Valor -275,00€" → 275.00\n' +
 '\n' +
