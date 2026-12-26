@@ -19,7 +19,7 @@ Tem de acabar em «Tudo certo». Usa uma folha simulada em memória: não toca n
 1. Abrir o Apps Script numa janela anónima, só com `geral@camposft.com`.
 2. Substituir todo o conteúdo de `Código.gs` pelo de `CFT_All.gs`. Guardar.
 3. Implementar → Gerir implementações → editar → **Nova versão** → Implementar. O endereço `/exec` não muda.
-4. Testar com `camposft.com/inscricao.html?teste=1` e apagar as linhas de teste nas abas Respostas, Atletas, Historico, Emails (e Tarefas, se for lista de espera).
+4. Testar com `camposft.com/inscricao.html` e apagar as linhas de teste nas abas Respostas, Atletas, Historico, Emails (e Tarefas, se for lista de espera).
 
 Para voltar atrás: Gerir implementações → escolher a versão anterior.
 
@@ -32,5 +32,14 @@ Para voltar atrás: Gerir implementações → escolher a versão anterior.
 - Número de inscrição atribuído dentro do mesmo bloqueio que escreve a linha.
 - Leitura do comprovativo um minuto depois, fora do pedido da família.
 - Um comprovativo que não se consegue guardar já não impede a inscrição.
+
+## Acrescentado a 26/12/2026
+
+- Clubes escritos à mão em «Outro» («FC Porto», «F.C. Porto»…) contam como o mesmo clube. Para juntar outra grafia: lista `Clubes.OFICIAIS`.
+- Email de confirmação: se o clube já tem 8 inscrições, mostra o valor certo; externos e quem já tem desconto não leem nada sobre o desconto de clube.
+- O servidor recusa datas de nascimento fora de 2009–2019 e opções que não existam.
+- O telemóvel mantém o `+351` e os textos ficam na folha tal como foram escritos.
+- O logótipo dos emails vem de `camposft.com/assets/` (publicar primeiro o site, depois este ficheiro).
+- Modelos de email sem datas, local, telefone e textos de 2026.
 
 Interruptores no Config: `email_auto_inscricao = nao`, `postal_natal = nao`.
