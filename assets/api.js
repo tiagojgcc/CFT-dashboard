@@ -9,6 +9,19 @@
  * para minimizar churn no Dashboard.html.
  */
 (function () {
+  const LEITURA = new Set(['getAll', 'satisfacao_list', 'banco_list', 'banco_listForAtleta']);
+
+  // A resposta serve para a ação inteira: um envio para várias famílias faz muitos
+  // pedidos seguidos e não pode perguntar em cada um.
+  let respArquivo = { sim: false, ate: 0 };
+  function podeAlterarArquivo() {
+    if (Date.now() > respArquivo.ate) {
+      respArquivo.sim = window.confirm('Estás no ARQUIVO 2026.\n\nIsto mexe nos dados de 2026, não nos de 2027. Continuar mesmo assim?');
+    }
+    respArquivo.ate = Date.now() + (respArquivo.sim ? 60000 : 1500);
+    return respArquivo.sim;
+  }
+
   const Api = {
     lastUpdate: null,
     _cache: null,
@@ -18,6 +31,11 @@
         throw new Error('CFT_CONFIG.API_URL não configurado');
       }
       if (!Auth.token) throw new Error('Não autenticado');
+      // O arquivo 2026 é para consulta: qualquer alteração pede confirmação.
+      if (this.edicao() === '2026' && !LEITURA.has(action) && !podeAlterarArquivo()) {
+        window.dispatchEvent(new Event('cft-cancelado'));
+        throw new Error('cancelado, o arquivo 2026 ficou como estava');
+      }
       // Edição ativa (2026 = arquivo, lê a Sheet de 2026; 2027 = atual)
       const body = Object.assign({ action, token: Auth.token, edicao: this.edicao() }, params || {});
       const resp = await fetch(window.CFT_CONFIG.API_URL, {
@@ -128,6 +146,7 @@
         clube: a.clube || '',
         tipo: isExterno ? 'Externo' : 'Interno',
         ts: ymd,
+        timestamp: a.timestamp_inscricao || '',
         semana: String(a.semanas_atuais || ''),
         val_pago: (a.valor_pago === '' || a.valor_pago === null || a.valor_pago === undefined)
           ? null : Number(a.valor_pago),

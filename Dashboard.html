@@ -531,6 +531,9 @@
   body.anonymized .ad-encarregado,
   body.anonymized .bi-name,
   body.anonymized .contact-btn,
+  body.anonymized .ba-nome,
+  body.anonymized .com-what,
+  body.anonymized .copiavel,
   body.anonymized .ab-user {
     filter: blur(5px) saturate(0.4);
     user-select: none !important;
@@ -842,6 +845,8 @@
   /* Clamp: marcos junto às bordas não centram o label (evita overflow para fora do card) */
   .tl-point.edge-left .tl-point-content { transform: translateX(0); text-align: left; }
   .tl-point.edge-right .tl-point-content { transform: translateX(-100%); text-align: right; }
+  /* Nos extremos o texto só cresce para um lado: mais estreito, para não tapar o «hoje». */
+  @media (min-width: 721px) { .tl-point.edge-left .tl-point-content { width: 62px !important; } .tl-point.edge-right .tl-point-content { width: 84px !important; } }
   .tl-point-date { font-family: var(--font-condensed); font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mid-gray); margin-bottom: 4px; white-space: nowrap; }
   .tl-point-label { font-family: var(--font-condensed); font-size: 11px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--charcoal); line-height: 1.22; }
   .tl-point.past .tl-point-label { color: var(--mid-gray); }
@@ -1032,6 +1037,77 @@
   .desc-select { background: transparent; border: 1px solid var(--sand); padding: 3px 4px; font-size: 10.5px; border-radius: 4px; cursor: pointer; max-width: 140px; }
   .desc-select:hover { border-color: var(--green-dark); background: var(--beige-mid); }
 
+  .desc-tag { border: 1px solid transparent; font-family: var(--font-body); max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: middle; }
+  button.desc-tag { cursor: pointer; }
+  button.desc-tag:hover { border-color: var(--green-dark); }
+  .desc-sim { background: var(--green-pale); color: var(--green-dark); }
+  .desc-nao { background: transparent; color: var(--mid-gray); }
+
+  /* ============ LISTA COMPACTA (26/12/2026) ============ */
+  #panel-list td, #panel-list th { padding: 6px 8px; }
+  #panel-list th { padding-top: 9px; padding-bottom: 9px; }
+  #panel-list tr.row-expand > td { padding: 14px 18px; }
+  #panel-list td.atleta .atleta-encarregado { display: flex; white-space: nowrap; font-weight: 400; text-transform: none; letter-spacing: 0; margin-top: 1px; width: 0; min-width: 100%; }
+  .enc-nome { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  #panel-list td.clube { line-height: 1.25; }
+  #panel-list .pago-edit { appearance: textfield; -moz-appearance: textfield; min-width: 44px; }
+  #panel-list .pago-edit::-webkit-inner-spin-button, #panel-list .pago-edit::-webkit-outer-spin-button { appearance: none; -webkit-appearance: none; margin: 0; }
+  #filt-clube { max-width: 230px; } #filt-pag { max-width: 190px; }
+  #panel-list td.atleta { vertical-align: middle; }
+  .atleta-linha { display: flex; align-items: center; gap: 10px; }
+  .atleta-txt { flex: 1; min-width: 0; }
+  .atleta-linha .atleta-icons { margin-top: 0; flex-wrap: nowrap; flex-shrink: 0; }
+  .atleta-linha .contact-btns, .atleta-linha .row-actions { margin-left: 0; }
+  .pago-linha, .estado-linha { display: flex; align-items: center; gap: 4px; }
+  .pago-linha { justify-content: flex-end; }
+  .pago-linha .pago-edit { width: 46px; flex: none; }
+  .pago-linha .comp-link.big { margin-left: 0; padding: 2px 5px; }
+  .estado-linha { justify-content: space-between; }
+  /* Portátil pequeno: botões por baixo do nome, para a tabela caber toda */
+  @media (max-width: 1240px) {
+    .atleta-linha { display: block; }
+    .atleta-linha .atleta-icons { margin-top: 3px; }
+    .ab-user, .appbar-divider { display: none; }
+    .ab-stats { gap: 14px; } .ab-stat { gap: 5px; white-space: nowrap; } .ab-stat-lbl { letter-spacing: 0.06em; } .ab-stat-num .of { display: none; }
+  }
+  .estado-linha .badge { white-space: nowrap; }
+  #panel-list td .badge { white-space: nowrap; }
+  /* Linhas a tratar: barra à esquerda */
+  tr.al-erro > td:first-child { box-shadow: inset 4px 0 0 #c0392b; }
+  tr.al-falta > td:first-child { box-shadow: inset 4px 0 0 var(--orange-accent); }
+  @media (max-width: 820px) {   /* aqui a 1.ª coluna visível é o número */
+    tr.al-erro > td.num-cell { box-shadow: inset 4px 0 0 #c0392b; }
+    tr.al-falta > td.num-cell { box-shadow: inset 4px 0 0 var(--orange-accent); }
+    #panel-list td { padding: 6px 5px; }
+  }
+
+  /* Clicáveis */
+  .copiavel { cursor: pointer; text-decoration: underline dotted; text-underline-offset: 2px; }
+  .copiavel:hover { color: var(--green-dark); }
+  .ab-stat, .clube-row, .cw-row { cursor: pointer; border-radius: 4px; }
+  .ab-stat:hover .ab-stat-lbl { color: var(--off-white); text-decoration: underline; text-underline-offset: 3px; }
+  .clube-row:hover .clube-name, .cw-row:hover .cw-name { color: var(--green-dark); text-decoration: underline; text-underline-offset: 2px; }
+  :focus-visible { outline: 2px solid var(--green-bright) !important; outline-offset: 2px; }
+  .live-meta.velho { color: #ffb088; }
+  .live-dot.velho { background: var(--orange-accent); }
+
+  /* Enquanto não há dados */
+  .espera { display: none; max-width: 1320px; margin: 0 auto; padding: 18px 24px; }
+  body.sem-dados .espera { display: block; }
+  body.sem-dados .main > .container { display: none; }
+  body.sem-dados .ab-stats { visibility: hidden; }
+  body.sem-dados .side .tab-count:not(#tc-jornal) { visibility: hidden; }
+  .sk { display: block; height: 220px; border-radius: 8px; background: linear-gradient(90deg, var(--beige-mid) 25%, #efe6d6 50%, var(--beige-mid) 75%); background-size: 200% 100%; animation: sk 1.4s linear infinite; }
+  .sk-t { height: 34px; width: 220px; margin-bottom: 16px; }
+  .sk-g { margin-bottom: 14px; }
+  .sk-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  @keyframes sk { to { background-position: -200% 0; } }
+  @media (prefers-reduced-motion: reduce) { .sk { animation: none; } }
+  .espera-erro { display: none; }
+  .espera-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  body.carga-erro .espera-blocos, body.carga-erro .espera-sr { display: none; }
+  body.carga-erro .espera-erro { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 60px 20px; text-align: center; }
+
   /* ============ ELIMINADOS PANEL ============ */
   .elim-table { width: 100%; border-collapse: collapse; }
   .elim-table th, .elim-table td { padding: 9px 10px; border-bottom: 1px solid var(--sand); font-size: 12px; text-align: left; vertical-align: top; }
@@ -1098,15 +1174,16 @@
     .list-toolbar { padding: 8px; gap: 6px; }
     .list-toolbar input, .list-toolbar select { font-size: 12px; height: 34px; flex: 1 1 100%; min-width: 0; }
     .list-toolbar input.search { flex: 1 1 100%; min-width: 0; }
+    .list-toolbar select { flex: 1 1 calc(50% - 6px); max-width: none !important; }
     .list-actionbar { margin-left: 0; padding-left: 0; border-left: none; flex-wrap: wrap; }
     /* Table — scroll horizontal interno (não cria scroll context para o sticky vertical) */
     .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table { min-width: 720px; }
-    .fin-prev-tbl, .p27-tbl { min-width: 0; }
+    .fin-prev-tbl, .p27-tbl, .jn-board { min-width: 0; }
     /* no telemóvel o toolbar empilha + sticky pode ficar desalinhado, simplifica */
     #panel-list .table-wrap thead { position: static; }
     th, td { padding: 5px 4px; font-size: 11.5px; }
-    .col-check, .atleta-icons { display: none; }
+    .col-check, .atleta-linha .atleta-icons { display: none; }
     /* Trabalho */
     .trab-item-head { flex-wrap: wrap; gap: 6px; }
     .trab-atleta, .trab-detail { font-size: 12.5px; }
@@ -1117,6 +1194,10 @@
     [id^="panel-entregaveis"] [style*="grid-template-columns"] { grid-template-columns: 1fr !important; }
   }
   @media (max-width: 480px) {
+    .panel-head { flex-wrap: wrap; } .panel-sub { min-width: 0; }
+    .ab-right { gap: 6px; } .ab-right .ab-refresh { padding: 6px 7px; letter-spacing: 0.06em; }
+    .live-meta { letter-spacing: 0.02em; }
+    .clube-row { grid-template-columns: minmax(0, 130px) 1fr 28px; gap: 8px; } .clube-name { overflow-wrap: anywhere; }
     .ab-edicao, .ab-title { font-size: 18px; }
     .kpi-num { font-size: 32px; }
     table { font-size: 11px; }
@@ -1132,7 +1213,7 @@
   };
 </script>
 <script src="assets/auth.js"></script>
-<script src="assets/api.js?v=20261122"></script>
+<script src="assets/api.js?v=20261226"></script>
 </head>
 <body>
 
@@ -1141,7 +1222,7 @@
   <div class="login-card">
     <img src="assets/logo_CFT.png" alt="CFT logo">
     <h1>CFT Dashboard</h1>
-    <div class="lbl">2026 · arquivo — 2027 · em preparação</div>
+    <div class="lbl">5ª edição · 2027</div>
     <p>Acesso restrito a administradores autorizados. Inicia sessão com a conta Google da CFT.</p>
     <div id="gsi-button"></div>
     <div id="gsi-error"></div>
@@ -1162,7 +1243,7 @@
     <div class="ab-stats" id="ab-stats"></div>
     <div class="ab-right">
       <span class="ab-user" id="ab-user">—</span>
-      <span class="live-meta" id="live-meta"><span class="live-dot"></span>sincronizado</span>
+      <span class="live-meta" id="live-meta"><span class="live-dot velho"></span>por sincronizar</span>
       <button class="ab-refresh ab-anon" id="btn-anon" onclick="toggleAnonimizar()" title="Borratar nomes/emails/IBANs · útil para apresentações">🙈 Anonimizar</button>
       <button class="ab-refresh" id="btn-refresh" onclick="refreshNow()" title="Atualizar agora">↻ Atualizar</button>
     </div>
@@ -1298,6 +1379,13 @@
   <button type="button" onclick="setEdicao('2027')">← Voltar a 2027</button>
 </div>
 
+<!-- Enquanto não há dados: blocos cinzentos em vez de zeros (ou um erro claro, em vez de «0 inscrições»). -->
+<div class="espera" id="espera" role="status" aria-live="polite">
+  <div class="espera-blocos" aria-hidden="true"><i class="sk sk-t"></i><i class="sk sk-g"></i><div class="sk-3"><i class="sk"></i><i class="sk"></i><i class="sk"></i></div></div>
+  <div class="espera-erro"><b>Não foi possível carregar os dados.</b><span id="espera-msg"></span><button type="button" class="btn-confirm" onclick="refreshNow()">Tentar outra vez</button></div>
+  <span class="espera-sr">A carregar…</span>
+</div>
+
 <div class="container">
 
   <!-- ============ OVERVIEW ============ -->
@@ -1386,7 +1474,7 @@
       <select id="filt-sem"><option value="">todas as semanas</option><option value="1">Semana 1</option><option value="2">Semana 2</option></select>
       <select id="filt-clube"><option value="">todos os clubes</option></select>
       <select id="filt-tipo"><option value="">interno/externo</option><option value="Interno">Interno</option><option value="Externo">Externo</option></select>
-      <select id="filt-pag"><option value="">estado pagamento</option><option value="pago">pago</option><option value="parcial">parcial</option><option value="pendente">sem pagamento</option><option value="problema">valor problemático</option></select>
+      <select id="filt-pag"><option value="">estado pagamento</option><option value="pago">pago</option><option value="parcial">parcial</option><option value="pendente">sem pagamento</option><option value="problema">valor errado</option><option value="devolver">a devolver</option><option value="falta">em falta (todos)</option><option value="naopago">sem pagamento ou valor errado</option><option value="semcontacto">em falta, sem contacto há 7 dias</option><option value="confirmar">valor por confirmar</option></select>
       <button class="quick-template" onclick="quickFilter('problema')">⚠ só problemáticos</button>
       <button class="quick-template" onclick="quickFilter('clear')">limpar</button>
       <button class="quick-template" onclick="downloadNomesCsv()" title="Descarrega um CSV só com o nome de todos os atletas ativos (ordenados A→Z).">⬇ Nomes (CSV)</button>
@@ -1402,16 +1490,15 @@
         <thead><tr>
           <th class="col-check"><span class="row-check" id="check-all" onclick="toggleAll()"></span></th>
           <th class="th-sort" data-sort="num"        style="width:3%">Nº</th>
-          <th class="th-sort" data-sort="nome"      style="width:22%">Atleta</th>
-          <th class="th-sort" data-sort="clube"     style="width:11%">Clube</th>
-          <th class="th-sort" data-sort="semana"    style="width:7%">Semana</th>
-          <th class="th-sort" data-sort="tipo"      style="width:5%">Tipo</th>
-          <th class="th-sort" data-sort="desconto"  style="width:10%">Desc.</th>
-          <th class="th-sort" data-sort="devido"    style="width:7%" class="col-num">Devido</th>
-          <th class="th-sort" data-sort="pago"      style="width:7%" class="col-num">Pago</th>
-          <th class="th-sort" data-sort="falta"     style="width:7%" class="col-num">Falta</th>
+          <th class="th-sort" data-sort="nome"      style="width:42%">Atleta</th>
+          <th class="th-sort" data-sort="clube"     style="width:12%">Clube</th>
+          <th class="th-sort" data-sort="semana"    style="width:5%">Semana</th>
+          <th class="th-sort" data-sort="tipo"      style="width:4%">Tipo</th>
+          <th class="th-sort" data-sort="desconto"  style="width:6%">Desc.</th>
+          <th class="th-sort col-num" data-sort="devido"    style="width:5%">Devido</th>
+          <th class="th-sort col-num" data-sort="pago"      style="width:6%">Pago</th>
+          <th class="th-sort col-num" data-sort="falta"     style="width:5%">Falta</th>
           <th class="th-sort" data-sort="estado"    style="width:9%">Estado</th>
-          <th class="th-sort" data-sort="confirmado" style="width:4%; text-align:center;" title="Confirmado">✓</th>
         </tr></thead>
         <tbody id="tbody"></tbody>
       </table>
@@ -1690,7 +1777,7 @@
       #panel-financas .fin-cat-pill { display:inline-block; padding:2px 9px; border-radius:10px; font-size:11px; font-weight:600; color:#fff; }
       #panel-financas .fin-empty { color:var(--mid-gray); font-size:13px; padding:14px 4px; font-style:italic; }
       /* Grelha de 2 colunas (staff semana a semana, análise/despesas) */
-      #panel-financas .fin-grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:14px; }
+      #panel-financas .fin-grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr)); gap:14px; }
       /* Staff & refeições — tabelas compactas editáveis, guardadas no browser */
       #panel-financas .fin-staff-input { padding:4px 7px; border:1px solid var(--sand); background:var(--beige-light); border-radius:4px; font-size:12px; font-family:var(--font-body); }
       #panel-financas .fin-staff-nome { width:100%; min-width:96px; font-weight:600; }
@@ -1852,7 +1939,7 @@
       #panel-plano2027 .p27-kpi-num { font-family:var(--font-display); font-size:26px; line-height:1; }
       #panel-plano2027 .p27-kpi-sub { font-size:11.5px; color:var(--mid-gray); margin-top:6px; line-height:1.45; }
       #panel-plano2027 .p27-saldo-input { font-family:var(--font-display); font-size:24px; width:130px; padding:2px 6px; border:1px solid var(--sand); background:var(--beige-light); border-radius:4px; color:var(--charcoal); }
-      #panel-plano2027 .p27-grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:14px; }
+      #panel-plano2027 .p27-grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr)); gap:14px; }
       #panel-plano2027 .p27-tbl { width:100%; border-collapse:collapse; font-size:13px; }
       #panel-plano2027 .p27-tbl th { text-align:left; font-family:var(--font-condensed); font-size:10.5px; letter-spacing:0.12em; text-transform:uppercase; color:var(--mid-gray); padding:6px 8px; border-bottom:1px solid var(--sand); }
       #panel-plano2027 .p27-tbl td { padding:8px; border-bottom:1px solid var(--beige-light); }
@@ -1881,7 +1968,7 @@
 
     <div class="panel-head">
       <div class="panel-title">Plano CFT 2027</div>
-      <div class="panel-sub">5ª edição · em preparação — deadlines, banco e preços</div>
+      <div class="panel-sub">5ª edição · prazos, banco e preços</div>
     </div>
 
     <div class="p27-kpis" id="p27-kpis"></div>
@@ -2111,6 +2198,15 @@ const EDICOES = {
 };
 function edCfg(){ return EDICOES[(document.body && document.body.dataset.edicao) === '2026' ? '2026' : '2027']; }
 function edAno(){ return edCfg().ano; }
+// Fase da edição, pela data: o subtítulo muda sozinho.
+function edFase(ano, agora){
+  const c = EDICOES[ano], t = agora || new Date(), dia = s => new Date(s + 'T00:00:00');
+  if (ano === '2026') return 'arquivo';
+  if (t < dia(c.abertura)) return 'em preparação';
+  if (t < dia(c.inicio)) return 'inscrições abertas';
+  const fim = dia(c.sem2); fim.setDate(fim.getDate() + 7);
+  return t < fim ? 'a decorrer' : 'terminada';
+}
 
 const SENDER = 'geral@camposft.com';
 
@@ -2138,12 +2234,41 @@ function calcTotal(r){
   const p = r.pricing || {}; const info = p.info || {};
   return { total: p.devido || 0, desc: info.desc || false, before: info.before || false, nSem: info.nSem || 0 };
 }
-function fmt(v){return (Number(v)||0).toLocaleString('pt-PT',{style:'currency',currency:'EUR',maximumFractionDigits:0});}
+// useGrouping 'always': sem isto o pt-PT escreve «7290 €» mas «12 218 €».
+function fmt(v){return (Number(v)||0).toLocaleString('pt-PT',{style:'currency',currency:'EUR',maximumFractionDigits:0,useGrouping:'always'});}
+// Valor exato: sem cêntimos quando é certo (350 €), com dois quando os há (1 059,62 €).
+function eur(v){const n=Number(v)||0;return Number.isInteger(n)?fmt(n):fmt2(n);}
 function semBadge(s){const sems=parseSems(s);if(sems.length===0)return'';if(sems.length>1)return`<span class="badge b-multi">sem ${sems.join('+')}</span>`;const cls={1:'b-s1',2:'b-s2',3:'b-s3'}[sems[0]];return`<span class="badge ${cls}">sem ${sems[0]}</span>`;}
 function paymentStatus(r){
   const p = r.pricing || {};
   const map = { 'pago':'pago', 'parcial_1':'parcial', 'parcial_2':'parcial', 'pendente':'pendente', 'valor_errado':'problema', 'a_devolver':'devolver', 'sem_semanas':'pendente' };
   return { st: map[p.estado] || 'pendente', total: p.devido || 0, falta: (p.falta == null ? null : p.falta), sobra: p.sobra || 0 };
+}
+
+// Quem deve dinheiro neste momento, seja qual for a razão.
+function emFalta(r){ const s = paymentStatus(r); return ['pendente','parcial','problema'].includes(s.st) && s.falta > 0; }
+// O resto só vence no prazo (21/6): quem já pagou o sinal só entra nos avisos a partir de 2 semanas antes.
+function restoAVencer(){ const d = daysUntil(prazoPagamento()); return d !== null && d <= 14; }
+function prazoPagamento(){
+  const c = configBackend && configBackend.prazo_pagamento ? new Date(configBackend.prazo_pagamento) : null;
+  return c && !isNaN(c) ? c : CFT_DEADLINE_DEFAULT;
+}
+// Pagamento em falta que já devia ter chegado e sem nenhum email sobre isso há 7 dias.
+function semContactoPagamento(r){
+  if (!r.ativo || !emFalta(r)) return false;
+  if (r.comprovativo_url && !(Number(r.val_pago) > 0)) return false;  // vai para «comprovativos por ler»
+  const idade = daysSince(r.ts);
+  if (idade !== null && idade < 7) return false;
+  if (paymentStatus(r).st === 'parcial' && !restoAVencer()) return false;
+  return !recentlySentKind(r.id, 'problema', 7);
+}
+// Barra à esquerda da linha: vermelha = valor errado; laranja = devia ter pago e não pagou.
+function linhaAlerta(r){
+  const st = paymentStatus(r).st;
+  if (st === 'problema') return 'al-erro';
+  if (st === 'pendente' && emFalta(r) && daysSince(r.ts) > 7) return 'al-falta';
+  if (st === 'parcial' && restoAVencer()) return 'al-falta';
+  return '';
 }
 
 // Justificação textual para tooltip do "valor errado"
@@ -2293,11 +2418,18 @@ function recentlySentKind(atletaId, kind, withinDays){
 }
 
 function formatLastUpdate(){
-  const ts = (Api && Api.lastUpdate) ? Api.lastUpdate : new Date();
-  const t = ts.toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'});
   const el = document.getElementById('live-meta');
-  if (el) el.innerHTML = '<span class="live-dot"></span>sincronizado · ' + t;
+  if (!el) return;
+  const ts = Api && Api.lastUpdate;
+  if (!ts || isNaN(ts)) { el.innerHTML = '<span class="live-dot velho"></span>por sincronizar'; el.title = ''; return; }
+  const min = Math.max(0, Math.floor((Date.now() - ts.getTime()) / 60000));
+  const ha = min < 1 ? 'agora mesmo' : min < 60 ? `há ${min} min` : min < 1440 ? `há ${Math.floor(min / 60)} h` : `há ${Math.floor(min / 1440)} d`;
+  const velho = min > 30;
+  el.classList.toggle('velho', velho);
+  el.innerHTML = `<span class="live-dot${velho ? ' velho' : ''}"></span>sincronizado ${ha}`;
+  el.title = 'Última sincronização: ' + ts.toLocaleString('pt-PT', { dateStyle: 'short', timeStyle: 'short' }) + (velho ? ' · carrega em Atualizar' : '');
 }
+setInterval(formatLastUpdate, 30000);
 function toast(msg, isError){
   const el = document.getElementById('toast');
   el.textContent = msg;
@@ -2315,7 +2447,15 @@ function closeSide(){ document.body.classList.remove('side-open'); }
 const MODAL_CLOSE = { 'modal-overlay': () => closeModal(), 'compose-overlay': () => closeCompose(), 'sem-overlay': () => closeSem(),
   'opcao-overlay': () => closeOpcao(), 'del-overlay': () => closeDel(), 'atleta-detail-overlay': () => closeAtletaDetail(), 'task-overlay': () => closeNewTask() };
 document.addEventListener('keydown', e => {
+  const escrever = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName || '');
+  // Separadores, números do topo e barras dos clubes também funcionam com o teclado.
+  if ((e.key === 'Enter' || e.key === ' ') && !escrever && e.target.getAttribute && e.target.getAttribute('role') === 'button') { e.preventDefault(); e.target.click(); return; }
+  // «/» vai direto à pesquisa das Inscrições.
+  if (e.key === '/' && !escrever && !e.ctrlKey && !e.metaKey && !e.altKey && !document.querySelector('.modal-overlay.open') && Auth.token) {
+    e.preventDefault(); showTab('list'); const s = document.getElementById('search'); s.focus(); s.select(); return;
+  }
   if (e.key !== 'Escape') return;
+  if (e.target.id === 'search' && e.target.value) { e.target.value = ''; renderTable(); return; }
   closeSide();
   document.querySelectorAll('.modal-overlay.open').forEach(o => { const f = MODAL_CLOSE[o.id]; if (f) f(); else o.classList.remove('open'); });
 });
@@ -2323,6 +2463,55 @@ document.addEventListener('click', e => {
   const o = e.target;
   if (o && o.classList && o.classList.contains('modal-overlay') && o.classList.contains('open') && MODAL_CLOSE[o.id] && o.id !== 'modal-overlay' && o.id !== 'compose-overlay') MODAL_CLOSE[o.id]();
 });
+document.querySelectorAll('.tab').forEach(t => { t.setAttribute('role', 'button'); t.tabIndex = 0; });
+
+// Abre as Inscrições só com o filtro pedido (limpa os outros, para a lista bater certo com o número clicado).
+function irParaLista(f){
+  f = f || {};
+  document.getElementById('search').value = '';
+  document.getElementById('filt-sem').value = f.sem || '';
+  document.getElementById('filt-tipo').value = '';
+  document.getElementById('filt-pag').value = f.pag || '';
+  renderTable();
+  document.getElementById('filt-clube').value = f.clube || '';
+  renderTable();
+  showTab('list');
+  window.scrollTo(0, 0);
+}
+document.addEventListener('click', e => {
+  const l = e.target.closest && e.target.closest('[data-lista]');
+  if (l) { irParaLista({ clube: l.dataset.clube, sem: l.dataset.sem, pag: l.dataset.pag }); return; }
+  const c = e.target.closest && e.target.closest('[data-copiar]');
+  if (c) copiar(c.dataset.copiar);
+});
+function copiar(txt){
+  if (!txt) return;
+  navigator.clipboard.writeText(txt).then(() => toast('Copiado')).catch(() => toast('Não foi possível copiar', true));
+}
+
+// Ao recarregar a página (F5) volta ao mesmo separador e filtros. Vive só neste separador
+// do browser: abrir o Dashboard de novo começa sempre no Hoje de 2027.
+const VISTA_KEY = 'cft_vista_v1';
+const VISTA_FILTROS = ['search', 'filt-sem', 'filt-clube', 'filt-tipo', 'filt-pag'];
+let vistaPronta = false, clubePorRepor = '';
+function guardarVista(){
+  if (!vistaPronta || edAno() !== '2027') return;
+  const t = document.querySelector('.side .tab.active');
+  const v = { tab: t ? t.dataset.panel : 'overview', f: {} };
+  VISTA_FILTROS.forEach(id => { v.f[id] = document.getElementById(id).value; });
+  if (clubePorRepor) v.f['filt-clube'] = clubePorRepor;
+  try { sessionStorage.setItem(VISTA_KEY, JSON.stringify(v)); } catch (e) {}
+}
+function reporVista(){
+  let v = null;
+  try { v = JSON.parse(sessionStorage.getItem(VISTA_KEY)); } catch (e) {}
+  if (v && v.f) {
+    VISTA_FILTROS.forEach(id => { if (id !== 'filt-clube') document.getElementById(id).value = v.f[id] || ''; });
+    clubePorRepor = v.f['filt-clube'] || '';   // as opções de clube só existem depois de chegarem os dados
+    if (document.getElementById('panel-' + v.tab)) showTab(v.tab);
+  }
+  vistaPronta = true;
+}
 function showTab(id){
   closeSide();
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.panel === id));
@@ -2339,6 +2528,7 @@ function showTab(id){
   if (id === 'comunicacao') { renderComunicacao(); }
   if (id === 'satisfacao') { renderSatisfacao(); }
   if (id === 'jornal') { renderJornal(); }
+  guardarVista();
 }
 
 // ============ JORNAL DO CFT ============
@@ -2382,13 +2572,13 @@ function jnNumeros(){
 function jnKpis(){
   const n = jnNumeros();
   if (!n) return '';
-  const k = (v, of, l, tab, warn) => `<button type="button" class="jn-kpi${warn ? ' warn' : ''}" onclick="showTab('${tab}')"><div class="jn-kpi-v">${v}${of ? `<small> /${of}</small>` : ''}</div><div class="jn-kpi-l">${l}</div></button>`;
+  const k = (v, of, l, tab, warn) => `<button type="button" class="jn-kpi${warn ? ' warn' : ''}" ${tab === 'atraso' ? 'data-lista data-pag="naopago"' : `onclick="showTab('${tab}')"`}><div class="jn-kpi-v">${v}${of ? `<small> /${of}</small>` : ''}</div><div class="jn-kpi-l">${l}</div></button>`;
   return `<div class="jn-sec"><h2>Números de agora <small>ao vivo do Dashboard</small></h2><div class="jn-kpis">
-    ${k(n.total, 2 * VAGAS_SEM, 'inscrições', 'list')}
+    ${k(n.total, '', 'atletas inscritos', 'list')}
     ${k(n.s1, VAGAS_SEM, 'semana 1 · 11–17 jul', 'list')}
     ${k(n.s2, VAGAS_SEM, 'semana 2 · 18–24 jul', 'list')}
     ${k(n.novas, '', 'novas nas últimas 24 h', 'list')}
-    ${k(n.semPag, '', 'sem pagamento ou com valor errado', 'banco', n.semPag > 0)}
+    ${k(n.semPag, '', 'sem pagamento ou com valor errado', 'atraso', n.semPag > 0)}
   </div></div>`;
 }
 // Terreno do topo: o caminho até ao campo, com o preço a subir em degraus.
@@ -2692,7 +2882,8 @@ function renderAppbar(){
     totalDevido += t;
     if (r.val_pago !== null) totalPago += r.val_pago;
   });
-  const totalFalta = totalDevido - totalPago;
+  // Soma do que cada família deve. (No arquivo 2026 fica a conta antiga, para os números não mudarem.)
+  const totalFalta = edAno() === '2026' ? totalDevido - totalPago : data.reduce((t, r) => t + (emFalta(r) ? paymentStatus(r).falta : 0), 0);
 
   // Counts vindos do backend (ou recompute se falhar)
   const counts = (Api && Api._cache && Api._cache.counts) || {};
@@ -2705,23 +2896,24 @@ function renderAppbar(){
   const inscricoes = counts.inscricoes || data.reduce((s, r) => s + parseSems(r.semana).length, 0);
 
   document.getElementById('ab-stats').innerHTML = `
-    <div class="ab-stat ab-stat--accent">
+    <div class="ab-stat ab-stat--accent" role="button" tabindex="0" data-lista title="Ver todas as inscrições">
       <div class="ab-stat-lbl">Atletas únicos</div>
       <div class="ab-stat-num">${atletasUnicos}</div>
     </div>
-    <div class="ab-stat">
+    <div class="ab-stat" role="button" tabindex="0" data-lista title="Ver todas as inscrições">
       <div class="ab-stat-lbl">Inscrições</div>
       <div class="ab-stat-num">${inscricoes}<span class="of"> /${VAGAS_TOTAL}</span></div>
     </div>
-    <div class="ab-stat">
+    <div class="ab-stat" role="button" tabindex="0" onclick="showTab('banco')" title="Ver os pagamentos">
       <div class="ab-stat-lbl">Recebido</div>
       <div class="ab-stat-num">${fmt(totalPago).replace('€','').trim()}<span class="of"> €</span></div>
     </div>
-    <div class="ab-stat ab-stat--warn">
+    <div class="ab-stat ab-stat--warn" role="button" tabindex="0" data-lista data-pag="falta" title="Ver quem ainda deve">
       <div class="ab-stat-lbl">Em falta</div>
       <div class="ab-stat-num">${fmt(totalFalta).replace('€','').trim()}<span class="of"> €</span></div>
     </div>
   `;
+  document.title = (edAno() === '2026' ? 'CFT 2026 (arquivo)' : 'CFT') + (dataAll.length ? ` · ${inscricoes} inscriç${inscricoes === 1 ? 'ão' : 'ões'}` : ' · Dashboard');
   formatLastUpdate();
 }
 
@@ -2850,8 +3042,8 @@ function renderClubes(){
   const max = sorted[0][1];
   // Mostra todos os clubes no gráfico
   document.getElementById('clubes').innerHTML = sorted.map(([name, count]) => `
-    <div class="clube-row" title="${name}: ${count} inscriç${count === 1 ? 'ão' : 'ões'}${count >= 8 ? ' · desconto de volume' : ''}">
-      <div class="clube-name">${name}</div>
+    <div class="clube-row" role="button" tabindex="0" data-lista data-clube="${escAttr(name)}" title="${escAttr(name)}: ${count} inscriç${count === 1 ? 'ão' : 'ões'}${count >= 8 ? ' · desconto de volume' : ''}">
+      <div class="clube-name">${escHtml(name)}</div>
       <div class="clube-bar"><div class="clube-bar-fill" style="width:${count/max*100}%; background:${count >= 8 ? 'var(--green-dark)' : 'var(--sage)'};"></div></div>
       <div class="clube-count">${count}</div>
     </div>
@@ -2893,7 +3085,7 @@ function renderClubesPorSemana(){
     }
     const max = entries[0][1];
     const rowsHtml = entries.map(([name, count]) => `
-      <div class="cw-row" title="${escAttr(name)} · ${count} atleta${count === 1 ? '' : 's'} na ${lbl.toLowerCase()}">
+      <div class="cw-row" role="button" tabindex="0" data-lista data-clube="${escAttr(name)}" data-sem="${n}" title="${escAttr(name)} · ${count} atleta${count === 1 ? '' : 's'} na ${lbl.toLowerCase()}">
         <div class="cw-name">${escHtml(name)}</div>
         <div class="cw-bar"><div class="cw-bar-${cls}" style="width:${(count / max * 100).toFixed(2)}%;"></div></div>
         <div class="cw-counts"><span class="${cls}">${count}</span></div>
@@ -2931,7 +3123,7 @@ function renderEstadoDonut(){
   const legend = document.getElementById('donut-legend');
   const meta = document.getElementById('pag-donut-meta');
   if (!svg) return;
-  meta.textContent = total + ' inscriç' + (total === 1 ? 'ão' : 'ões');
+  meta.textContent = total + ' atleta' + (total === 1 ? '' : 's');
   // SVG: círculo com stroke-dasharray para fatias
   const r = 15.91549430918954;  // raio que dá circumf=100
   const cx = 21, cy = 21;
@@ -2969,13 +3161,13 @@ function renderAlerts(){
   const duplicates = data.filter(r => r.duplicate_warning);
 
   const groups = [
-    {id:'duplicado', tipo:'urgent', icon:'⧉', title:'Possíveis duplicados (mesmo nome + mesmas semanas)', items:duplicates, cat:'Duplicado', render:r => `<b>${r.nome}</b> · ${r.clube} · sem ${parseSems(r.semana).join('+')}`},
-    {id:'errado', tipo:'urgent', icon:'!', title:'Valor transferido incorreto', items:errado, cat:'Valor incorreto', render:r => { const {total} = calcTotal(r, cc); return `<b>${r.nome}</b> — pagou ${fmt(r.val_pago)}, falta ${fmt(total - r.val_pago)}`; }},
-    {id:'sempag', tipo:'urgent', icon:'×', title:'Sem pagamento ou comprovativo ilegível', items:semPagIleg, cat:'Sem pagamento/ilegível', render:r => `<b>${r.nome}</b>${r.nota ? ' — ' + r.nota : ''}`},
-    {id:'entrada', tipo:'warn', icon:'⏳', title:'Entrada paga · falta o restante', items:entradaFalta, cat:'Resto por pagar', render:r => { const {total} = calcTotal(r, cc); return `<b>${r.nome}</b> — pagou ${fmt(r.val_pago)}, falta ${fmt(total - r.val_pago)}`; }},
-    {id:'iban', tipo:'warn', icon:'i', title:'Sem IBAN registado', items:semIban, cat:'IBAN', render:r => `<b>${r.nome}</b>`},
-    {id:'confirm', tipo:'warn', icon:'?', title:'Desconto a confirmar', items:confirmar, cat:'Desconto', render:r => `<b>${r.nome}</b> · valor manual ${fmt(r.custom_total)}`},
-    {id:'med', tipo:'med', icon:'+', title:'Alertas médicos', items:medAlerts, cat:'Médico', render:r => `<b>${r.nome}</b>${r.alergia?' · alergia':''}${r.doenca?' · doença':''}${r.med?' · medicação':''}`},
+    {id:'duplicado', tipo:'urgent', icon:'⧉', title:'Possíveis duplicados (mesmo nome + mesmas semanas)', items:duplicates, cat:'Duplicado', render:r => `<b>${escHtml(r.nome)}</b> · ${escHtml(r.clube)} · sem ${parseSems(r.semana).join('+')}`},
+    {id:'errado', tipo:'urgent', icon:'!', title:'Valor transferido incorreto', items:errado, cat:'Valor incorreto', render:r => { const {total} = calcTotal(r, cc); return `<b>${escHtml(r.nome)}</b> — pagou ${fmt(r.val_pago)}, falta ${fmt(total - r.val_pago)}`; }},
+    {id:'sempag', tipo:'urgent', icon:'×', title:'Sem pagamento ou comprovativo ilegível', items:semPagIleg, cat:'Sem pagamento/ilegível', render:r => `<b>${escHtml(r.nome)}</b>${r.nota ? ' — ' + escHtml(r.nota) : ''}`},
+    {id:'entrada', tipo:'warn', icon:'⏳', title:'Entrada paga · falta o restante', items:entradaFalta, cat:'Resto por pagar', render:r => { const {total} = calcTotal(r, cc); return `<b>${escHtml(r.nome)}</b> — pagou ${fmt(r.val_pago)}, falta ${fmt(total - r.val_pago)}`; }},
+    {id:'iban', tipo:'warn', icon:'i', title:'Sem IBAN registado', items:semIban, cat:'IBAN', render:r => `<b>${escHtml(r.nome)}</b>`},
+    {id:'confirm', tipo:'warn', icon:'?', title:'Desconto a confirmar', items:confirmar, cat:'Desconto', render:r => `<b>${escHtml(r.nome)}</b> · valor manual ${fmt(r.custom_total)}`},
+    {id:'med', tipo:'med', icon:'+', title:'Alertas médicos', items:medAlerts, cat:'Médico', render:r => `<b>${escHtml(r.nome)}</b>${r.alergia?' · alergia':''}${r.doenca?' · doença':''}${r.med?' · medicação':''}`},
   ].filter(g => g.items.length > 0);
 
   let activeCount = 0;
@@ -2995,7 +3187,7 @@ function renderAlerts(){
       <div class="alert-body">
         ${visible.map(r => `<div class="alert-item">
           <div class="alert-item-content">${g.render(r)}</div>
-          <button class="resolve-btn" onclick="openModal('${g.id}_${r.nome.replace(/'/g,'')}','${r.nome.replace(/'/g,'')}','${g.cat}')">Resolver</button>
+          <button class="resolve-btn" onclick="openModal('${g.id}_${escAttr(r.nome.replace(/['\\]/g,''))}','${escAttr(r.nome.replace(/['\\]/g,''))}','${g.cat}')">Resolver</button>
         </div>`).join('')}
       </div>
     </div>`;
@@ -3078,6 +3270,11 @@ function getFilteredRows(){
       if (fPag === 'parcial' && st !== 'parcial') return false;
       if (fPag === 'pendente' && !(st === 'pendente' || st === 'ileg')) return false;
       if (fPag === 'problema' && st !== 'problema') return false;
+      if (fPag === 'devolver' && st !== 'devolver') return false;
+      if (fPag === 'falta' && !emFalta(r)) return false;
+      if (fPag === 'naopago' && st !== 'pendente' && st !== 'problema') return false;
+      if (fPag === 'semcontacto' && !semContactoPagamento(r)) return false;
+      if (fPag === 'confirmar' && !(r.val_pago > 0 && !r.valor_confirmado)) return false;
     }
     return true;
   });
@@ -3085,10 +3282,13 @@ function getFilteredRows(){
 
 function renderTable(){
   const clubeSelect = document.getElementById('filt-clube');
-  const currentVal = clubeSelect.value;
+  const currentVal = clubeSelect.value || clubePorRepor;
   clubeSelect.innerHTML = '<option value="">todos os clubes</option>' +
-    [...new Set(data.map(r => r.clube))].sort().map(c => `<option value="${c}">${c}</option>`).join('');
+    [...new Set(data.map(r => r.clube))].sort().map(c => `<option value="${escAttr(c)}">${escHtml(c)}</option>`).join('');
   clubeSelect.value = currentVal;
+  if (clubeSelect.selectedIndex < 0) clubeSelect.value = '';
+  if (data.length) clubePorRepor = '';
+  guardarVista();
 
   const rows = sortRows(getFilteredRows());
   // Atualiza indicadores de sort nos headers
@@ -3126,7 +3326,7 @@ function renderTable(){
     const isSel = selected.has(r.id);
     const compIsValidUrl = r.comprovativo_url && /^https?:\/\//i.test(r.comprovativo_url);
     const compLink = compIsValidUrl
-      ? `<a class="comp-link big" href="${escAttr(r.comprovativo_url)}" target="_blank" rel="noopener" title="Abrir comprovativo">📄 ver</a>`
+      ? `<a class="comp-link big" href="${escAttr(r.comprovativo_url)}" target="_blank" rel="noopener" title="Abrir comprovativo" aria-label="Abrir comprovativo">📄</a>`
       : (r.comprovativo_url ? `<span class="comp-link big" style="opacity:0.5;cursor:help;" title="URL inválido — corre fixComprovativoUrls no Apps Script. Texto: ${escAttr(r.comprovativo_url)}">📄 ?</span>` : '');
     const ocrBtn = (r.comprovativo_url && (r.val_pago == null || r.val_pago === 0))
       ? `<span class="row-act" style="font-size:11px;" title="Ler valor automaticamente do comprovativo" onclick="ocrComprovativo('${r.id}')">🔍</span>` : '';
@@ -3141,7 +3341,7 @@ function renderTable(){
         confCell = `<span class="conf-box conf-off" title="Valor por confirmar (lido por OCR). Clica para confirmar." onclick="toggleConfirm('${r.id}', true)">⚠</span>`;
       }
     } else {
-      confCell = '<span style="color:var(--mid-gray)">—</span>';
+      confCell = '';
     }
     const devidoOverridden = r.valor_devido_override != null;
     const devidoCell = `<input class="pago-edit ${devidoOverridden ? 'overridden' : ''}" type="number" min="0" step="1" value="${total}" onblur="saveDevidoOverride('${r.id}', this.value, ${total})" onkeydown="if(event.key==='Enter')this.blur();" title="${devidoOverridden ? 'Override manual ativo. Apaga e Enter para repor cálculo automático.' : 'Valor calculado. Edita para forçar valor manual.'}">${devidoOverridden ? '<span class="reset-override" onclick="saveDevidoOverride(\''+r.id+'\', \'\', '+total+')" title="Repor cálculo automático">↺</span>' : ''}`;
@@ -3172,23 +3372,22 @@ function renderTable(){
       chevronTitle = isExpanded ? 'Fechar painel' : 'Abrir painel · enviar email';
     }
     const chevron = `<span class="${chevronCls}" onclick="event.stopPropagation(); toggleAtletaExpand('${r.id}')" title="${escAttr(chevronTitle)}">${chevronGlyph}</span>`;
-    const dataRow = `<tr class="${isSel ? 'selected' : ''}${isExpanded ? ' parent-expanded' : ''}" data-id="${r.id}">
+    const dataRow = `<tr class="${isSel ? 'selected' : ''}${isExpanded ? ' parent-expanded' : ''} ${linhaAlerta(r)}" data-id="${r.id}">
       <td class="col-check"><span class="row-check ${isSel ? 'checked' : ''}" onclick="toggleRow('${r.id}')">${isSel ? '✓' : ''}</span></td>
       <td class="num-cell">${r.num != null ? String(r.num).padStart(2,'0') : '—'}</td>
-      <td class="atleta">
-        <div class="atleta-name-row"><span class="atleta-name" onclick="openAtletaDetail('${r.id}')" title="Ver histórico do dinheiro">${escHtml(r.nome)}</span>${flags}${chevron}</div>
-        <div class="atleta-encarregado" title="Encarregado · útil para identificar transferências bancárias">${escHtml(r.encarregado || '')}${(r._raw && r._raw.iban) ? ` · <span class="atleta-iban" title="IBAN do encarregado (cópia ao clicar)" onclick="event.stopPropagation(); copyIban('${escAttr(r._raw.iban)}', this)">${escHtml(String(r._raw.iban).replace(/\s+/g,'').slice(-4).padStart(4,'•'))}</span>` : ''}</div>
-        <div class="atleta-icons">${contactBtns}${acts}</div>
-      </td>
+      <td class="atleta"><div class="atleta-linha">
+        <div class="atleta-txt"><div class="atleta-name-row"><span class="atleta-name" onclick="openAtletaDetail('${r.id}')" title="Ver histórico do dinheiro">${escHtml(r.nome)}</span>${flags}${chevron}</div>
+        <div class="atleta-encarregado" title="${escAttr((r.encarregado || 'Encarregado') + ' · útil para identificar transferências bancárias')}"><span class="enc-nome">${escHtml(r.encarregado || '')}</span>${(r._raw && r._raw.iban) ? `&nbsp;·&nbsp;<span class="atleta-iban" title="IBAN do encarregado (cópia ao clicar)" data-copiar="${escAttr(String(r._raw.iban).replace(/\s+/g, ''))}">${escHtml(String(r._raw.iban).replace(/\s+/g,'').slice(-4).padStart(4,'•'))}</span>` : ''}</div>
+        </div><div class="atleta-icons">${contactBtns}${acts}</div>
+      </div></td>
       <td class="clube">${escHtml(r.clube)}</td>
       <td>${semBadge(r.semana)}</td>
       <td><span class="badge ${r.tipo === 'Interno' ? 'b-int' : 'b-ext'}" style="cursor:pointer;" title="Carregar para alterar (Interno ↔ Externo)" onclick="openOpcao('${r.id}')">${r.tipo === 'Interno' ? 'int' : 'ext'}</span></td>
       <td>${descCell}</td>
       <td class="devido col-num">${devidoCell}</td>
-      <td class="pago col-num">${valPagoCell}${compLink}${ocrBtn}</td>
+      <td class="pago col-num"><span class="pago-linha">${ocrBtn}${compLink}${valPagoCell}</span></td>
       <td class="falta col-num ${falta && falta > 0 ? 'red' : (falta === 0 ? 'green' : '')}">${falta == null ? '?' : falta === 0 ? '—' : fmt(falta)}</td>
-      <td>${stB}</td>
-      <td style="text-align:center;">${confCell}</td>
+      <td class="estado"><span class="estado-linha">${stB}${confCell}</span></td>
     </tr>`;
     const expandRow = isExpanded ? renderAtletaPanel(r, trabItem, isResolved) : '';
     return dataRow + expandRow;
@@ -3345,9 +3544,10 @@ function renderAtletaPanel(r, item, isResolved){
   const sendBtn = hasEmail
     ? `<button class="trab-act primary" onclick="submitEmailFromPanel('${r.id}')" title="Cria rascunho branded no Gmail (revisão antes de enviar)">✉ Criar rascunho branded</button>`
     : `<span class="email-panel-disabled-note">Sem email do encarregado — não é possível criar rascunho.</span>`;
+  const telHtml = r.telefone ? ` · <span class="copiavel" data-copiar="${escAttr(String(r.telefone).trim())}" title="Copiar telefone">${escHtml(r.telefone)}</span>` : '';
   const destinatario = hasEmail
-    ? `<span class="email-panel-dest">Para: <b>${escHtml(r.encarregado || 'Encarregado')}</b> &lt;${escHtml(r.email_enc)}&gt;</span>`
-    : `<span class="email-panel-dest" style="color:var(--orange-accent);">Sem email</span>`;
+    ? `<span class="email-panel-dest">Para: <b>${escHtml(r.encarregado || 'Encarregado')}</b> · <span class="copiavel" data-copiar="${escAttr(r.email_enc)}" title="Copiar email">${escHtml(r.email_enc)}</span>${telHtml}</span>`
+    : `<span class="email-panel-dest" style="color:var(--orange-accent);">Sem email${telHtml}</span>`;
   const emailBlock = `<div class="email-panel">
     <div class="email-panel-head">
       <span class="email-panel-label">✉ Enviar email</span>
@@ -3362,7 +3562,7 @@ function renderAtletaPanel(r, item, isResolved){
       ${waBtn}
     </div>
   </div>`;
-  return `<tr class="row-expand" data-parent="${r.id}"><td colspan="12">
+  return `<tr class="row-expand" data-parent="${r.id}"><td colspan="11">
     ${problemaBlock}
     ${emailBlock}
   </td></tr>`;
@@ -3394,14 +3594,6 @@ async function reopenAtletaTrab(itemId, atletaId){
   } catch (e) {
     toast('Erro a guardar: ' + e.message, true);
   }
-}
-function copyIban(iban, el){
-  if (!iban) return;
-  navigator.clipboard.writeText(String(iban).replace(/\s+/g,'')).then(() => {
-    const orig = el.textContent;
-    el.textContent = '✓ copiado';
-    setTimeout(() => { el.textContent = orig; }, 1200);
-  }).catch(() => toast('Não foi possível copiar', true));
 }
 function escAttr(s){ return escHtml(s).replace(/`/g,'&#96;'); }
 
@@ -3835,7 +4027,7 @@ function renderEliminados(){
     return;
   }
   document.getElementById('elim-content').innerHTML = `
-    <div class="card" style="padding:0;overflow:hidden;">
+    <div class="card" style="padding:0;overflow-x:auto;">
       <table class="elim-table">
         <thead><tr>
           <th>Atleta</th><th>Clube</th><th>Eliminado em</th><th>Por</th><th>Motivo</th><th title="Dinheiro que ficou connosco neste cancelamento — conta como receita nas Finanças">€ retido</th><th></th>
@@ -4045,17 +4237,17 @@ function renderAtletaDetail(r, movs){
   let estadoBanner = 'pendente';
   if (saldo === 0) { estadoLabel = 'sem entradas confirmadas em conta'; estadoBanner = 'pendente'; }
   else if (Math.abs(diff) < 0.01) { estadoLabel = 'pago integralmente · OK'; estadoBanner = 'pago'; }
-  else if (diff < 0) { estadoLabel = `falta receber ${Math.abs(diff).toFixed(0)}€`; estadoBanner = 'parcial'; }
-  else { estadoLabel = `excesso de ${diff.toFixed(0)}€ · a devolver`; estadoBanner = 'devolver'; }
+  else if (diff < 0) { estadoLabel = `falta receber ${eur(Math.abs(diff))}`; estadoBanner = 'parcial'; }
+  else { estadoLabel = `excesso de ${eur(diff)} · a devolver`; estadoBanner = 'devolver'; }
 
   const html = `
     <div class="ad-section">
       <div class="ad-section-title">Identidade</div>
       <div class="ad-grid">
         <div><b>Encarregado:</b> ${escHtml(r.encarregado || '—')}</div>
-        <div><b>Email:</b> ${escHtml(r.email_enc || '—')}</div>
-        <div><b>Telefone:</b> ${escHtml(r.telefone || '—')}</div>
-        <div><b>IBAN devolução:</b> <code style="font-size:11px;">${escHtml(r._raw && r._raw.iban || '—')}</code></div>
+        <div><b>Email:</b> ${r.email_enc ? `<span class="copiavel" data-copiar="${escAttr(r.email_enc)}" title="Copiar email">${escHtml(r.email_enc)}</span>` : '—'}</div>
+        <div><b>Telefone:</b> ${r.telefone ? `<span class="copiavel" data-copiar="${escAttr(String(r.telefone).trim())}" title="Copiar telefone">${escHtml(r.telefone)}</span>` : '—'}</div>
+        <div><b>IBAN devolução:</b> ${r._raw && r._raw.iban ? `<code class="copiavel" style="font-size:11px;" data-copiar="${escAttr(String(r._raw.iban).replace(/\s+/g, ''))}" title="Copiar IBAN">${escHtml(r._raw.iban)}</code>` : '—'}</div>
       </div>
     </div>
     <div class="ad-section">
@@ -4063,9 +4255,9 @@ function renderAtletaDetail(r, movs){
       <div class="ad-grid">
         <div><b>Semanas:</b> ${escHtml(r.semana || '—')}</div>
         <div><b>Tipo:</b> ${escHtml(r.tipo || '—')}</div>
-        <div><b>Devido:</b> ${devido}€ ${p.info && p.info.desc ? '(com desconto: ' + (r.desconto_motivo || '—') + ')' : ''}</div>
+        <div><b>Devido:</b> ${eur(devido)} ${p.info && p.info.desc ? '(com desconto: ' + escHtml(r.desconto_motivo || '—') + ')' : ''}</div>
         <div><b>Comprovativo:</b> ${compHtml}</div>
-        <div><b>Valor lido OCR:</b> ${r.val_pago != null ? r.val_pago + '€' : '—'} ${r.valor_confirmado ? '✓ confirmado' : '⚠ por confirmar'}</div>
+        <div><b>Valor lido OCR:</b> ${r.val_pago != null ? eur(r.val_pago) : '—'} ${r.valor_confirmado ? '✓ confirmado' : '⚠ por confirmar'}</div>
       </div>
     </div>
     <div class="ad-section">
@@ -4075,7 +4267,7 @@ function renderAtletaDetail(r, movs){
         : movs.map(m => `
           <div class="ad-row ${m.confirmado ? 'confirmado' : ''}">
             <span class="ad-data">${fmtBancoDate(m.data_operacao)}</span>
-            <span class="ad-valor ${m.valor < 0 ? 'neg' : ''}">${m.valor >= 0 ? '+' : ''}${Number(m.valor).toFixed(0)}€</span>
+            <span class="ad-valor ${m.valor < 0 ? 'neg' : ''}">${m.valor >= 0 ? '+' : ''}${eur(m.valor)}</span>
             <span><b>${escHtml(m.nome_ordenante)}</b><br><span class="ad-source">${escHtml(m.filename || '')}${m.info_adicional && m.info_adicional !== 'NOTPROVIDED' ? ' · ' + escHtml(m.info_adicional) : ''}</span></span>
             <span>
               ${m.confirmado
@@ -4087,10 +4279,10 @@ function renderAtletaDetail(r, movs){
       }
     </div>
     <div class="ad-totals">
-      <div><div class="ad-total-num">${devido}€</div><div class="ad-total-lbl">Devido</div></div>
-      <div><div class="ad-total-num" style="color:var(--green-dark);">${totalRecebido.toFixed(0)}€</div><div class="ad-total-lbl">Recebido</div></div>
-      <div><div class="ad-total-num" style="color:#c0392b;">${totalDevolvido.toFixed(0)}€</div><div class="ad-total-lbl">Devolvido</div></div>
-      <div><div class="ad-total-num" style="color:var(--charcoal);">${saldo.toFixed(0)}€</div><div class="ad-total-lbl">Saldo</div></div>
+      <div><div class="ad-total-num">${eur(devido)}</div><div class="ad-total-lbl">Devido</div></div>
+      <div><div class="ad-total-num" style="color:var(--green-dark);">${eur(totalRecebido)}</div><div class="ad-total-lbl">Recebido</div></div>
+      <div><div class="ad-total-num" style="color:#c0392b;">${eur(totalDevolvido)}</div><div class="ad-total-lbl">Devolvido</div></div>
+      <div><div class="ad-total-num" style="color:var(--charcoal);">${eur(saldo)}</div><div class="ad-total-lbl">Saldo</div></div>
     </div>
     <div class="ad-state-banner ${estadoBanner}">${estadoLabel}</div>
   `;
@@ -4493,7 +4685,7 @@ function bancoRenderAtleta(r){
     <span class="ba-nome"><b>${escHtml(r.nome)}</b><br><small style="color:var(--mid-gray)">${escHtml(r.clube || '')}</small></span>
     <span class="ba-valor">${semValor
       ? `<input class="pago-edit" type="number" min="0" step="1" placeholder="valor?" style="width:76px" title="O valor do comprovativo não foi lido sozinho. Abre o comprovativo e escreve o valor." onblur="savePagamento('${r.id}', this.value, 0)" onkeydown="if(event.key==='Enter')this.blur();"><br><small style="font-family:var(--font-body);font-size:10.5px;color:#b5651d">valor por ler</small>`
-      : r.val_pago + '€'}</span>
+      : eur(r.val_pago)}</span>
     <span class="ba-links">${compLink} ${extLink}</span>
     <span class="ba-action">${action}</span>
   </div>`;
@@ -4711,7 +4903,7 @@ function buildTrabalhoItems(){
         tipoLabel: 'Valor errado',
         tipoClass: 'problema',
         subjectShort: 'Pagamento da inscrição',
-        detail: `Pagou ${r.val_pago}€ · Esperado ${p.devido}€ · Falta ${p.falta}€`,
+        detail: `Pagou ${eur(r.val_pago)} · Esperado ${eur(p.devido)} · ${p.falta > 0 ? 'Falta ' + eur(p.falta) : 'Pagou a mais ' + eur(r.val_pago - p.devido)}`,
         body: `Boa tarde,\n\nAo verificarmos o pagamento da inscrição de ${r.nome} no Campo de Formação Técnica ${edAno()}, detetámos que o valor recebido (${r.val_pago}€) não corresponde ao esperado (${p.devido}€). Falta ${p.falta}€.\n\nPode confirmar e regularizar?\n\nIBAN: PT50 0007 0000 0065 0137 6512 3\n\nObrigado,\nEquipa CFT`
       });
     } else if (st === 'pendente' && (r.val_pago == null || r.val_pago === 0)) {
@@ -4721,7 +4913,7 @@ function buildTrabalhoItems(){
         tipoLabel: 'Sem pagamento',
         tipoClass: 'sempag',
         subjectShort: 'Pagamento da inscrição',
-        detail: `Sem pagamento confirmado · ${(p.devido || 0)}€`,
+        detail: `Sem pagamento confirmado · ${eur(p.devido)}`,
         body: `Boa tarde,\n\nAinda não recebemos o pagamento da inscrição de ${r.nome} no Campo de Formação Técnica ${edAno()}. Valor: ${p.devido || 0}€.\n\nIBAN: PT50 0007 0000 0065 0137 6512 3\n\nApós a transferência, envie comprovativo para este email.\n\nObrigado,\nEquipa CFT`
       });
     } else if (st === 'parcial') {
@@ -4731,7 +4923,7 @@ function buildTrabalhoItems(){
         tipoLabel: 'Pagamento parcial',
         tipoClass: 'parcial',
         subjectShort: 'Resto do pagamento',
-        detail: `Pagou ${r.val_pago}€ · Falta ${p.falta || 0}€`,
+        detail: `Pagou ${eur(r.val_pago)} · Falta ${eur(p.falta)}`,
         body: `Boa tarde,\n\nLembramos que falta liquidar ${p.falta || 0}€ da inscrição de ${r.nome}. Prazo final: 21 de junho.\n\nIBAN: PT50 0007 0000 0065 0137 6512 3\n\nObrigado,\nEquipa CFT`
       });
     } else if (st === 'devolver') {
@@ -4741,7 +4933,7 @@ function buildTrabalhoItems(){
         tipoLabel: 'A devolver',
         tipoClass: 'devolver',
         subjectShort: 'Devolução de valor',
-        detail: `Pagou ${r.val_pago}€ · Devolver ${(p.sobra || 0)}€`,
+        detail: `Pagou ${eur(r.val_pago)} · Devolver ${eur(p.sobra)}`,
         body: `Boa tarde,\n\nO valor recebido para a inscrição de ${r.nome} foi superior ao esperado. Vamos devolver-lhe ${p.sobra || 0}€.\n\nPor favor confirme o IBAN para a devolução.\n\nObrigado,\nEquipa CFT`
       });
     }
@@ -5051,24 +5243,30 @@ function _localUpdate(id, patch){
   data = dataAll.filter(a => a.ativo);
   renderTable();
 }
-function _bgRefresh(){ setTimeout(refreshNow, 800); }
+function _bgRefresh(){ setTimeout(refreshQuandoLivre, 800); }
 
+// Etiqueta do desconto. Os automáticos (clube 8+, 2 semanas) não se editam; os outros abrem o menu ao clicar.
 function renderDescCell(r){
   const m = r.desconto_motivo;
-  if (m === '8 atletas') return '<span class="desc-tag desc-auto">Sim: 8 atletas</span>';
-  if (m === '≥2 semanas') return '<span class="desc-tag desc-auto">Sim: ≥2 semanas</span>';
-  let cur = 'nao';
-  let curLabel = 'Sim: outro motivo…';
-  if (m === 'irmão') cur = 'irmao';
-  else if (m && m !== 'irmão' && m !== '8 atletas' && m !== '≥2 semanas') {
-    cur = 'outro';
-    curLabel = 'Sim: ' + m;
-  }
-  return '<select class="desc-select" onchange="setDesc(\'' + r.id + '\', this.value)">' +
-    '<option value="nao"' + (cur==='nao'?' selected':'') + '>Não</option>' +
-    '<option value="irmao"' + (cur==='irmao'?' selected':'') + '>Sim: irmão</option>' +
-    '<option value="outro"' + (cur==='outro'?' selected':'') + '>' + (cur==='outro' ? curLabel : 'Sim: outro motivo…') + '</option>' +
-    '</select>';
+  if (r.tipo === 'Externo') return '<span class="desc-tag desc-nao" title="Externo não tem desconto">—</span>';
+  if (m === '8 atletas' || m === '8 inscrições') return '<span class="desc-tag desc-auto" title="Automático: clube com 8 ou mais inscrições">Clube 8+</span>';
+  if (m === '≥2 semanas') return '<span class="desc-tag desc-auto" title="Automático: inscrito nas 2 semanas">2 sem.</span>';
+  const txt = !m ? '—' : m === 'irmão' ? 'Irmão' : m;
+  return `<button type="button" class="desc-tag ${m ? 'desc-sim' : 'desc-nao'}" onclick="editDesc('${r.id}', this)" title="${escAttr(m ? 'Desconto: ' + m + ' · carrega para alterar' : 'Sem desconto · carrega para alterar')}">${escHtml(txt)}</button>`;
+}
+function editDesc(id, btn){
+  const r = (dataAll || []).find(a => a.id === id);
+  if (!r) return;
+  const m = r.desconto_motivo, cur = !m ? 'nao' : m === 'irmão' ? 'irmao' : 'outro';
+  const sel = document.createElement('select');
+  sel.className = 'desc-select';
+  [['nao', 'Não'], ['irmao', 'Sim: irmão'], ['outro', cur === 'outro' ? 'Sim: ' + m : 'Sim: outro motivo…']].forEach(([v, t]) => {
+    const o = new Option(t, v); o.selected = v === cur; sel.add(o);
+  });
+  sel.onchange = () => { sel.onblur = null; setDesc(id, sel.value); };
+  sel.onblur = () => renderTable();
+  btn.replaceWith(sel);
+  sel.focus();
 }
 
 async function setDesc(id, choice){
@@ -5199,9 +5397,35 @@ function toggleAnonimizar(){
 
 // ============ REFRESH / BOOTSTRAP ============
 let refreshTimer = null;
+// Estado do ecrã enquanto não há dados: 'espera' (blocos cinzentos), 'erro' ou '' (normal).
+let temDados = false;
+function estadoCarga(e, msg){
+  document.body.classList.toggle('sem-dados', e === 'espera' || e === 'erro');
+  document.body.classList.toggle('carga-erro', e === 'erro');
+  const m = document.getElementById('espera-msg'); if (m) m.textContent = msg || '';
+}
+// Está alguém a escrever num campo que o próximo desenho da página apagaria?
+function aEditar(){
+  const a = document.activeElement;
+  return !!(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.closest('.panel') && !a.closest('.list-toolbar, .hist-toolbar, .banco-toolbar'));
+}
+// Atualizações automáticas esperam que se acabe de escrever.
+let refreshEspera = null;
+function refreshQuandoLivre(){
+  clearTimeout(refreshEspera);
+  if (aEditar()) refreshEspera = setTimeout(refreshQuandoLivre, 3000);
+  else refreshNow();
+}
+// Com um campo de valor selecionado, a roda do rato mudava o número sem se dar conta.
+document.addEventListener('wheel', () => { const a = document.activeElement; if (a && a.type === 'number') a.blur(); }, { passive: true });
+// Alteração cancelada no arquivo 2026: repõe o que está na Sheet.
+window.addEventListener('cft-cancelado', () => { trabResolvedLocal.clear(); trabUnresolvedLocal.clear(); refreshNow(); });
+
 async function refreshNow(){
   const btn = document.getElementById('btn-refresh');
   if (btn) btn.classList.add('spinning');
+  if (!temDados) estadoCarga('espera');
+  if (!Api.lastUpdate) formatLastUpdate();
   try {
     const all = await Api.getAll();
     dataAll = all.atletas;
@@ -5213,10 +5437,14 @@ async function refreshNow(){
     financasBackend = all.financas || { despesas: [], margemAlvo: 35 };
     finState = financasBackend;
     plLoaded = true;
+    temDados = true; estadoCarga('');
     renderAll();
   } catch (e) {
     // Resposta de outra edição (trocou-se de 2026/2027 a meio): ignora, já vem outra a caminho.
-    if (!e.stale) toast('Erro a atualizar: ' + e.message, true);
+    if (!e.stale) {
+      toast('Erro a atualizar: ' + e.message, true);
+      if (!temDados) estadoCarga('erro', e.message);
+    }
   } finally {
     if (btn) btn.classList.remove('spinning');
   }
@@ -5480,7 +5708,9 @@ function renderActionsMini(){
   const meta = document.getElementById('actions-mini-meta');
   if (!body) return;
 
-  const cc = clubeCounts();
+  // O desconto de clube conta INSCRIÇÕES (2 semanas = 2), como o cálculo dos preços.
+  const cc = {};
+  data.forEach(r => { if (r.clube) cc[r.clube] = (cc[r.clube] || 0) + parseSems(r.semana).length; });
   const rows = [];
 
   // Linha 1: Promover desconto · clubes quase lá
@@ -5505,15 +5735,7 @@ function renderActionsMini(){
   }
 
   // Linha 2: Pagamento em falta · sem contacto há > 7 dias
-  const reenviar = data.filter(r => {
-    if (!r.ativo) return false;
-    if (r.comprovativo_url && !(Number(r.val_pago) > 0)) return false;  // vai para «comprovativos por ler»
-    const idade = daysSince(r.ts);
-    if (idade !== null && idade < 7) return false;
-    const st = paymentStatus(r).st;
-    if (!['pendente','parcial','problema'].includes(st)) return false;
-    return !recentlySentKind(r.id, 'problema', 7);
-  });
+  const reenviar = data.filter(semContactoPagamento);
   const porLer = data.filter(r => r.ativo && r.comprovativo_url && !(Number(r.val_pago) > 0) && !r.bank_confirmed_em);
   if (porLer.length > 0) {
     rows.push(`<div class="actions-mini-row">
@@ -5526,7 +5748,7 @@ function renderActionsMini(){
     rows.push(`<div class="actions-mini-row">
       <span class="am-icon warn">!</span>
       <span class="am-text">Pagamento em falta · <b>${reenviar.length}</b> atleta${reenviar.length === 1 ? '' : 's'} sem contacto há &gt; 7 dias</span>
-      <button class="am-cta" onclick="showTab('list'); quickFilter('problema');">ver inscrições</button>
+      <button class="am-cta" data-lista data-pag="semcontacto">ver inscrições</button>
     </div>`);
   }
 
@@ -5536,7 +5758,7 @@ function renderActionsMini(){
     rows.push(`<div class="actions-mini-row">
       <span class="am-icon">⚠</span>
       <span class="am-text"><b>${porConfirmar.length}</b> pagamento${porConfirmar.length === 1 ? '' : 's'} por confirmar manualmente</span>
-      <button class="am-cta" onclick="showTab('list');">ver inscrições</button>
+      <button class="am-cta" data-lista data-pag="confirmar">ver inscrições</button>
     </div>`);
   }
 
@@ -5834,14 +6056,6 @@ async function enviarPromoClube(atletaIds){
   } else {
     toast('Falha a criar rascunhos: ' + (errs[0] || 'desconhecido'), true);
   }
-}
-
-function abrirClubeNaLista(clube){
-  showTab('list');
-  setTimeout(() => {
-    const inp = document.getElementById('filt-clube');
-    if (inp) { inp.value = clube; renderTable(); }
-  }, 50);
 }
 
 function abrirAtletaNaLista(id){
@@ -6162,6 +6376,7 @@ Auth.onChange((token, email) => {
     emailsBackend = cached.emails;
     configBackend = cached.config;
     if (cached.financas) { financasBackend = cached.financas; finState = financasBackend; }
+    temDados = true; estadoCarga('');
     renderAll();
     const meta = document.getElementById('live-meta');
     if (meta) meta.innerHTML = '<span class="live-dot" style="background:#ffc857;"></span>cache · a sincronizar…';
@@ -6169,7 +6384,7 @@ Auth.onChange((token, email) => {
   // 2. Refresh em background — actualiza para dados frescos
   refreshNow();
   if (refreshTimer) clearInterval(refreshTimer);
-  refreshTimer = setInterval(refreshNow, 300000);  // 5 min — clica "↻ Atualizar" para forçar
+  refreshTimer = setInterval(refreshQuandoLivre, 300000);  // 5 min — clica "↻ Atualizar" para forçar
 });
 
 // ============================================================
@@ -6807,6 +7022,10 @@ function setEdicao(ano){
     const cached = Api.getCachedSync();
     dataAll = cached ? cached.atletas : []; data = dataAll.filter(a => a.ativo);
     if (cached) { historicoBackend = cached.historico; emailsBackend = cached.emails; configBackend = cached.config; }
+    // Filtros e seleção são de uma edição só: não passam para a outra.
+    selected.clear(); expandedAtletas.clear(); clubePorRepor = '';
+    VISTA_FILTROS.forEach(id => { document.getElementById(id).value = ''; });
+    temDados = !!cached; estadoCarga(cached ? '' : 'espera');
     try { renderAll(); } catch (e) {}
     refreshNow();
   }
@@ -6815,7 +7034,7 @@ function setEdicao(ano){
   if (p26) p26.classList.toggle('active', ano === '2026');
   if (p27) p27.classList.toggle('active', ano === '2027');
   const be = document.getElementById('brand-edition');
-  if (be) be.textContent = ano === '2026' ? '4ª edição · 2026 · arquivo' : '5ª edição · 2027 · em preparação';
+  if (be) be.textContent = ano === '2026' ? '4ª edição · 2026 · arquivo' : '5ª edição · 2027 · ' + edFase('2027');
   showTab('overview');
 }
 // O chip «Conta» abre o Plano e prazos, onde está o saldo editável.
@@ -6824,7 +7043,7 @@ function goBancoReal(){ setEdicao('2027'); showTab('plano2027'); closeSide(); }
 // ============ BANCO · saldo real partilhado (chip no nav + Plano 2027) ============
 // Fonte: extrato NovoBanco (APDFE). Atualizar à mão quando houver movimentos.
 const BANCO_REAL_KEY = 'cft_banco_real_v2';  // v2 (22/11/2026): ignora valores antigos guardados no browser
-function fmt2(v){ return (Number(v) || 0).toLocaleString('pt-PT', { style: 'currency', currency: 'EUR', minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+function fmt2(v){ return (Number(v) || 0).toLocaleString('pt-PT', { style: 'currency', currency: 'EUR', minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: 'always' }); }
 function bancoRealLoad(){
   try {
     const s = JSON.parse(localStorage.getItem(BANCO_REAL_KEY));
@@ -7000,6 +7219,7 @@ window.addEventListener('DOMContentLoaded', () => {
   // Abre sempre em 2027; o arquivo 2026 só se abre de propósito (link discreto no menu).
   try { localStorage.removeItem(EDICAO_KEY); } catch (e) {}
   setEdicao('2027');
+  reporVista();
   updateNavBanco();
   // Wire sortable headers
   document.querySelectorAll('.th-sort').forEach(th => {
