@@ -2585,25 +2585,27 @@ function jnKpis(){
 function jnTerreno(dataIso){
   const ini = new Date('2026-11-25T00:00:00'), fim = new Date('2027-07-24T00:00:00');
   const x = d => 30 + 790 * Math.max(0, Math.min(1, (new Date(d + 'T00:00:00') - ini) / (fim - ini)));
-  const yOf = d => d <= '2026-12-24' ? 128 : d <= '2027-03-31' ? 100 : 74;
-  const xN = x('2026-12-25'), xA = x('2027-04-01'), xC1 = x('2027-07-11'), xC2 = x('2027-07-18');
+  const yOf = d => d <= '2026-12-31' ? 128 : d <= '2027-03-31' ? 100 : 74;
+  const xN = x('2027-01-01'), xA = x('2027-04-01'), xC1 = x('2027-07-11'), xC2 = x('2027-07-18');
   const hx = x(dataIso), hy = yOf(dataIso);
+  // Perto de uma data marcada, «HOJE» passa para cima para não tapar a etiqueta.
+  const junto = [xN - 8, xA - 8, x('2027-06-21')].some(d => Math.abs(d - hx) < 40);
   const t = (X, Y, s, c, w) => `<text x="${X.toFixed(0)}" y="${Y}" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="12" font-weight="${w || 600}" letter-spacing="1" fill="${c || '#5F5E57'}">${s}</text>`;
-  return `<svg viewBox="0 0 840 170" role="img" aria-label="Caminho até ao campo: o preço sobe a 25 de dezembro e a 1 de abril; o campo é de 11 a 24 de julho.">
+  return `<svg viewBox="0 0 840 170" role="img" aria-label="Caminho até ao campo: o preço sobe a 1 de janeiro e a 1 de abril; o campo é de 11 a 24 de julho.">
     <path d="M20 128 L${(xN-8).toFixed(0)} 128 C${(xN-2).toFixed(0)} 128 ${(xN-2).toFixed(0)} 100 ${(xN+6).toFixed(0)} 100 L${(xA-8).toFixed(0)} 100 C${(xA-2).toFixed(0)} 100 ${(xA-2).toFixed(0)} 74 ${(xA+6).toFixed(0)} 74 L${(xC1-22).toFixed(0)} 74 C${(xC1-14).toFixed(0)} 74 ${(xC1-10).toFixed(0)} 50 ${(xC1-4).toFixed(0)} 42 C${(xC1+4).toFixed(0)} 32 ${(xC1+10).toFixed(0)} 34 ${((xC1+xC2)/2).toFixed(0)} 44 C${(xC2-2).toFixed(0)} 32 ${(xC2+6).toFixed(0)} 30 ${(xC2+12).toFixed(0)} 42 C${(xC2+16).toFixed(0)} 50 ${(xC2+18).toFixed(0)} 58 822 60" fill="none" stroke="#1C1C18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="${(xN-8).toFixed(0)}" cy="128" r="5" fill="#1C1C18"/>${t(xN-8, 152, '24/12')}
+    <circle cx="${(xN-8).toFixed(0)}" cy="128" r="5" fill="#1C1C18"/>${t(xN-8, 152, '31/12')}
     <circle cx="${(xA-8).toFixed(0)}" cy="100" r="5" fill="#1C1C18"/>${t(xA-8, 124, '31/3')}
     <circle cx="${x('2027-06-21').toFixed(0)}" cy="74" r="4.5" fill="#B4AE9E"/>${t(x('2027-06-21'), 98, '21/6 · resto')}
     <circle cx="${(xC1-4).toFixed(0)}" cy="42" r="9" fill="#1C1C18"/><circle cx="${(xC2+12).toFixed(0)}" cy="42" r="9" fill="#1C1C18"/>
     ${t((xC1+xC2)/2 + 4, 16, 'CAMPO · JULHO', '#1C1C18', 700)}
-    <circle cx="${hx.toFixed(0)}" cy="${hy}" r="9" fill="#78C832"/>${t(hx, hy + 26, 'HOJE', '#2D6B3C', 700)}
+    <circle cx="${hx.toFixed(0)}" cy="${hy}" r="9" fill="#78C832"/>${t(hx - (junto ? 14 : 0), hy + (junto ? -16 : 26), 'HOJE', '#2D6B3C', 700)}
   </svg>`;
 }
 function jnActs(dataIso){
-  const dN = jnDias('2026-12-24');
+  const dN = jnDias('2026-12-31');
   const a = [
-    { on: dataIso <= '2026-12-24', h: 'Até 24 dez', p: '350 € ou 315 € com desconto.' + (dN >= 0 ? ` Faltam ${dN} dia${dN === 1 ? '' : 's'}.` : '') },
-    { on: dataIso > '2026-12-24' && dataIso <= '2027-03-31', h: '25 dez – 31 mar', p: '375 € ou 335 € com desconto. Em 2026, mais de metade inscreveu-se depois de março.' },
+    { on: dataIso <= '2026-12-31', h: 'Até 31 dez', p: '350 € ou 315 € com desconto.' + (dN >= 0 ? ` Faltam ${dN} dia${dN === 1 ? '' : 's'}.` : '') },
+    { on: dataIso > '2026-12-31' && dataIso <= '2027-03-31', h: '1 jan – 31 mar', p: '375 € ou 335 € com desconto. Em 2026, mais de metade inscreveu-se depois de março.' },
     { on: dataIso > '2027-03-31', h: 'Abril – julho', p: '395 € ou 355 € com desconto. Resto pago até 21/6; campo de 11 a 24 de julho.' }
   ];
   return `<div class="jn-acts">${a.map(x => `<div class="jn-act${x.on ? ' now' : ''}"><b>${x.h}</b><p>${x.p}</p></div>`).join('')}</div>`;
@@ -5488,7 +5490,7 @@ function _cftMarcos(){
   const cfgWeek2 = new Date(cfgStart.getTime() + 7 * 86400000);
   return [
     { key: 'abertura', label: 'Abertura das inscrições',  date: new Date(edCfg().abertura) },
-    ...(edAno() === '2027' ? [{ key: 'natal', label: 'Fim do preço de Natal', date: new Date('2026-12-24') }] : []),
+    ...(edAno() === '2027' ? [{ key: 'natal', label: 'Fim do preço de Natal', date: new Date('2026-12-31') }] : []),
     { key: 'cutoff',   label: edAno() === '2027' ? 'Fim do 2º escalão de preço' : 'Fim do desconto', date: cfgCutoff },
     { key: 'aviso',    label: 'Enviar aviso',             sub: '2 semanas para o final do prazo de pagamento',
       date: avisoPrazo,
@@ -7071,7 +7073,7 @@ const P27_DL_DEFAULT = [
   { d: '2026-09-15', l: 'Balanço 2026 + definir preços 2027 (com o Miguel)', done: true },
   { d: '2026-11-21', l: 'Pavilhão e datas confirmados (Miguel)', done: true },
   { d: '2026-11-25', l: 'Abrir inscrições (email às famílias; divulgação pública a 27/11)' },
-  { d: '2026-12-24', l: 'Fim do preço de Natal (350 € / 315 € com desconto)' },
+  { d: '2026-12-31', l: 'Fim do preço de Natal (350 € / 315 € com desconto)' },
   { d: '2027-03-31', l: 'Fim do 2º escalão (375 € / 335 € com desconto)' },
   { d: '2027-06-07', l: 'Enviar aviso de prazo de pagamento' },
   { d: '2027-06-21', l: 'Prazo final de pagamento do resto' },
@@ -7205,8 +7207,8 @@ function renderPlano2027(){
     <table class="p27-tbl">
       <thead><tr><th>Inscrição (por semana)</th><th style="text-align:right">Sem desconto</th><th style="text-align:right">Com desconto</th></tr></thead>
       <tbody>
-        <tr><td>Até 24/12/2026 (Natal)</td><td class="num">350 €</td><td class="num">315 €</td></tr>
-        <tr><td>25/12/2026 a 31/3/2027</td><td class="num">375 €</td><td class="num">335 €</td></tr>
+        <tr><td>Até 31/12/2026 (Natal)</td><td class="num">350 €</td><td class="num">315 €</td></tr>
+        <tr><td>1/1/2027 a 31/3/2027</td><td class="num">375 €</td><td class="num">335 €</td></tr>
         <tr><td>A partir de 1/4/2027</td><td class="num">395 €</td><td class="num">355 €</td></tr>
         <tr><td>Externo</td><td class="num">290 €</td><td class="num">—</td></tr>
       </tbody>
