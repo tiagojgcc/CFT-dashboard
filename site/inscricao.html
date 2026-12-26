@@ -5,17 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Inscrição CFT 2027 · camposft.com</title>
 <meta name="robots" content="noindex">
+<meta name="description" content="Campo de férias de basquetebol em Ponte da Barca. 11 a 17 e 18 a 24 de julho de 2027. Dos 8 aos 18 anos, 60 vagas por semana.">
+<link rel="icon" type="image/png" href="assets/logo_CFT.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_PT">
+<meta property="og:site_name" content="CFT · Campo de Formação Técnica">
+<meta property="og:title" content="Inscrição CFT 2027">
+<meta property="og:description" content="Campo de férias de basquetebol em Ponte da Barca. 11 a 17 e 18 a 24 de julho de 2027. Dos 8 aos 18 anos, 60 vagas por semana.">
+<meta property="og:url" content="https://camposft.com/inscricao.html">
+<meta property="og:image" content="https://camposft.com/assets/partilha.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/colors_and_type.css">
 <script>
 // ================= CONFIG =================
 // API_URL: o /exec do Apps Script do Dashboard (action pública inscricao_submit).
-// ABERTO: enquanto for false, mostra a mensagem de que as inscrições ainda não abriram.
+// ABERTO: pôr false para fechar as inscrições (mostra a mensagem «As inscrições estão fechadas»).
 window.CFT_INSC = {
   API_URL: 'https://script.google.com/macros/s/AKfycbx3yw0iNCS-oUt5HM0hSg5zw_nEBYz787Uz49YyfiWBgfI801KGXTFCKz8i12-EqPu40w/exec',
-  // Abre sozinho a 27/11/2026 às 20:00 (hora de Lisboa; anúncio às 21:00). Para testar antes: ?teste=1
-  // Famílias de 2026: entram antes pela ligação privada do email de 25/11 (?convite=cft26).
-  ABRE: Date.parse('2026-11-27T20:00:00Z'),
-  ABERTO: Date.now() >= Date.parse('2026-11-27T20:00:00Z') || /[?&](teste=1|convite=cft26)(&|$)/.test(location.search),
+  ABERTO: true,
   CLUBES: ['Académico Futebol Clube', 'Barca Basket Clube', 'Basket Club Limiense', 'Basket Clube de Valença', 'Club 5 Basket', 'Clube Basquete Viana', 'Futebol Clube Porto', 'GDB Leça', 'Guifões Sport Clube', 'Juvemaia', 'Maia Basket Clube', 'Powertogether', 'SC Braga'],
   IBAN: 'PT50 0007 0000 0065 0137 6512 3',
   TITULAR: 'APDFE',
@@ -127,9 +136,8 @@ window.CFT_INSC = {
 
 <main class="main">
   <div id="fechado" hidden style="text-align:center;padding:48px 8px 64px">
-    <div class="eyebrow" style="color:var(--green-dark)">Ainda não abriram</div>
-    <h2 style="font-family:var(--font-display);font-size:44px;line-height:1;margin:12px 0 16px">As inscrições abrem a 27 de novembro</h2>
-    <p style="max-width:520px;margin:0 auto 28px">Sexta-feira, 27 de novembro de 2026. Volta aqui nesse dia para inscrever o teu atleta.</p>
+    <h2 style="font-family:var(--font-display);font-size:44px;line-height:1;margin:12px 0 16px">As inscrições estão fechadas</h2>
+    <p style="max-width:520px;margin:0 auto 28px">Qualquer dúvida, escreve para <a href="mailto:geral@camposft.com">geral@camposft.com</a>.</p>
     <a href="/" class="next" style="display:inline-block;padding:14px 28px;border-radius:8px;text-decoration:none;font-family:var(--font-condensed);font-weight:700;letter-spacing:.08em;text-transform:uppercase">Ver o site</a>
   </div>
   <div class="steps" id="steps"></div>
@@ -159,7 +167,7 @@ window.CFT_INSC = {
       <label class="f">Nome completo<input type="text" name="nome" required autocomplete="off"></label>
       <div class="row">
         <label class="f">Data de nascimento<input type="date" name="nascimento" required min="2009-01-01" max="2019-12-31"></label>
-        <label class="f">Nº do Cartão de Cidadão<input type="text" name="cc" required inputmode="numeric"></label>
+        <label class="f">Nº do Cartão de Cidadão<input type="text" name="cc" required autocomplete="off"></label>
         <label class="f">NIF<input type="text" name="nif" required inputmode="numeric" pattern="\d{9}"></label>
       </div>
       <div class="row">
@@ -205,7 +213,7 @@ window.CFT_INSC = {
       <div class="note">O sinal não é devolvido em caso de desistência. O restante valor é devolvido a quem desistir até 21 de junho de 2027. Depois dessa data, só com atestado médico.</div>
       <label class="f">IBAN para devoluções
         <input type="text" name="iban_devolucao" required autocomplete="off" placeholder="PT50 …" pattern="[A-Za-z]{2}[0-9A-Za-z ]{13,40}">
-        <small>Usamos só se houver valor a devolver. Por exemplo: se o clube do atleta chegar a 8 inscritos e já tiver pago tudo, devolvemos a diferença para este IBAN.</small></label>
+        <small>Usamos só se houver valor a devolver. Por exemplo: se o clube do atleta chegar a 8 inscrições e já tiver pago tudo, devolvemos a diferença para este IBAN.</small></label>
     </fieldset>
 
     <fieldset data-step="Pagamento" hidden>
@@ -243,9 +251,6 @@ if (!window.CFT_INSC.ABERTO) {
   document.getElementById('fechado').hidden = false;
   document.getElementById('steps').style.display = 'none';
   document.getElementById('f').style.display = 'none';
-  // Quem já tem a página aberta antes da hora: abre sozinha, sem recarregar à mão.
-  var falta = window.CFT_INSC.ABRE - Date.now();
-  if (falta > 0 && falta < 12 * 3600 * 1000) setTimeout(function(){ location.reload(); }, falta + 1500);
 }
 </script>
 
@@ -296,12 +301,29 @@ if (!window.CFT_INSC.ABERTO) {
       if (el.type === 'checkbox') { if (!el.checked) { ok = false; el.classList.add('bad'); } return; }
       if (el.type === 'file') { if (!el.files.length) { ok = false; el.closest('.drop').classList.add('bad'); } return; }
       if (el.name === 'nif' || el.name === 'cc') el.value = el.value.replace(/\s+/g, '');
+      marcar(el);
+    });
+    // Campo opcional: só se confirma se estiver preenchido.
+    const em = fs.querySelector('[name=emergencia]');
+    if (em && em.value.trim()) marcar(em);
+    function marcar(el){
       const m = porque(el);
       if (m) { ok = false; el.classList.add('bad'); el.insertAdjacentHTML('afterend', `<span class="ferr">${m}</span>`); }
-    });
+    }
     if (!ok) { const b = fs.querySelector('.bad, .err:not([hidden])'); b && b.scrollIntoView({behavior:'smooth', block:'center'}); }
     return ok;
   }
+
+  // Apanham enganos de escrita: um NIF ou IBAN verdadeiro passa sempre nestas contas.
+  function nifCerto(v){ let t = 0; for (let i = 0; i < 8; i++) t += v[i] * (9 - i); const r = 11 - t % 11; return +v[8] === (r > 9 ? 0 : r); }
+  function ibanCerto(v){
+    v = v.replace(/[\s.-]/g, '').toUpperCase();
+    if (!/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(v) || (v.startsWith('PT') && v.length !== 25)) return false;
+    let r = 0;
+    for (const ch of v.slice(4) + v.slice(0, 4)) for (const d of String(parseInt(ch, 36))) r = (r * 10 + +d) % 97;
+    return r === 1;
+  }
+  const telefoneCerto = v => /^\+?[\d\s().-]+$/.test(v) && /^\d{9,15}$/.test(v.replace(/\D/g, ''));
 
   // Explica em português porque é que um campo não está certo ('' = está certo).
   function porque(el){
@@ -310,8 +332,10 @@ if (!window.CFT_INSC.ABERTO) {
     if (el.name === 'nascimento' && (v < el.min || v > el.max)) return 'O CFT 2027 é para atletas nascidos entre 2009 e 2019.';
     if (el.name === 'nif' && !/^\d{9}$/.test(v)) return 'O NIF tem 9 algarismos.';
     if (el.name === 'ee_email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) return 'Confirma o email. Exemplo: nome@email.pt';
-    if (el.name === 'telemovel' && v.replace(/\D/g, '').length < 9) return 'Confirma o número de telemóvel.';
-    if (el.name === 'iban_devolucao' && !el.checkValidity()) return 'Confirma o IBAN. Começa por 2 letras, por exemplo PT50.';
+    if (el.name === 'nif' && !nifCerto(v)) return 'Confirma o NIF. Há um algarismo trocado.';
+    if (el.name === 'cc' && !/^(?=(?:.*\d){6})[0-9A-Z-]{6,15}$/i.test(v)) return 'Confirma o número. Bastam os 8 algarismos do Cartão de Cidadão.';
+    if ((el.name === 'telemovel' || el.name === 'emergencia') && !telefoneCerto(v)) return 'Confirma o número de telemóvel. Só algarismos, por exemplo 912 345 678.';
+    if (el.name === 'iban_devolucao') return ibanCerto(v) ? '' : 'Confirma o IBAN. Os portugueses começam por PT50 e têm 25 caracteres.';
     if (el.name === 'numero' && !el.checkValidity()) return 'Escolhe um número entre 0 e 99.';
     return el.checkValidity() ? '' : 'Confirma este campo.';
   }
@@ -349,8 +373,10 @@ if (!window.CFT_INSC.ABERTO) {
 
   function preco(){
     const n = val('semanas').length || 1, externo = val('opcao') === 'Externo';
-    const hoje = new Date(); const esc = C.ESCALOES.find(e => !e.ate || hoje <= new Date(e.ate + 'T23:59:59'));
-    const desc = n >= 2 || val('irmao') === 'Sim';
+    // O dia conta-se na hora de Lisboa, como no servidor, mesmo que o telemóvel esteja noutro fuso.
+    const hoje = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Lisbon' }).format(new Date());
+    const esc = C.ESCALOES.find(e => !e.ate || hoje <= e.ate);
+    const desc = !externo && (n >= 2 || val('irmao') === 'Sim');
     const P = C.PRECO;
     const porSemana = externo ? P.externo : (desc ? esc.desc : esc.preco);
     const total = porSemana * n, sinal = Math.min(P.sinal * n, total);
@@ -361,7 +387,7 @@ if (!window.CFT_INSC.ABERTO) {
   async function clubeInfo(p){
     const clube = val('clube_sel') === 'Outro' ? val('clube_outro') : val('clube_sel');
     const box = document.getElementById('clubebox');
-    if (!clube || !C.API_URL || p.desc) return;  // descontos não acumulam: se já tem desconto, não interessa
+    if (!clube || !C.API_URL || !box) return;
     try {
       if (!(clube in clubeCache)) {
         const r = await fetch(C.API_URL + '?action=clube_contagem&clube=' + encodeURIComponent(clube));
@@ -406,7 +432,7 @@ if (!window.CFT_INSC.ABERTO) {
       <div id="transf" ${pag ? '' : 'hidden'}>Transfere <b>${pag === 'total' ? p.total : p.sinal} €</b> para ${C.TITULAR}</div>
       <div class="iban" id="iban">${C.IBAN}</div>
       <button type="button" class="copy" id="copy">Copiar IBAN</button>
-      <div id="clubebox" style="font-size:13px;color:rgba(250,247,242,.75)">Se o clube do atleta chegar a 8 inscritos, o desconto de clube é descontado no resto a pagar (ou devolvido, se já tiver pago tudo).</div>`;
+      ${p.externo || p.desc ? '' /* externos não têm desconto; os descontos não acumulam */ : `<div id="clubebox" style="font-size:13px;color:rgba(250,247,242,.75)">Se o clube do atleta chegar a 8 inscrições, o desconto de clube é descontado no resto a pagar (ou devolvido, se já tiver pago tudo).</div>`}`;
     f.querySelectorAll('input[name=pagamento]').forEach(r => r.onchange = () => { pag = r.value; drawPay(); });
     clubeInfo(p);
     document.getElementById('copy').onclick = async () => { try { await navigator.clipboard.writeText(C.IBAN.replace(/\s/g,'')); document.getElementById('copy').textContent = 'Copiado'; } catch(e) { const r = document.createRange(); r.selectNodeContents(document.getElementById('iban')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); } };
@@ -505,7 +531,7 @@ if (!window.CFT_INSC.ABERTO) {
     er.hidden = true; btn.disabled = true; btn.textContent = 'A enviar…';
     st.textContent = 'A enviar. Pode demorar até um minuto. Não feches esta página.'; st.hidden = false;
     try {
-      if (!C.ABERTO || !C.API_URL) throw new Error('As inscrições abrem a 27 de novembro.');
+      if (!C.ABERTO || !C.API_URL) throw new Error('As inscrições estão fechadas.');
       const esperaAgora = emEspera();
       const file = esperaAgora ? null : document.getElementById('comprovativo').files[0];
       const ficheiro = file ? await prepararFicheiro(file) : null;

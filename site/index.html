@@ -4,6 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CFT – Campo de Formação Técnica · camposft.com</title>
+  <meta name="description" content="Campo de férias de basquetebol em Ponte da Barca. 11 a 17 e 18 a 24 de julho de 2027. Dos 8 aos 18 anos, 60 vagas por semana.">
+  <link rel="icon" type="image/png" href="assets/logo_CFT.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_PT">
+  <meta property="og:site_name" content="CFT · Campo de Formação Técnica">
+  <meta property="og:title" content="CFT 2027 · Campo de Formação Técnica">
+  <meta property="og:description" content="Campo de férias de basquetebol em Ponte da Barca. 11 a 17 e 18 a 24 de julho de 2027. Dos 8 aos 18 anos, 60 vagas por semana.">
+  <meta property="og:url" content="https://camposft.com/">
+  <meta property="og:image" content="https://camposft.com/assets/partilha.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="assets/colors_and_type.css" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -115,7 +127,7 @@
     .hero-bg {
       position: absolute;
       inset: 0;
-      background-image: url('assets/photo6.jpg');
+      background-image: url('https://cdn.jsdelivr.net/gh/tiagojgcc/CFT-dashboard@43be7284101f24299d1dea1864bd33e460875c31/site/assets/photo6.jpg');
       background-size: cover;
       background-position: center 30%;
       filter: brightness(0.45) saturate(0.7);
@@ -559,7 +571,6 @@
     #precos {
       background: var(--beige-mid);
     }
-    .precos-grid.precos-3 { grid-template-columns: repeat(3, 1fr); }
     .precos-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -574,6 +585,8 @@
       overflow: hidden;
       transition: box-shadow var(--transition-base);
     }
+    .precos-grid.so-um { grid-template-columns: minmax(0, 560px); }
+    .preco-card:not(.destaque) .preco-tag { background: var(--sand); }
     .preco-card:hover { box-shadow: var(--shadow-md); }
     .preco-card.destaque {
       background: var(--green-dark);
@@ -951,7 +964,6 @@
       .campo-galeria { grid-template-columns: repeat(2, 1fr); }
 
       .precos-grid { grid-template-columns: 1fr; }
-      .precos-grid.precos-3 { grid-template-columns: 1fr; }
       .descontos-box { grid-template-columns: 1fr; }
 
       .coaches-grid { grid-template-columns: 1fr; }
@@ -973,6 +985,10 @@
       .valores-grid { grid-template-columns: 1fr; }
     }
   </style>
+<script>
+// As fotografias vêm de uma CDN gratuita para poupar tráfego do Netlify. Se falhar, usa a cópia do site.
+(function(){var i=new Image();i.onerror=function(){var st=document.createElement('style');st.textContent=".hero-bg{background-image:url('assets/photo6.jpg') !important}";document.head.appendChild(st);};i.src='https://cdn.jsdelivr.net/gh/tiagojgcc/CFT-dashboard@43be7284101f24299d1dea1864bd33e460875c31/site/assets/photo6.jpg';})();
+</script>
 </head>
 <body>
 
@@ -1034,7 +1050,7 @@
     <div class="section-inner">
       <div class="sobre-grid">
         <div class="sobre-img-wrap reveal">
-          <img src="assets/photo3.jpg" alt="Atletas CFT em Ponte da Barca" class="sobre-img-main" />
+          <img src="https://cdn.jsdelivr.net/gh/tiagojgcc/CFT-dashboard@43be7284101f24299d1dea1864bd33e460875c31/site/assets/photo3.jpg" onerror="this.onerror=null;this.src='assets/photo3.jpg'" alt="Atletas CFT em Ponte da Barca" class="sobre-img-main" />
           <div class="sobre-img-badge">
             <div class="sobre-badge-num">5ª</div>
             <div class="sobre-badge-text">Edição · 2027</div>
@@ -1043,7 +1059,7 @@
         <div class="sobre-body">
           <p class="section-label reveal">Sobre nós</p>
           <h2 class="section-title reveal">Quem<br />somos</h2>
-          <p class="reveal">A APDFE — Associação de Promoção do Desporto em Férias Escolares — é a entidade organizadora do Campo de Formação Técnica, um projeto que nasceu com um propósito simples: dar aos jovens atletas uma semana verdadeiramente diferente durante o verão.</p>
+          <p class="reveal">A APDFE — Associação Promoção e Desporto em Férias Escolares — é a entidade organizadora do Campo de Formação Técnica, um projeto que nasceu com um propósito simples: dar aos jovens atletas uma semana verdadeiramente diferente durante o verão.</p>
           <p class="reveal reveal-delay-1">O CFT não é apenas um campo de férias. É um ambiente de aprendizagem intenso, conduzido por treinadores com experiência real no basquetebol de alta competição, onde cada atleta é desafiado a crescer — tecnicamente, taticamente e como pessoa.</p>
           <p class="reveal reveal-delay-2">Desde a primeira edição, o campo reúne jovens de todo o país em Ponte da Barca, numa semana de treinos, partilha e ligações que ficam para além do campo.</p>
           <div class="valores-grid">
@@ -1136,10 +1152,10 @@
     </div>
 
     <div class="campo-galeria">
-      <img src="assets/photo1.jpg" alt="Atletas CFT" loading="lazy" />
-      <img src="assets/photo4.jpg" alt="Jogadores no campo" loading="lazy" />
-      <img src="assets/photo5.jpg" alt="Momento de equipa" loading="lazy" />
-      <img src="assets/photo7.jpg" alt="Sessão de análise" loading="lazy" />
+      <img src="https://cdn.jsdelivr.net/gh/tiagojgcc/CFT-dashboard@43be7284101f24299d1dea1864bd33e460875c31/site/assets/photo1.jpg" onerror="this.onerror=null;this.src='assets/photo1.jpg'" alt="Atletas CFT" loading="lazy" />
+      <img src="https://cdn.jsdelivr.net/gh/tiagojgcc/CFT-dashboard@43be7284101f24299d1dea1864bd33e460875c31/site/assets/photo4.jpg" onerror="this.onerror=null;this.src='assets/photo4.jpg'" alt="Jogadores no campo" loading="lazy" />
+      <img src="https://cdn.jsdelivr.net/gh/tiagojgcc/CFT-dashboard@43be7284101f24299d1dea1864bd33e460875c31/site/assets/photo5.jpg" onerror="this.onerror=null;this.src='assets/photo5.jpg'" alt="Momento de equipa" loading="lazy" />
+      <img src="https://cdn.jsdelivr.net/gh/tiagojgcc/CFT-dashboard@43be7284101f24299d1dea1864bd33e460875c31/site/assets/photo7.jpg" onerror="this.onerror=null;this.src='assets/photo7.jpg'" alt="Sessão de análise" loading="lazy" />
     </div>
   </section>
 
@@ -1150,7 +1166,7 @@
       <h2 class="section-title reveal" style="text-align: center;">Os<br />Treinadores</h2>
 
       <div class="treinadores-hero reveal">
-        <img src="assets/treinadores.png" alt="Treinadores CFT" />
+        <img loading="lazy" src="https://cdn.jsdelivr.net/gh/tiagojgcc/CFT-dashboard@43be7284101f24299d1dea1864bd33e460875c31/site/assets/treinadores.jpg" onerror="this.onerror=null;this.src='assets/treinadores.jpg'" alt="Treinadores CFT" />
       </div>
 
       <div class="treinadores-intro">
@@ -1282,36 +1298,26 @@
       <h2 class="section-title reveal">Investimento</h2>
       <p class="campo-intro reveal" style="color: var(--charcoal); max-width: 720px; margin-bottom: 56px;">O preço depende só da <strong>data de inscrição</strong>: quanto mais cedo, menos pagas. Os valores com desconto (10%) aplicam-se sempre que tens direito a um dos descontos abaixo. Externos (dormem em casa): <strong>290€</strong> por semana.</p>
 
-      <div class="precos-grid precos-3">
-        <div class="preco-card destaque reveal">
-          <div class="preco-tag">Campanha de Natal</div>
-          <div class="preco-periodo">Até 24 de dezembro</div>
-          <div class="preco-valor">350€</div>
-          <p class="preco-desc-value">por semana, interno, sem desconto</p>
-          <div class="preco-divider"></div>
-          <div class="preco-desconto-label">ou, com desconto de 10%</div>
-          <div class="preco-desconto-val">315€</div>
-          <p class="preco-desc-desconto">por semana, com irmão inscrito, nas 2 semanas ou com o clube a chegar a 8 inscritos</p>
-        </div>
-        <div class="preco-card reveal reveal-delay-1">
-          <div class="preco-tag" style="background: var(--sand); color: var(--charcoal);">Inscrição cedo</div>
-          <div class="preco-periodo">De 25 de dezembro a 31 de março</div>
+      <div class="precos-grid">
+        <div class="preco-card destaque reveal" data-ate="2027-03-31">
+          <div class="preco-tag">Preço atual</div>
+          <div class="preco-periodo">Até 31 de março</div>
           <div class="preco-valor">375€</div>
           <p class="preco-desc-value">por semana, interno, sem desconto</p>
           <div class="preco-divider"></div>
           <div class="preco-desconto-label">ou, com desconto de 10%</div>
-          <div class="preco-desconto-val" style="color: var(--green-dark);">335€</div>
-          <p class="preco-desc-desconto">por semana, com irmão inscrito, nas 2 semanas ou com o clube a chegar a 8 inscritos</p>
+          <div class="preco-desconto-val">335€</div>
+          <p class="preco-desc-desconto">por semana, com irmão inscrito, nas 2 semanas ou com o clube a chegar a 8 inscrições</p>
         </div>
-        <div class="preco-card reveal reveal-delay-2">
-          <div class="preco-tag" style="background: var(--sand); color: var(--charcoal);">Inscrição normal</div>
-          <div class="preco-periodo">Depois de 31 de março</div>
+        <div class="preco-card reveal" id="preco-abril">
+          <div class="preco-tag">A seguir</div>
+          <div class="preco-periodo">A partir de 1 de abril</div>
           <div class="preco-valor">395€</div>
           <p class="preco-desc-value">por semana, interno, sem desconto</p>
           <div class="preco-divider"></div>
           <div class="preco-desconto-label">ou, com desconto de 10%</div>
-          <div class="preco-desconto-val" style="color: var(--green-dark);">355€</div>
-          <p class="preco-desc-desconto">por semana, com irmão inscrito, nas 2 semanas ou com o clube a chegar a 8 inscritos</p>
+          <div class="preco-desconto-val">355€</div>
+          <p class="preco-desc-desconto">por semana, com irmão inscrito, nas 2 semanas ou com o clube a chegar a 8 inscrições</p>
         </div>
       </div>
 
@@ -1321,9 +1327,9 @@
           <ul class="desconto-list">
             <li>Tiveres um irmão também inscrito</li>
             <li>Te inscreveres nas 2 semanas</li>
-            <li>O teu clube inscrever 8 ou mais atletas</li>
+            <li>O teu clube chegar a 8 inscrições (cada semana conta como uma)</li>
           </ul>
-          <p style="font-size: var(--text-sm); margin: 12px 0 0;">Os descontos não se somam.</p>
+          <p style="font-size: var(--text-sm); margin: 12px 0 0;">Os descontos não se somam e são só para internos.</p>
         </div>
         <div>
           <div class="desconto-col-title">Como pagar</div>
@@ -1347,7 +1353,7 @@
     <div class="section-inner" style="display: flex; flex-direction: column; align-items: center;">
       <p class="section-label reveal">Inscrições</p>
       <h2 class="section-title reveal" style="color: var(--off-white); text-align: center;">Garante<br />o teu lugar</h2>
-      <p class="inscricoes-sub reveal">As vagas são limitadas a <strong style="color: var(--green-bright);">60 por semana</strong>. As inscrições estão abertas. <strong style="color: var(--off-white);">Preço de Natal até 24 de dezembro</strong>. Reserva já o teu lugar no CFT 2027.</p>
+      <p class="inscricoes-sub reveal">As vagas são limitadas a <strong style="color: var(--green-bright);">60 por semana</strong>. As inscrições estão abertas.<span data-ate="2027-03-31"> <strong style="color: var(--off-white);">375€ por semana, ou 335€ com desconto, até 31 de março</strong>.</span> Reserva já o teu lugar no CFT 2027.</p>
       <a href="inscricao.html" class="inscricoes-cta reveal">Fazer a inscrição</a>
 
       <div class="reveal reveal-delay-1" style="margin-top: 56px; display: flex; flex-direction: column; sm:flex-direction: row; gap: 24px; align-items: center; padding: 32px 40px; background: rgba(0,0,0,0.18); border: 1px solid rgba(120,200,50,0.25); border-radius: var(--radius-md); max-width: 640px;">
@@ -1361,8 +1367,8 @@
 
   <!-- GALERIA EXTRA -->
   <div style="display: grid; grid-template-columns: 1fr 1fr; height: 480px; overflow: hidden;">
-    <img src="assets/photo2.jpg" alt="Grupo de atletas CFT" style="width:100%; height:100%; object-fit: cover; object-position: center top; filter: brightness(0.8) saturate(0.7);" />
-    <img src="assets/photo7.jpg" alt="Sessão CFT" style="width:100%; height:100%; object-fit: cover; object-position: center 30%; filter: brightness(0.8) saturate(0.7);" />
+    <img src="https://cdn.jsdelivr.net/gh/tiagojgcc/CFT-dashboard@43be7284101f24299d1dea1864bd33e460875c31/site/assets/photo2.jpg" onerror="this.onerror=null;this.src='assets/photo2.jpg'" alt="Grupo de atletas CFT" style="width:100%; height:100%; object-fit: cover; object-position: center top; filter: brightness(0.8) saturate(0.7);" />
+    <img src="https://cdn.jsdelivr.net/gh/tiagojgcc/CFT-dashboard@43be7284101f24299d1dea1864bd33e460875c31/site/assets/photo7.jpg" onerror="this.onerror=null;this.src='assets/photo7.jpg'" alt="Sessão CFT" style="width:100%; height:100%; object-fit: cover; object-position: center 30%; filter: brightness(0.8) saturate(0.7);" />
   </div>
 
   <!-- CONTACTO -->
@@ -1396,6 +1402,7 @@
       <li><a href="#campo">O Campo</a></li>
       <li><a href="#precos">Preços</a></li>
       <li><a href="#inscricoes">Inscrições</a></li>
+      <li><a href="regulamento.html">Regulamento</a></li>
       <li><a href="#contacto">Contacto</a></li>
       <li><a href="https://www.instagram.com/campoft/" target="_blank" rel="noopener">Instagram</a></li>
       <li><a href="mailto:geral@camposft.com">geral@camposft.com</a></li>
@@ -1404,6 +1411,19 @@
   </footer>
 
   <script>
+    // Preços: o que tem data-ate desaparece sozinho no dia seguinte (hora de Lisboa).
+    // A 1 de abril o cartão de 395€ passa a ser o preço atual, sem ser preciso publicar.
+    (function () {
+      const hoje = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Lisbon' }).format(new Date());
+      let passou = false;
+      document.querySelectorAll('[data-ate]').forEach(el => { if (hoje > el.dataset.ate) { el.remove(); passou = true; } });
+      if (!passou) return;
+      const c = document.getElementById('preco-abril');
+      c.classList.add('destaque');
+      c.querySelector('.preco-tag').textContent = 'Preço atual';
+      c.parentNode.classList.add('so-um');
+    })();
+
     // Nav scroll
     const nav = document.getElementById('nav');
     window.addEventListener('scroll', () => {

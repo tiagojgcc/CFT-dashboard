@@ -52,7 +52,13 @@ function Folha(nome, headers) { this.nome = nome; this.linhas = [headers.slice()
 Folha.prototype.getLastRow = function () { return this.linhas.length; };
 Folha.prototype.getLastColumn = function () { return this.linhas[0].length; };
 // Como a folha verdadeira: texto só com algarismos vira número, a não ser que a célula esteja em formato de texto.
-const comoFolha = (v) => (typeof v === 'string' && /^\d+$/.test(v) ? Number(v) : v);
+// Um apóstrofo no início protege o texto e desaparece; sem ele, «=…» passa a fórmula e «+351…» a número.
+const comoFolha = (v) => {
+  if (typeof v !== 'string') return v;
+  if (v[0] === "'") return v.slice(1);
+  if (/^=/.test(v)) return '#FORMULA';
+  return /^\+?\d+$/.test(v) ? Number(v) : v;
+};
 Folha.prototype.appendRow = function (r) { const l = r.map(comoFolha); while (l.length < this.linhas[0].length) l.push(''); this.linhas.push(l); };
 Folha.prototype.getRange = function (r, c, nr, nc) {
   const f = this; nr = nr || 1; nc = nc || 1;
@@ -117,7 +123,7 @@ function novoMundo(config) {
     __hoje: '2026-11-27'
   };
   vm.createContext(ctx);
-  vm.runInContext(src + '\n;this.InscricaoSite = InscricaoSite; this.Pricing = Pricing; this.Pricing2026 = Pricing2026; this.handle_ = handle_; this.ATL_COLS = ATL_COLS; this.EmailTemplates = EmailTemplates;', ctx, { filename: 'CFT_All.gs' });
+  vm.runInContext(src + '\n;this.InscricaoSite = InscricaoSite; this.Pricing = Pricing; this.Clubes = Clubes; this.Inscricoes = Inscricoes; this.EmailDraft = EmailDraft; this.Satisfacao = Satisfacao; this.Pricing2026 = Pricing2026; this.handle_ = handle_; this.ATL_COLS = ATL_COLS; this.EmailTemplates = EmailTemplates;', ctx, { filename: 'CFT_All.gs' });
   return { ctx, folhas, enviados, ficheiros, triggers };
 }
 
@@ -268,6 +274,91 @@ console.log('\n7. Erros e arquivo 2026');
   ok(post(m, pedido()).error === 'OCUPADO', 'servidor ocupado responde OCUPADO (o site tenta de novo)');
   const P6 = m.ctx.Pricing2026.calc({ timestamp_inscricao: new Date('2026-02-01'), semanas_atuais: '1', opcao_inscricao: 'Interno', clube: 'X' }, {});
   ok(P6.prontoTotal === 330, 'arquivo 2026 mantém os preços de 2026 (330)');
+}
+
+// ---------- 8. Clubes escritos de maneiras diferentes ----------
+console.log('\n8. Clubes escritos à mão');
+const textoEmail = (raw) => Buffer.from(raw.split('Content-Type: text/plain')[1].split('\r\n\r\n')[1].replace(/\s/g, ''), 'base64').toString('utf8');
+{
+  const m = novoMundo();
+  const C = m.ctx.Clubes;
+  ok(['FC Porto', 'F.C. Porto', 'futebol clube do porto', ' Futebol  Clube Porto '].every(n => C.oficial(n) === 'Futebol Clube Porto'), 'FC Porto: todas as grafias contam juntas');
+  ok(['Club 5Basket', 'CLUBE 5 BASKET'].every(n => C.oficial(n) === 'Club 5 Basket') && C.oficial('Sporting Clube de Braga') === 'SC Braga', 'Club 5 Basket e SC Braga reconhecidos');
+  ok(C.oficial('Maia Basket') === 'Maia Basket Clube' && C.oficial('Juvemaia') === 'Juvemaia' && C.chave('Maia Basket') !== C.chave('Juvemaia'), 'clubes parecidos não se misturam');
+  ok(C.oficial('Basquete Clube de Barcelos') === 'Basquete Clube de Barcelos' && C.chave('basquete clube barcelos') === C.chave('Basquete Clube de Barcelos'), 'clube fora da lista: mantém o nome, ignora maiúsculas e acentos');
+  ok(Object.keys(C.OFICIAIS).every(n => C.oficial(n) === n), 'nomes oficiais ficam iguais');
+  ok(C.oficial('constructor') === 'constructor', 'nome estranho não rebenta');
+
+  ['FC Porto', 'F.C. Porto', 'futebol clube do porto', 'Futebol Clube Porto', 'fcp', 'Porto', 'FC PORTO'].forEach((c, i) => post(m, pedido({}, { atleta: 'P' + i, clube: c })));
+  ok(get(m, { action: 'clube_contagem', clube: 'fc porto' }).data.inscritos === 7, 'contador do site junta as grafias');
+  ok(new Set(col(m, 'clube')).size === 1, 'na folha fica o nome oficial');
+  m.ctx.CacheService.getScriptCache().remove('insc_contagens');
+  ok(/Se o clube/.test(textoEmail(m.enviados[6])) && !/já chegou às 8/.test(textoEmail(m.enviados[6])), 'email da 7.ª: ainda sem desconto');
+  post(m, pedido({}, { atleta: 'P8', clube: 'FC Porto' }));
+  const t8 = textoEmail(m.enviados[7]);
+  // O valor depende do dia em que a verificação corre; a diferença de clube também.
+  const esc = m.ctx.Pricing.escalao(new Date());
+  ok(/já chegou às 8/.test(t8) && t8.indexOf(esc.desc + ' € (com desconto de clube)') > 0 && t8.indexOf('O resto (' + (esc.desc - 130) + ' €)') > 0, 'email da 8.ª (sinal): preço com desconto e resto certo', t8);
+  post(m, pedido({}, { atleta: 'P9', clube: 'FC Porto', pagamento: 'total' }));
+  ok(textoEmail(m.enviados[8]).indexOf('A diferença (' + (esc.preco - esc.desc) + ' €) é devolvida') > 0, 'email da 9.ª (pagou tudo): diferença devolvida');
+  post(m, pedido({}, { atleta: 'P10', clube: 'FC Porto', opcao: 'Externo' }));
+  ok(!/desconto de clube/.test(textoEmail(m.enviados[9])), 'externo: o email não fala do desconto de clube');
+  post(m, pedido({}, { atleta: 'P11', clube: 'FC Porto', irmao: 'Sim' }));
+  ok(!/desconto de clube/.test(textoEmail(m.enviados[10])), 'com desconto de irmão: idem (não acumulam)');
+}
+{
+  // Linhas antigas da folha, com grafias diferentes, também se somam no Dashboard.
+  const m = novoMundo();
+  for (let i = 0; i < 8; i++) post(m, pedido({}, { atleta: 'V' + i, clube: 'Clube V' }));
+  m.folhas.Atletas.linhas.slice(1).forEach((l, i) => { l[m.ctx.ATL_COLS.clube - 1] = i % 2 ? 'FC Porto' : 'Futebol Clube do Porto'; });
+  ['Historico', 'Emails', 'Tarefas', 'Despesas'].forEach(n => { m.ctx[n] = m.ctx[n]; });
+  const all = vm.runInContext("Historico.list = () => []; Emails.list = () => []; Tarefas.list = () => []; Despesas.state = () => ({}); Inscricoes.getAll()", m.ctx);
+  ok(all.clube_counts['FC Porto'] === 8 && all.clube_counts['Futebol Clube do Porto'] === 8, 'Dashboard: as duas grafias mostram 8', all.clube_counts);
+  ok(all.atletas.every(a => a.pricing.info.desc === true && a.desconto_motivo === '8 inscrições'), 'Dashboard: todos com desconto de clube');
+  m.folhas.Atletas.linhas.slice(1).forEach(l => { l[m.ctx.ATL_COLS.clube - 1] = 'Sem clube'; });
+  const sem = vm.runInContext('Inscricoes.getAll()', m.ctx);
+  ok(sem.atletas.every(a => a.pricing.info.desc === false), '8 atletas «sem clube» não ganham desconto de clube');
+  m.folhas.Atletas.linhas.slice(1).forEach((l, i) => { l[m.ctx.ATL_COLS.clube - 1] = i % 2 ? 'FC Porto' : 'Futebol Clube do Porto'; });
+  const arq = vm.runInContext("EDICAO_ATIVA = '2026'; const _a = Inscricoes.getAll(); EDICAO_ATIVA = '2027'; _a", m.ctx);
+  ok(arq.clube_counts['FC Porto'] === 4, 'arquivo 2026: contagens como estavam');
+}
+
+// ---------- 9. Validações ----------
+console.log('\n9. Validações');
+{
+  const m = novoMundo();
+  ['2008-12-31', '2020-01-01', '01/05/2012'].forEach(d => ok(post(m, pedido({}, { dataNasc: d })).ok === false, 'data de nascimento ' + d + ' recusada'));
+  ['2009-01-01', '2019-12-31'].forEach(d => ok(post(m, pedido({}, { dataNasc: d })).ok === true, 'data de nascimento ' + d + ' aceite'));
+  ok(post(m, pedido({}, { opcao: 'Outra' })).ok === false, 'opção que não existe é recusada');
+  const n = m.folhas.Atletas.linhas.length;
+  post(m, pedido({}, { atleta: '=Ana', melhorar: '=1+1', telefone: '+351912345678' }));
+  const l = m.folhas.Atletas.linhas[n];
+  ok(l.indexOf('#FORMULA') < 0 && l[m.ctx.ATL_COLS.atleta - 1] === '=Ana', 'texto com sinais no início fica tal como foi escrito');
+  ok(l[m.ctx.ATL_COLS.telefone - 1] === '+351912345678', 'telemóvel mantém o +351', l[m.ctx.ATL_COLS.telefone - 1]);
+}
+{
+  const m = novoMundo({ vagas_por_semana: 1 });
+  post(m, pedido());
+  post(m, pedido({}, { atleta: '=1+1' }));
+  ok(!m.folhas.Tarefas.linhas.concat(m.folhas.Historico.linhas).some(l => l.indexOf('#FORMULA') >= 0), 'nem nas abas Tarefas e Histórico');
+}
+
+// ---------- 10. Modelos de email ----------
+console.log('\n10. Modelos de email sem restos de 2026');
+{
+  const m = novoMundo();
+  const T = m.ctx.EmailTemplates;
+  const a = { id_inscricao: 'x', atleta: "Ana D'Ávila", encarregado: 'Rui Silva', email: 'a@b.pt', clube: 'Juvemaia', valor_pago: 130, opcao_inscricao: 'Interno', semanas_atuais: 'Semana 1 - 11 a 17 de julho', timestamp_inscricao: new Date('2027-01-10T12:00:00') };
+  a.pricing = m.ctx.Pricing.classify(a, 130, {});
+  const d = m.ctx.EmailDraft._buildData(a, null, { clubeCount: 5 });
+  ['valorErrado', 'semPagamento', 'pagamentoParcial', 'aDevolver', 'descontoClube', 'avisoPrazo', 'infoPraticas', 'confirmacao', 'boasVindas', 'generico', 'prePampus', 'inscricaoRecebida', 'listaEspera'].forEach(n => {
+    const o = T.render(n, d), txt = o.subject + ' ' + m.ctx.EmailDraft._plainFallback(o.html);
+    const mau = txt.match(/2026|t-shirt|Sobral|912 345 678|undefined|NaN|\[object|12 a 18|19 a 25|&#39;/);
+    ok(!mau, n, mau && mau[0]);
+  });
+  const p = m.ctx.EmailDraft._plainFallback(T.render('prePampus', d).html);
+  ok(/11 a 17/.test(p) && /18 a 24/.test(p), 'informações finais: 11 a 17 e 18 a 24 de julho');
+  ok(/245 €/.test(m.ctx.EmailDraft._plainFallback(T.render('pagamentoParcial', d).html)), 'sinal pago em janeiro: faltam 245 € (375 − 130)');
 }
 
 console.log('\n' + (falhas ? falhas + ' FALHA(S) em ' + feitos + ' verificações. NÃO publicar.' : 'Tudo certo: ' + feitos + ' verificações.'));

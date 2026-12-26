@@ -8,7 +8,7 @@
  * Antes de publicar, correr:  node apps-script/testes/verificar.js
  * Versão: CFT_BACKEND_VERSAO (ver abaixo).
  */
-const CFT_BACKEND_VERSAO = '2026-11-22b abertura';
+const CFT_BACKEND_VERSAO = '2026-12-26 correcoes';
 
 /**
  * Router. Substituir SHEET_ID pela cópia de teste primeiro.
@@ -213,6 +213,60 @@ const PRECOS_2027 = {
     { ate: null,         preco: 395, desc: 355 }
   ],
   externo: 290, sinal: 130
+};
+
+/**
+ * Clubes. Muitas famílias escolhem «Outro» e escrevem o nome à mão («FC Porto»,
+ * «F.C. Porto», «Futebol Clube do Porto»). Para o desconto de clube contam todos
+ * como o mesmo. Só se juntam grafias desta lista: nomes parecidos mas que não
+ * estão aqui ficam separados, para ninguém ganhar um desconto por engano.
+ */
+const Clubes = {
+  // Nome oficial (igual à lista do formulário no site) -> outras grafias, já simplificadas por simples_().
+  OFICIAIS: {
+    'Académico Futebol Clube': ['academico', 'academico fc', 'academico porto'],
+    'Barca Basket Clube': ['barca basket', 'barca basquete', 'barca bc', 'barca basquete clube'],
+    'Basket Club Limiense': ['limiense', 'basket clube limiense', 'basquete clube limiense', 'bc limiense', 'limiense basket'],
+    'Basket Clube de Valença': ['basket club valenca', 'basquete clube valenca', 'bc valenca', 'valenca basket'],
+    'Club 5 Basket': ['club 5basket', 'clube 5 basket', 'clube 5basket', '5 basket', '5basket', 'club5basket', 'club5 basket', 'club 5'],
+    'Clube Basquete Viana': ['cbv', 'cb viana', 'clube basket viana', 'clube basquetebol viana', 'clube basquete viana castelo', 'clube basquetebol viana castelo'],
+    'Futebol Clube Porto': ['fc porto', 'f c porto', 'fcp', 'porto', 'fcporto'],
+    'GDB Leça': ['leca', 'gdbleca', 'g d b leca', 'grupo desportivo basquete leca', 'grupo desportivo basquetebol leca'],
+    'Guifões Sport Clube': ['guifoes', 'guifoes sc'],
+    'Juvemaia': ['juve maia'],
+    'Maia Basket Clube': ['maia basket', 'maia bc', 'maia basquete clube'],
+    'Powertogether': ['power together'],
+    'SC Braga': ['braga', 's c braga', 'sporting braga', 'sporting clube braga']
+  },
+  // Quem não tem clube não conta para desconto nenhum.
+  SEM_CLUBE: ['', 'nenhum', 'sem clube', 'nao tenho', 'nao tem', 'nao joga', 'nao', 'n a', 'na', 'nao tenho clube', 'nao tem clube'],
+
+  // Minúsculas, sem acentos, sem pontuação e sem «de/do/da».
+  simples_(nome) {
+    return String(nome || '').toLowerCase()
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]+/g, ' ')
+      .replace(/\b(de|do|da|dos|das)\b/g, ' ')
+      .replace(/\s+/g, ' ').trim();
+  },
+
+  // Nome oficial, se for uma grafia conhecida. Senão, o nome como foi escrito.
+  oficial(nome) {
+    const k = this.simples_(nome);
+    if (!this._mapa) {
+      this._mapa = {};
+      Object.keys(this.OFICIAIS).forEach(of => {
+        [this.simples_(of)].concat(this.OFICIAIS[of]).forEach(g => { this._mapa[g] = of; });
+      });
+    }
+    return Object.prototype.hasOwnProperty.call(this._mapa, k) ? this._mapa[k] : String(nome || '').trim();
+  },
+
+  // Chave para contar inscrições do mesmo clube. '' = sem clube.
+  chave(nome) {
+    if (this.SEM_CLUBE.indexOf(this.simples_(nome)) !== -1) return '';
+    return this.simples_(this.oficial(nome));
+  }
 };
 
 const Pricing = {
@@ -470,6 +524,14 @@ const Inscricoes = {
         cc[a.clube] = (cc[a.clube] || 0) + Pricing.parseSems(a.semanas_atuais).length;
       }
     });
+    // 2027: grafias diferentes do mesmo clube somam-se. Cada grafia fica com o total
+    // do clube, por isso quem lê clube_counts[a.clube] não precisa de mudar.
+    // O arquivo de 2026 fica como estava.
+    if (EDICAO_ATIVA !== '2026') {
+      const porChave = {};
+      Object.keys(cc).forEach(n => { const k = Clubes.chave(n); if (k) porChave[k] = (porChave[k] || 0) + cc[n]; });
+      Object.keys(cc).forEach(n => { cc[n] = porChave[Clubes.chave(n)] || 0; });
+    }
     // Deteção de possíveis duplicados: mesmo nome + mesmas semanas (entre atletas ativos)
     const dupGroups = {};
     atletas.forEach(a => {
@@ -1625,19 +1687,18 @@ Devolve UM array JSON com todos os objetos únicos. Sem texto à volta, sem mark
  */
 const FormImprovement = {
   PRICE_TEXT:
-    'INTERNOS — pago em 2026\n' +
-    '• Pronto pagamento (até 31 mar): 330€ por semana · 295€ com desconto\n' +
-    '• Em prestações (até 31 mar): 375€ total (120€ entrada + 255€) · 330€ com desconto\n' +
-    '• Após 31 mar: 375€ a pronto · 330€ com desconto\n\n' +
+    'INTERNOS (preço por semana, conforme a data de inscrição)\n' +
+    '• Até 24/12/2026: 350 € · 315 € com desconto\n' +
+    '• De 25/12/2026 a 31/3/2027: 375 € · 335 € com desconto\n' +
+    '• A partir de 1/4/2027: 395 € · 355 € com desconto\n\n' +
     'EXTERNOS\n' +
-    '• 275€ por semana (fixo)\n\n' +
-    'DESCONTOS (não cumuláveis):\n' +
-    '• Tens irmão também inscrito\n' +
-    '• Inscrição em 2 ou mais semanas\n' +
-    '• O teu clube tem 8 ou mais atletas inscritos\n\n' +
-    'PRAZOS\n' +
-    '• Até 31 mar: 1ª prestação (120€) ou pagamento a pronto\n' +
-    '• Até 21 jun: liquidação da 2ª prestação',
+    '• 290 € por semana (fixo, sem desconto)\n\n' +
+    'DESCONTOS (não acumulam):\n' +
+    '• Irmão também inscrito\n' +
+    '• Inscrição nas 2 semanas\n' +
+    '• Clube com 8 ou mais inscrições (cada semana conta como uma)\n\n' +
+    'PAGAMENTO\n' +
+    '• Tudo de uma vez, ou sinal de 130 € por semana e o resto até 21 de junho de 2027',
 
   PRICE_SECTION_TITLE: 'Tabela de preços — confere antes de seguir',
 
@@ -2107,6 +2168,12 @@ const Backfill = {
     return range.getValue();
   },
 
+  // O apóstrofo que protege «=…» e «+351…» perde-se ao ler a aba de respostas.
+  // Repõe-se aqui, para o texto ficar tal como foi escrito.
+  semFormula_(x) {
+    return typeof x === 'string' && /^[=+\-@]/.test(x) ? "'" + x : x;
+  },
+
   migrateRow_(row, formSheet, atletas) {
     const lastCol = formSheet.getLastColumn();
     const f = formSheet.getRange(row, 1, 1, lastCol).getValues()[0];
@@ -2177,7 +2244,7 @@ const Backfill = {
       '',        // 47 bank_confirmed_por
       v('como_conheceu'),     // 48 como_conheceu
       v('treinador_indicou')  // 49 treinador_indicou
-    ];
+    ].map(x => this.semFormula_(x));
     atletas.appendRow(atletaRow);
   },
 
@@ -2336,7 +2403,7 @@ const Backfill = {
       [ATL_COLS.comprovativo_url,       comprovativoUrl]
     ];
     updates.forEach(([col, value]) => {
-      atletas.getRange(atletasRow, col).setValue(value);
+      atletas.getRange(atletasRow, col).setValue(this.semFormula_(value));
     });
     return { id: idInscricao, updated: updates.length };
   },
@@ -2699,8 +2766,8 @@ const EmailTemplates = {
   },
 
   IBAN_CFT: 'PT50 0007 0000 0065 0137 6512 3',
-  LOGO_URL: 'https://raw.githubusercontent.com/tiagojgcc/cft-dashboard/main/assets/logo_CFT.png',
-  LOGO_DARK_URL: 'https://raw.githubusercontent.com/tiagojgcc/cft-dashboard/main/assets/logo_CFT_dark.png',
+  LOGO_URL: 'https://camposft.com/assets/logo_CFT.png',
+  LOGO_DARK_URL: 'https://camposft.com/assets/logo_CFT_dark.png',
   EDITION: '5ª EDIÇÃO · 2027',
 
   // ============ Helpers ============
@@ -2971,7 +3038,7 @@ const EmailTemplates = {
       <div>
         <div>
           <div style="font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:${C.greenBright};margin-bottom:6px;">Campo de Formação Técnica</div>
-          <div style="color:${C.sand};">APDFE · Associação de Promoção do Desporto em Férias Escolares</div>
+          <div style="color:${C.sand};">APDFE · Associação Promoção e Desporto em Férias Escolares</div>
         </div>
         <div style="color:${C.sand};font-size:10px;margin-top:10px;">Recebeu este email porque inscreveu o seu educando no CFT.</div>
       </div>
@@ -3059,7 +3126,7 @@ const EmailTemplates = {
       <div style="padding:0 40px 24px 40px;">
         ${this._greeting(ee, data)}
         ${this._para(`Antes de mais, obrigado pela inscrição ${a.doA} <b>${this._esc(data.atleta)}</b> no CFT 2027.`)}
-        ${this._para(`Estamos a fechar os acertos das inscrições e, ao contabilizar as inscrições ${data.clube ? `do <b>${this._esc(data.clube)}</b>` : 'do clube'}, verificámos que o grupo ficou aquém do mínimo de <b>8 inscrições</b> necessário para atribuir o desconto de clube. Por esse motivo, precisamos de pedir a regularização da diferença face ao valor individual.`)}
+        ${this._para(`Ao conferir os pagamentos, vimos que o valor recebido não corresponde ao valor desta inscrição. Pedimos a regularização da diferença indicada abaixo.`)}
       </div>
       ${this._infoBox([
         ['Atleta', this._esc(data.atleta)],
@@ -3191,18 +3258,18 @@ const EmailTemplates = {
       <div style="padding:0 40px 24px 40px;">
         ${this._greeting(ee, data)}
         ${this._para(`Obrigado pela inscrição ${a.doA} <b>${this._esc(data.atleta)}</b> no CFT 2027 pelo <b>${this._esc(data.clube)}</b>.`)}
-        ${this._para(`Como sabe, oferecemos um desconto a todos os atletas inscritos por clubes com 8 ou mais participantes. À data de hoje, o <b>${this._esc(data.clube)}</b> tem <b>${this._esc(data.clube_atletas)}</b> atleta${data.clube_atletas === '1' ? '' : 's'} ${data.clube_atletas === '1' ? 'inscrito' : 'inscritos'} — falta${faltam === '1' ? '' : 'm'} apenas <b style="color:${C.greenDark};">${this._esc(String(faltam))}</b> para destravar o desconto.`)}
+        ${this._para(`Como sabe, há um desconto para os atletas internos de clubes com 8 ou mais inscrições (cada semana conta como uma). À data de hoje, o <b>${this._esc(data.clube)}</b> tem <b>${this._esc(data.clube_atletas)}</b> ${data.clube_atletas === '1' ? 'inscrição' : 'inscrições'}: falta${faltam === '1' ? '' : 'm'} <b style="color:${C.greenDark};">${this._esc(String(faltam))}</b> para o desconto.`)}
       </div>
       ${this._infoBox([
         ['Clube', this._esc(data.clube)],
-        ['Inscritos até à data', `<b>${this._esc(data.clube_atletas)}</b> de 8`],
-        ['Valor que pagou', `${this._esc(data.valor_atual)}`],
+        ['Inscrições até à data', `<b>${this._esc(data.clube_atletas)}</b> de 8`],
+        ['Valor da inscrição', `${this._esc(data.valor_atual)}`],
         ['Valor com desconto', `<b style="color:${C.greenDark};">${this._esc(data.valor_com_desconto)}</b>`],
-        ['Diferença a devolver', `<b style="color:${C.greenDark};">${this._esc(data.diferenca)}</b>`]
+        ['Diferença', `<b style="color:${C.greenDark};">${this._esc(data.diferenca)}</b>`]
       ], 'Como ficaria')}
       <div style="padding:24px 40px 8px 40px;">
-        ${this._para(`Se ainda conhece <b>${this._esc(String(faltam))}</b> atleta${faltam === '1' ? '' : 's'} do clube que pondere${faltam === '1' ? '' : 'm'} inscrever-se, este é o momento — basta partilharem o link de inscrição. Assim que o clube atingir os 8, devolvemos automaticamente a diferença a todos os atletas afectados.`)}
-        ${this._para(`Qualquer dúvida ou se precisar do link do formulário, é só responder a este email.`)}
+        ${this._para(`Se conhece atletas do clube que queiram participar, basta partilhar o link <a href="https://camposft.com/inscricao.html" style="color:${C.greenDark};">camposft.com/inscricao.html</a>. Quando o clube chegar às 8 inscrições, a diferença é descontada no valor que falta pagar ou devolvida, se já tiver pago tudo.`)}
+        ${this._para(`Qualquer dúvida, é só responder a este email.`)}
       </div>
       <div style="padding:8px 40px 16px 40px;">
         <div style="font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:22px;color:${C.charcoal};">Obrigado,</div>
@@ -3328,9 +3395,9 @@ const EmailTemplates = {
         ['Prazo', `<span style="font-family:'Playfair Display',Georgia,serif;font-style:italic;">${this._esc(data.data_limite)}</span>`]
       ], 'Resumo da inscrição')}
       <div style="padding:24px 40px 8px 40px;">
-        ${this._para(`<b>Próximos passos.</b> Se ainda não regularizou o pagamento, pode fazê-lo por transferência para o IBAN acima, indicando o nome ${a.doA} atleta na descrição. Assim que o valor entrar, confirmamos por email.`)}
+        ${this._para(`<b>Próximos passos.</b> Se ainda não regularizou o pagamento, pode fazê-lo por transferência para o IBAN acima, indicando o nome ${a.doA} atleta na descrição. Se já pagou, não precisa de fazer nada.`)}
         ${this._para(`Mais perto do início, enviaremos as <b>informações práticas</b> (local, horário, material, logística de chegada e saída).`)}
-        ${this._para(`Qualquer questão — sobre semanas, equipamento, refeições, ou outra coisa que ainda não esteja clara — responda a este email que respondemos em 24h.`)}
+        ${this._para(`Qualquer questão — sobre semanas, equipamento, refeições, ou outra coisa que ainda não esteja clara — responda a este email.`)}
       </div>
       <div style="padding:8px 40px 16px 40px;">
         <div style="font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:22px;color:${C.charcoal};">Até breve,</div>
@@ -3368,7 +3435,7 @@ const EmailTemplates = {
   // 10. Informações finais — email logístico enviado dias antes do início.
   //     (Substitui o antigo "pré-campus".) Conteúdo fixo do CFT 2027:
   //     datas, check-in, horário dos externos, encerramento, local, o que
-  //     trazer, alimentação/segurança, 2.ª semana, contacto e nota t-shirts.
+  //     trazer, alimentação/segurança, 2.ª semana, contacto e nota do equipamento.
   //     Design: claude.ai/design "Email" · Informacoes Finais para Gmail.html
   prePampus(data) {
     const C = this.C;
@@ -3419,8 +3486,8 @@ const EmailTemplates = {
       <div style="margin:20px 40px 0 40px;background-color:${C.nearBlack};color:${C.beige};padding:28px 30px;">
         <div style="${cond}font-size:12px;letter-spacing:0.22em;color:${C.greenBright};margin-bottom:18px;">Datas</div>
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;width:100%;"><tr>
-          ${semana('1.ª semana', '12 a 18', true)}
-          ${semana('2.ª semana', '19 a 25', false)}
+          ${semana('1.ª semana', '11 a 17', true)}
+          ${semana('2.ª semana', '18 a 24', false)}
         </tr></table>
       </div>
       <div style="padding:12px 40px 8px 40px;">
@@ -3464,7 +3531,7 @@ const EmailTemplates = {
       </div>
       <div style="margin:24px 40px 0 40px;padding:16px 22px;background-color:${C.offWhite};border:1px solid ${C.beigeMid};border-left:4px solid ${C.orange};">
         <div style="${cond}font-size:11px;letter-spacing:0.22em;color:${C.orange};margin-bottom:4px;">Nota</div>
-        <div style="${sans}font-size:14px;color:${C.charcoal};line-height:1.55;">Os atletas inscritos após 22 de junho poderão receber a t-shirt CFT em data posterior ao início do campus.</div>
+        <div style="${sans}font-size:14px;color:${C.charcoal};line-height:1.55;">Os atletas inscritos após 21 de junho poderão receber o equipamento CFT (cavada de basquetebol e calções) em data posterior ao início do campo.</div>
       </div>
       <div style="padding:28px 40px 16px 40px;">
         ${this._para(`Em anexo seguem os planos semanais (Semana 1 e Semana 2) e o documento com todas as informações oficiais.`)}
@@ -3628,7 +3695,10 @@ const EmailTemplates = {
       ['Valor total', `<b>${this._esc(data.total)}</b>${data.desconto ? cinza('(com desconto)') : ''}`],
       data.comprovativo === false ? ['Pagamento', 'Falta o comprovativo'] : ['Pago agora', sinal ? `${this._esc(data.sinal)}${cinza('(sinal)')}` : `${this._esc(data.total)}${cinza('(totalidade)')}`]
     ];
-    if (sinal) rows.push(['Falta pagar', `<b>${this._esc(data.resto)}</b>${cinza('até 21 de junho de 2027')}`]);
+    // Clube já com 8 ou mais inscrições: o valor certo é o preço com desconto.
+    const resto = data.clube_atingido ? data.resto_clube : data.resto;
+    if (data.clube_atingido) rows[3] = ['Valor total', `<b>${this._esc(data.total_clube)}</b>${cinza('(com desconto de clube)')}`];
+    if (sinal) rows.push(['Falta pagar', `<b>${this._esc(resto)}</b>${cinza('até 21 de junho de 2027')}`]);
     rows.push(['IBAN', mono(this.IBAN_CFT)]);
     const body = `
       <div style="padding:48px 40px 24px 40px;">
@@ -3643,8 +3713,10 @@ const EmailTemplates = {
       ${this._infoBox(rows, 'Resumo da inscrição')}
       ${data.postal_natal ? this._postalNatal(data) : ''}
       <div style="padding:24px 40px 8px 40px;">
-        ${sinal ? this._para(`O resto (<b>${this._esc(data.resto)}</b>) é pago até <b>21 de junho de 2027</b>, por transferência para o mesmo IBAN, com o nome ${a.doA} atleta na descrição. Perto da data enviamos um lembrete.`) : ''}
-        ${this._para(`Se o clube ${a.doA} atleta chegar a 8 inscritos, o desconto de clube é descontado no valor que falta pagar ou devolvido para o IBAN indicado na inscrição.`)}
+        ${sinal ? this._para(`O resto (<b>${this._esc(resto)}</b>) é pago até <b>21 de junho de 2027</b>, por transferência para o mesmo IBAN, com o nome ${a.doA} atleta na descrição. Perto da data enviamos um lembrete.`) : ''}
+        ${data.clube_atingido
+          ? this._para(`O clube ${a.doA} atleta já chegou às 8 inscrições, por isso tem direito ao desconto de clube: o valor da inscrição é <b>${this._esc(data.total_clube)}</b>. ${sinal ? 'O desconto já está incluído no valor que falta pagar.' : `A diferença (${this._esc(data.diferenca_clube)}) é devolvida para o IBAN indicado na inscrição.`}`)
+          : data.clube_possivel ? this._para(`Se o clube ${a.doA} atleta chegar a 8 inscrições (cada semana conta como uma), o desconto de clube é descontado no valor que falta pagar ou devolvido para o IBAN indicado na inscrição.`) : ''}
         ${this._para(`O sinal não é devolvido em caso de desistência. O resto é devolvido a quem desistir até 21 de junho; depois dessa data, só com atestado médico. As restantes regras estão no <a href="https://camposft.com/regulamento.html" style="color:${C.greenDark};">regulamento</a>.`)}
         ${this._para(`Mais perto do campo enviamos as informações práticas. Qualquer dúvida, basta responder a este email.`)}
       </div>
@@ -3784,11 +3856,11 @@ const EmailDraft = {
       iban_cft:        EmailTemplates.IBAN_CFT,
       data_inicio:     (Config.get('email_data_inicio')   || ''),
       data_limite:     (Config.get('email_data_limite')   || '21 de junho'),
-      local:           (Config.get('email_local')         || 'Pavilhão Municipal de Sobral de Monte Agraço'),
-      horario:         (Config.get('email_horario')       || '09h00 às 17h30'),
-      material:        (Config.get('email_material')      || 'equipamento desportivo, ténis de corte interior, garrafa de água e uma muda de roupa'),
-      logistica:       (Config.get('email_logistica')     || 'entrada a partir das 08h30 · saída até às 18h00'),
-      contacto_dia:    (Config.get('email_contacto_dia') || '912 345 678')
+      local:           (Config.get('email_local')         || 'Escola Básica Integrada Diogo Bernardes, Ponte da Barca'),
+      horario:         (Config.get('email_horario')       || 'externos: das 9h30 às 19h00 (almoço incluído)'),
+      material:        (Config.get('email_material')      || 'roupa e sapatilhas de treino para todos os dias, almofada, saco-cama ou lençóis, chinelos, calções de banho, toalha, protetor solar, produtos de higiene e medicação habitual'),
+      logistica:       (Config.get('email_logistica')     || 'entrada no domingo às 21h00 (internos) ou às 21h45 (externos) · saída no sábado entre as 12h15 e as 13h30'),
+      contacto_dia:    (Config.get('email_contacto_dia') || '963 474 592')
     };
     // Questionário de satisfação (template agradecimento):
     //   survey_url  — base configurável na aba Config (key survey_url)
@@ -3828,13 +3900,11 @@ const EmailDraft = {
     // Log em Emails + Historico
     try {
       Emails.log({
-        id_atleta: atletaId,
-        atleta:    atleta.atleta,
-        para:      to,
-        assunto:   subject,
-        tipo:      tpl,
-        estado:    'rascunho',
-        message_id: 'draft:' + draftId
+        template:      tpl,
+        assunto:       subject,
+        corpo:         '',
+        destinatarios: [to],
+        ids_atletas:   []  // o Dashboard já mostra este rascunho pelo Histórico (evita aparecer duas vezes)
       }, user);
     } catch (e) { Logger.log('Emails.log falhou: ' + e.message); }
     try {
@@ -3979,6 +4049,8 @@ const EmailDraft = {
       .replace(/&lt;/g, '<')
       .replace(/&gt;/g, '>')
       .replace(/&quot;/g, '"')
+      .replace(/&#39;/g, "'")
+      .replace(/&rarr;/g, '→')
       .replace(/\n{3,}/g, '\n\n')
       .trim();
   }
@@ -4192,7 +4264,7 @@ const Satisfacao = {
       const n = Number(v);
       return (Number.isFinite(n) && n >= 0 && n <= 10) ? Math.round(n) : '';
     }
-    return String(v).slice(0, 1000).trim();
+    return Backfill.semFormula_(String(v).slice(0, 1000).trim());
   },
 
   // Lê todas as respostas (para o separador Satisfação do Dashboard).
@@ -4229,8 +4301,8 @@ const Satisfacao = {
 
     const row = [
       new Date(),
-      String(params.edicao || '').slice(0, 100),
-      String(params.origem || '').slice(0, 100),
+      this._clean(params.edicao, 't').slice(0, 100),
+      this._clean(params.origem, 't').slice(0, 100),
       Number(params.duracao_seg) || ''
     ].concat(this.FIELDS.map(([k, type]) => this._clean(r[k], type)));
 
@@ -4268,6 +4340,7 @@ const InscricaoSite = {
   // Código único de cada inscrição, criado no site. Fica como id_inscricao.
   CHAVE_OK: /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i,
   VAGAS_PADRAO: 60,
+  NASCIDOS: [2009, 2019],  // 8 a 18 anos (Tiago, 14/12/2026)
   ESPERA_MOTIVO: 'Lista de espera',
 
   // chave do site -> como encontrar a coluna no Sheet (exato ou "contém")
@@ -4314,6 +4387,11 @@ const InscricaoSite = {
     if (falta.length) throw new Error('Faltam campos obrigatórios: ' + falta.join(', '));
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(r.email_ee).trim())) throw new Error('Email inválido');
     if (!Pricing.parseSems(r.semanas).length) throw new Error('Semana de inscrição inválida');
+    if (['interno', 'externo'].indexOf(String(r.opcao).trim().toLowerCase()) === -1) throw new Error('Opção de inscrição inválida');
+    const ano = Number((String(r.dataNasc).trim().match(/^(\d{4})-\d{2}-\d{2}$/) || [])[1]);
+    if (!(ano >= this.NASCIDOS[0] && ano <= this.NASCIDOS[1])) throw new Error('O CFT 2027 é para atletas nascidos entre ' + this.NASCIDOS[0] + ' e ' + this.NASCIDOS[1]);
+    r.clube = Clubes.oficial(r.clube);
+    const atletaSeguro = this.clean_(r.atleta);  // para as abas Histórico e Tarefas
 
     // 0. Reenvio da mesma inscrição (rede lenta, botão carregado duas vezes, página
     //    recarregada): responde o mesmo que da primeira vez e não cria nada.
@@ -4352,8 +4430,8 @@ const InscricaoSite = {
     // 3. Fora do bloqueio: o que pode demorar e não mexe na ordem.
     if (reg.id && reg.espera) {
       const quais = reg.cheias.map(s => 'Semana ' + s).join(' e ');
-      try { Historico.append({ utilizador: 'site', id_atleta: reg.id, atleta: r.atleta, tipo: 'soft_delete', antes: 'ativo', depois: 'inativo', motivo: this.ESPERA_MOTIVO + ' (' + quais + ' cheia à data da inscrição)' }); } catch (e) { Logger.log('Histórico falhou: ' + e.message); }
-      try { Tarefas.create({ titulo: 'Lista de espera: ' + String(r.atleta).slice(0, 80), descricao: quais + ' cheia quando se inscreveu (n.º ' + reg.numero + '). ' + (comprovativoUrl ? 'ATENÇÃO: já enviou comprovativo de pagamento. ' : 'Não pagou. ') + 'Quando houver vaga, reativar a inscrição na Lista.', id_atleta: reg.id, atleta_nome: r.atleta }, 'site'); } catch (e) { Logger.log('Tarefa falhou: ' + e.message); }
+      try { Historico.append({ utilizador: 'site', id_atleta: reg.id, atleta: atletaSeguro, tipo: 'soft_delete', antes: 'ativo', depois: 'inativo', motivo: this.ESPERA_MOTIVO + ' (' + quais + ' cheia à data da inscrição)' }); } catch (e) { Logger.log('Histórico falhou: ' + e.message); }
+      try { Tarefas.create({ titulo: 'Lista de espera: ' + String(r.atleta).slice(0, 80), descricao: quais + ' cheia quando se inscreveu (n.º ' + reg.numero + '). ' + (comprovativoUrl ? 'ATENÇÃO: já enviou comprovativo de pagamento. ' : 'Não pagou. ') + 'Quando houver vaga, reativar a inscrição na Lista.', id_atleta: reg.id, atleta_nome: atletaSeguro }, 'site'); } catch (e) { Logger.log('Tarefa falhou: ' + e.message); }
     }
     let leitura = 'sem_comprovativo';
     if (reg.id && comprovativoUrl) {
@@ -4388,14 +4466,18 @@ const InscricaoSite = {
     const vals = last >= 2 ? atl.getRange(2, 1, last - 1, ATL_NCOLS).getValues() : [];
     if (chave && vals.some(v => String(v[ATL_COLS.id_inscricao - 1]).toLowerCase() === chave)) return { repetido: true };
     const ocup = { 1: 0, 2: 0 };
-    let maxNum = 0;
+    const chaveClube = Clubes.chave(r.clube);
+    let maxNum = 0, noClube = 0;
     vals.forEach(v => {
       const a = Inscricoes._rowToObj(v);
       maxNum = Math.max(maxNum, Number(a.num_inscricao) || 0);
       if (a.ativo) Pricing.parseSems(a.semanas_atuais).forEach(s => { ocup[s]++; });
+      if (a.ativo && chaveClube && Clubes.chave(a.clube) === chaveClube) noClube += Pricing.parseSems(a.semanas_atuais).length;
     });
     const cheias = Pricing.parseSems(r.semanas).filter(s => ocup[s] >= vagas);
     const espera = cheias.length > 0;
+    // Inscrições do clube já com esta (1 atleta em 2 semanas = 2), para o email.
+    if (chaveClube && !espera) noClube += Pricing.parseSems(r.semanas).length;
 
     // Linha no formato do Form, já com id e data de migração.
     const lastCol = sh.getLastColumn();
@@ -4447,7 +4529,7 @@ const InscricaoSite = {
       espera ? new Date() : '', espera ? 'site' : '', notas.join('\n')
     ]]);
     atl.getRange(arow, ATL_COLS.num_inscricao).setValue(numero);
-    return { id: id, numero: numero, espera: espera, cheias: cheias };
+    return { id: id, numero: numero, espera: espera, cheias: cheias, no_clube: noClube };
   },
 
   // Texto só com algarismos que começa por 0 ou + (CC, telemóvel, número da camisola).
@@ -4491,7 +4573,7 @@ const InscricaoSite = {
       if (!a.ativo) return;
       const sems = Pricing.parseSems(a.semanas_atuais);
       sems.forEach(s => { out.semanas[s]++; });
-      const k = String(a.clube || '').trim().toLowerCase();
+      const k = Clubes.chave(a.clube);
       if (k) out.clubes[k] = (out.clubes[k] || 0) + sems.length;
     });
     try { cache.put('insc_contagens', JSON.stringify(out), 60); } catch (e) {}
@@ -4540,7 +4622,14 @@ const InscricaoSite = {
     };
     const p = Pricing.calc(atleta, {});
     const eur = (n) => (Number(n) || 0) + ' €';
+    // Desconto de clube: só para internos que ainda não têm outro desconto (não acumulam).
+    // O site pede o valor sem desconto; se o clube já chegou às 8, a diferença abate-se depois.
+    const podeClube = !espera && p.tipo === 'interno' && !p.desc && !!Clubes.chave(r.clube);
+    const temClube = podeClube && Number(reg && reg.no_clube) >= 8;
+    const comClube = p.escalao ? p.escalao.desc * p.nSem : p.prontoTotal;
     const data = {
+      clube_possivel: podeClube, clube_atingido: temClube,
+      total_clube: eur(comClube), diferenca_clube: eur(p.prontoTotal - comClube), resto_clube: eur(comClube - p.prest1),
       atleta: String(r.atleta || ''), ee_nome: EmailTemplates.shortName(r.encarregado || ''),
       gen_atleta: EmailTemplates.guessGender(r.atleta || ''), gen_ee: EmailTemplates.guessGender(r.encarregado || ''),
       semanas: String(r.semanas || ''), opcao: String(r.opcao || ''),
@@ -4590,7 +4679,7 @@ const InscricaoSite = {
     const nome = String(clube || '').trim();
     if (!nome) return { clube: '', inscritos: 0, minimo: 8 };
     const counts = this.contagens_().clubes || {};
-    return { clube: nome, inscritos: Number(counts[nome.toLowerCase()]) || 0, minimo: 8 };
+    return { clube: nome, inscritos: Number(counts[Clubes.chave(nome)]) || 0, minimo: 8 };
   },
 
   clean_(v, type) {
