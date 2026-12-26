@@ -26,7 +26,7 @@ Para voltar atrás: Gerir implementações → escolher a versão anterior.
 ## O que este ficheiro tem (22/11/2026)
 
 - Tudo o que estava no ar na versão 27 (inscrição pelo site, preços 2027, arquivo 2026).
-- Postal de Natal no email de confirmação, até 24/12, e emails ajustados ao telemóvel.
+- Postal de Natal no email de confirmação, até 24/12 (o preço de Natal vai até 31/12), e emails ajustados ao telemóvel.
 - Código único por inscrição: reenvios não criam segunda inscrição nem segundo email.
 - Vagas por semana (`vagas_por_semana` no Config, 60 se não existir). Semana cheia: a inscrição fica inativa com o motivo «Lista de espera», recebe email próprio e cria uma tarefa no Dashboard. Para dar a vaga: reativar na Lista.
 - Número de inscrição atribuído dentro do mesmo bloqueio que escreve a linha.

@@ -31,7 +31,7 @@ window.CFT_INSC = {
   PRAZO_RESTO: '21 de junho de 2027',
   // Preço interno por semana conforme a data de inscrição (até ao fim do dia indicado).
   ESCALOES: [
-    { ate: '2026-12-24', preco: 350, desc: 315, txt: 'Campanha de Natal: inscrição até 24 de dezembro' },
+    { ate: '2026-12-31', preco: 350, desc: 315, txt: 'Preço de Natal: até 31 de dezembro, a última oportunidade do melhor preço' },
     { ate: '2027-03-31', preco: 375, desc: 335, txt: 'Inscrição até 31 de março' },
     { ate: null,         preco: 395, desc: 355, txt: 'Inscrição depois de 31 de março' }
   ],
@@ -544,7 +544,7 @@ if (!window.CFT_INSC.ABERTO) {
         doenca: val('doenca'), doenca_qual: val('doenca_qual'), alergia_med: val('alergia_med'), alergia_med_qual: val('alergia_med_qual'),
         encarregado: val('ee_nome'), email_ee: val('ee_email'), telefone: val('telemovel'), contacto_emerg: val('emergencia') || val('telemovel'),
         como_conheceu: val('conhecimento'), treinador_indicou: val('treinador_nome'),
-        decl_resp: val('decl_responsabilidade') ? 'Sim (regulamento v2 de 14/12/2026)' : '', decl_imagem: 'Sim (regulamento)', decl_saida: val('decl_saida'), pagamento: esperaAgora ? '' : pag,
+        decl_resp: val('decl_responsabilidade') ? 'Sim (regulamento v2 de 14/12/2026, preço de Natal até 31/12)' : '', decl_imagem: 'Sim (regulamento)', decl_saida: val('decl_saida'), pagamento: esperaAgora ? '' : pag,
         iban: val('iban_devolucao')
       };
       // A mesma chave em todas as tentativas: o servidor nunca cria duas inscrições.

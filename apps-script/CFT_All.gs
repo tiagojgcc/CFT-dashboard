@@ -192,7 +192,7 @@ const Config = {
  *
  * O preço depende só da data de inscrição (não de como se paga). 3 escalões
  * (proposta do Miguel, aceite pelo Tiago a 19/11/2026):
- *   Interno, inscrição até 24 dez (campanha de Natal): 350 € / semana (315 € com desconto)
+ *   Interno, inscrição até 31 dez (campanha de Natal, prolongada a 26/12): 350 € / semana (315 € com desconto)
  *   Interno, inscrição até 31 mar:   375 € / semana (335 € com desconto)
  *   Interno, inscrição depois:       395 € / semana (355 € com desconto)
  *   Desconto = 10%, arredondado a 5 € a favor da família (Tiago, 20/11/2026).
@@ -208,7 +208,7 @@ const Config = {
  */
 const PRECOS_2027 = {
   escaloes: [
-    { ate: '2026-12-24', preco: 350, desc: 315 },
+    { ate: '2026-12-31', preco: 350, desc: 315 },
     { ate: '2027-03-31', preco: 375, desc: 335 },
     { ate: null,         preco: 395, desc: 355 }
   ],
@@ -1688,8 +1688,8 @@ Devolve UM array JSON com todos os objetos únicos. Sem texto à volta, sem mark
 const FormImprovement = {
   PRICE_TEXT:
     'INTERNOS (preço por semana, conforme a data de inscrição)\n' +
-    '• Até 24/12/2026: 350 € · 315 € com desconto\n' +
-    '• De 25/12/2026 a 31/3/2027: 375 € · 335 € com desconto\n' +
+    '• Até 31/12/2026: 350 € · 315 € com desconto\n' +
+    '• De 1/1/2027 a 31/3/2027: 375 € · 335 € com desconto\n' +
     '• A partir de 1/4/2027: 395 € · 355 € com desconto\n\n' +
     'EXTERNOS\n' +
     '• 290 € por semana (fixo, sem desconto)\n\n' +
@@ -4665,6 +4665,7 @@ const InscricaoSite = {
   },
 
   // Postal de Natal no email de confirmação: só até 24/12/2026 (hora de Lisboa).
+  // O preço foi prolongado até 31/12, o postal não: é uma surpresa para debaixo da árvore.
   // Desliga-se pondo postal_natal = nao no Config.
   postalNatalAtivo_() {
     const flag = String(Config.get('postal_natal') || 'sim').trim().toLowerCase();

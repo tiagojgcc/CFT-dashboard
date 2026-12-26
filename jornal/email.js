@@ -13,7 +13,7 @@ const serif = "Georgia,'Times New Roman',serif";
 const sans = "-apple-system,'Segoe UI',Roboto,Arial,sans-serif";
 const ink = '#1C1C18', soft = '#5F5E57', green = '#2D6B3C', line = '#E5D9C4';
 const dl = new Date(e.data + 'T12:00:00').toLocaleDateString('pt-PT', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-const dNatal = Math.round((new Date('2026-12-24T00:00:00') - new Date(e.data + 'T00:00:00')) / 86400000);
+const dNatal = Math.round((new Date('2026-12-31T00:00:00') - new Date(e.data + 'T00:00:00')) / 86400000);
 const h2 = t => `<tr><td style="padding:26px 0 10px;font-family:${sans};font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:${green}">${t}</td></tr>`;
 const p = (t, size) => `<tr><td style="padding:0 0 12px;font-family:${sans};font-size:${size || 16}px;line-height:1.6;color:${soft}">${t}</td></tr>`;
 let rows = '';

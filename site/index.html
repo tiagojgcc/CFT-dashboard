@@ -585,7 +585,10 @@
       overflow: hidden;
       transition: box-shadow var(--transition-base);
     }
-    .precos-grid.so-um { grid-template-columns: minmax(0, 560px); }
+    .precos-grid[data-cartoes="3"] { grid-template-columns: repeat(3, 1fr); }
+    .precos-grid[data-cartoes="3"] .preco-card { padding: 40px 28px; }
+    .precos-grid[data-cartoes="1"] { grid-template-columns: minmax(0, 560px); }
+    .preco-nota { margin: 20px 0 0; font-weight: 600; color: var(--off-white); }
     .preco-card:not(.destaque) .preco-tag { background: var(--sand); }
     .preco-card:hover { box-shadow: var(--shadow-md); }
     .preco-card.destaque {
@@ -963,7 +966,7 @@
       .semanas-strip { grid-template-columns: 1fr; }
       .campo-galeria { grid-template-columns: repeat(2, 1fr); }
 
-      .precos-grid { grid-template-columns: 1fr; }
+      .precos-grid, .precos-grid[data-cartoes] { grid-template-columns: 1fr; }
       .descontos-box { grid-template-columns: 1fr; }
 
       .coaches-grid { grid-template-columns: 1fr; }
@@ -1298,10 +1301,21 @@
       <h2 class="section-title reveal">Investimento</h2>
       <p class="campo-intro reveal" style="color: var(--charcoal); max-width: 720px; margin-bottom: 56px;">O preço depende só da <strong>data de inscrição</strong>: quanto mais cedo, menos pagas. Os valores com desconto (10%) aplicam-se sempre que tens direito a um dos descontos abaixo. Externos (dormem em casa): <strong>290€</strong> por semana.</p>
 
-      <div class="precos-grid">
-        <div class="preco-card destaque reveal" data-ate="2027-03-31">
-          <div class="preco-tag">Preço atual</div>
-          <div class="preco-periodo">Até 31 de março</div>
+      <div class="precos-grid" data-cartoes="3">
+        <div class="preco-card destaque reveal" data-ate="2026-12-31">
+          <div class="preco-tag">Preço de Natal</div>
+          <div class="preco-periodo">Até 31 de dezembro</div>
+          <div class="preco-valor">350€</div>
+          <p class="preco-desc-value">por semana, interno, sem desconto</p>
+          <div class="preco-divider"></div>
+          <div class="preco-desconto-label">ou, com desconto de 10%</div>
+          <div class="preco-desconto-val">315€</div>
+          <p class="preco-desc-desconto">por semana, com irmão inscrito, nas 2 semanas ou com o clube a chegar a 8 inscrições</p>
+          <p class="preco-nota">Prolongámos a prenda de Natal até ao fim do ano. É a última oportunidade para te inscreveres ao melhor preço.</p>
+        </div>
+        <div class="preco-card reveal" data-ate="2027-03-31" data-periodo="Até 31 de março">
+          <div class="preco-tag">A seguir</div>
+          <div class="preco-periodo">De 1 de janeiro a 31 de março</div>
           <div class="preco-valor">375€</div>
           <p class="preco-desc-value">por semana, interno, sem desconto</p>
           <div class="preco-divider"></div>
@@ -1309,8 +1323,8 @@
           <div class="preco-desconto-val">335€</div>
           <p class="preco-desc-desconto">por semana, com irmão inscrito, nas 2 semanas ou com o clube a chegar a 8 inscrições</p>
         </div>
-        <div class="preco-card reveal" id="preco-abril">
-          <div class="preco-tag">A seguir</div>
+        <div class="preco-card reveal">
+          <div class="preco-tag">Depois</div>
           <div class="preco-periodo">A partir de 1 de abril</div>
           <div class="preco-valor">395€</div>
           <p class="preco-desc-value">por semana, interno, sem desconto</p>
@@ -1353,7 +1367,7 @@
     <div class="section-inner" style="display: flex; flex-direction: column; align-items: center;">
       <p class="section-label reveal">Inscrições</p>
       <h2 class="section-title reveal" style="color: var(--off-white); text-align: center;">Garante<br />o teu lugar</h2>
-      <p class="inscricoes-sub reveal">As vagas são limitadas a <strong style="color: var(--green-bright);">60 por semana</strong>. As inscrições estão abertas.<span data-ate="2027-03-31"> <strong style="color: var(--off-white);">375€ por semana, ou 335€ com desconto, até 31 de março</strong>.</span> Reserva já o teu lugar no CFT 2027.</p>
+      <p class="inscricoes-sub reveal">As vagas são limitadas a <strong style="color: var(--green-bright);">60 por semana</strong>. As inscrições estão abertas.<span data-ate="2026-12-31"> <strong style="color: var(--off-white);">Até 31 de dezembro tens a última oportunidade do melhor preço: 350€ por semana, ou 315€ com desconto</strong>.</span><span data-desde="2027-01-01" data-ate="2027-03-31" hidden> <strong style="color: var(--off-white);">375€ por semana, ou 335€ com desconto, até 31 de março</strong>.</span> Reserva já o teu lugar no CFT 2027.</p>
       <a href="inscricao.html" class="inscricoes-cta reveal">Fazer a inscrição</a>
 
       <div class="reveal reveal-delay-1" style="margin-top: 56px; display: flex; flex-direction: column; sm:flex-direction: row; gap: 24px; align-items: center; padding: 32px 40px; background: rgba(0,0,0,0.18); border: 1px solid rgba(120,200,50,0.25); border-radius: var(--radius-md); max-width: 640px;">
@@ -1411,17 +1425,22 @@
   </footer>
 
   <script>
-    // Preços: o que tem data-ate desaparece sozinho no dia seguinte (hora de Lisboa).
-    // A 1 de abril o cartão de 395€ passa a ser o preço atual, sem ser preciso publicar.
+    // Preços: o que tem data-ate desaparece sozinho no dia seguinte (hora de Lisboa) e o
+    // cartão que fica em primeiro passa a ser o preço atual, sem ser preciso publicar.
+    // O que tem data-desde só aparece a partir desse dia.
     (function () {
       const hoje = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Lisbon' }).format(new Date());
-      let passou = false;
-      document.querySelectorAll('[data-ate]').forEach(el => { if (hoje > el.dataset.ate) { el.remove(); passou = true; } });
-      if (!passou) return;
-      const c = document.getElementById('preco-abril');
+      document.querySelectorAll('[data-ate]').forEach(el => { if (hoje > el.dataset.ate) el.remove(); });
+      document.querySelectorAll('[data-desde]').forEach(el => { if (hoje >= el.dataset.desde) el.hidden = false; });
+      const grelha = document.querySelector('.precos-grid');
+      grelha.dataset.cartoes = grelha.children.length;
+      const c = grelha.firstElementChild;
+      if (c.classList.contains('destaque')) return;
       c.classList.add('destaque');
       c.querySelector('.preco-tag').textContent = 'Preço atual';
-      c.parentNode.classList.add('so-um');
+      if (c.dataset.periodo) c.querySelector('.preco-periodo').textContent = c.dataset.periodo;
+      const seguinte = c.nextElementSibling;
+      if (seguinte) seguinte.querySelector('.preco-tag').textContent = 'A seguir';
     })();
 
     // Nav scroll

@@ -36,7 +36,7 @@ console.log('\n1. Conteúdo do ficheiro único');
   ["let SHEET_ID = '1abTVSDX0-4bBQezHltaVPECSYynQMRWgGi7ryTyqeeM'", 'Sheet 2027 por omissão'],
   ['const SHEET_ID_2026', 'arquivo 2026'],
   ['const Pricing2026', 'preços do arquivo 2026'],
-  ["{ ate: '2026-12-24', preco: 350, desc: 315 }", 'escalão de Natal 350/315'],
+  ["{ ate: '2026-12-31', preco: 350, desc: 315 }", 'escalão de Natal 350/315'],
   ["{ ate: '2027-03-31', preco: 375, desc: 335 }", 'escalão até 31/3 375/335'],
   ['{ ate: null,         preco: 395, desc: 355 }', 'escalão final 395/355'],
   ['externo: 290, sinal: 130', 'externo 290 e sinal 130'],
@@ -153,10 +153,12 @@ console.log('\n2. Preços oficiais 2027');
   const P = m.ctx.Pricing;
   const preco = (data, sem, opcao, irmao) => P.calc({ timestamp_inscricao: new Date(data), semanas_atuais: sem, opcao_inscricao: opcao, irmao_desconto: !!irmao, clube: 'X' }, {});
   const S1 = 'Semana 1 - 11 a 17 de julho', S12 = 'Semana 1 e semana 2';
-  ok(preco('2026-11-27T21:00:00', S1, 'Interno').prontoTotal === 350, 'até 24/12, 1 semana = 350');
-  ok(preco('2026-12-24T23:00:00', S1, 'Interno', true).prontoTotal === 315, 'até 24/12, com irmão = 315');
-  ok(preco('2026-12-24T23:00:00', S12, 'Interno').prontoTotal === 630, 'até 24/12, 2 semanas = 2 × 315');
-  ok(preco('2026-12-25T10:00:00', S1, 'Interno').prontoTotal === 375, 'a 25/12 = 375');
+  ok(preco('2026-11-27T21:00:00', S1, 'Interno').prontoTotal === 350, 'até 31/12, 1 semana = 350');
+  ok(preco('2026-12-31T23:30:00', S1, 'Interno', true).prontoTotal === 315, 'a 31/12 às 23:30, com irmão = 315');
+  ok(preco('2026-12-31T23:30:00', S12, 'Interno').prontoTotal === 630, 'a 31/12 às 23:30, 2 semanas = 2 × 315');
+  ok(preco('2026-12-25T10:00:00', S1, 'Interno').prontoTotal === 350, 'quem se inscreveu a 25/12 também paga 350');
+  ok(preco('2027-01-01T00:30:00', S1, 'Interno').prontoTotal === 375, 'a 1/1 às 00:30 = 375');
+  ok(preco('2027-01-01T00:30:00', S1, 'Interno', true).prontoTotal === 335, 'a 1/1 às 00:30, com irmão = 335');
   ok(preco('2027-03-31T12:00:00', S1, 'Interno', true).prontoTotal === 335, 'até 31/3, com desconto = 335');
   ok(preco('2027-04-01T10:00:00', S1, 'Interno').prontoTotal === 395, 'a 1/4 = 395');
   ok(preco('2027-04-01T10:00:00', S12, 'Interno').prontoTotal === 710, 'a 1/4, 2 semanas = 2 × 355');
