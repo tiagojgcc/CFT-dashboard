@@ -508,8 +508,8 @@ Formato esperado para cada transferência (objeto JSON):
 - data_operacao: "YYYY-MM-DD"
 - data_valor: "YYYY-MM-DD"
 - valor: número decimal POSITIVO (ex: 120.00, sem símbolo €, sem sinal)
-- nome_ordenante: nome completo do remetente em maiúsculas (ex: "ELISABETE FARIA DE BRITO QUESA")
-- iban_ordenante: IBAN do remetente sem espaços (ex: "PT50001000004280994000117")
+- nome_ordenante: nome completo do remetente em maiúsculas (ex: "NOME COMPLETO DE EXEMPLO")
+- iban_ordenante: IBAN do remetente sem espaços (ex: "PT50000000000000000000000")
 - info_adicional: campo "Informação Adicional" (pode conter "NOTPROVIDED", nome do atleta, ou descrição). String vazia se não houver.
 - referencia: campo "Referência Ordenante". String vazia se não houver.
 
