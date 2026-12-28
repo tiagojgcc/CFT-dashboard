@@ -2,6 +2,97 @@
   "nota": "Jornal do CFT. Ficheiro PÚBLICO (repositório público): nunca nomes, contactos, emails nem valores de famílias. Os números de inscrições e pagamentos são calculados no Dashboard, não vêm daqui.",
   "edicoes": [
     {
+      "data": "2026-12-28",
+      "numero": 26,
+      "manchete": "De duas para dez inscrições",
+      "lead": "Entraram oito inscrições entre 21 e 25 de dezembro, e o preço de Natal, 350 € (315 € com desconto), vale até ao fim de quinta-feira, 31 de dezembro.",
+      "noticias": [
+        {
+          "titulo": "Oito inscrições novas numa semana",
+          "texto": "São agora dez: nove na semana de 18 a 24 de julho e uma na de 11 a 17, que até aqui estava vazia. Todas têm email de confirmação registado.",
+          "link": "inscricoes"
+        },
+        {
+          "titulo": "Preço de Natal até 31 de dezembro",
+          "texto": "O prazo acabava a 24 e foi prolongado para todos, uma única vez. A partir de 1 de janeiro a inscrição passa a 375 € (335 € com desconto).",
+          "link": "comunicacao"
+        },
+        {
+          "titulo": "O que sai esta semana",
+          "texto": "Está previsto um post hoje às 21:00 e um post e uma story na quinta às 10:00. Na quarta, às 10:00, segue o último email sobre o preço de Natal às famílias de 2026 que ainda não se inscreveram.",
+          "link": "comunicacao"
+        }
+      ],
+      "sugestao": {
+        "titulo": "Decidir a chegada e a partida dos atletas",
+        "texto": "Abrir o rascunho da operação do campo e responder às oito perguntas do primeiro separador, a começar pela hora e pelo local de chegada e de recolha. O que ficar decidido serve de base à informação para os pais.",
+        "quem": "Tiago, com o Miguel",
+        "tempo": "20 minutos",
+        "porque": "já há dez atletas inscritos e a chegada e partida é o único ponto da lista de julho ainda por confirmar.",
+        "link": "plano"
+      },
+      "pendentes": [
+        {
+          "titulo": "Confirmar oito sinais no banco",
+          "texto": "As oito inscrições novas têm comprovativo, mas ainda não estão marcadas como recebidas no banco.",
+          "quem": "Tiago ou Miguel"
+        },
+        {
+          "titulo": "Ver o email de uma inscrição de 21/12",
+          "texto": "A confirmação seguiu para um endereço diferente do que está na lista. Ver qual é o certo.",
+          "quem": "Tiago ou Miguel"
+        },
+        {
+          "titulo": "Rever finanças com os extratos bancários",
+          "texto": "Está no Plano desde 30 de novembro. Faltam os extratos de janeiro a junho de 2026.",
+          "quem": "Tiago"
+        }
+      ],
+      "decidido": [
+        {
+          "titulo": "Preço de Natal prolongado",
+          "texto": "Até 31 de dezembro, para todos, uma única vez."
+        }
+      ],
+      "julho": [
+        {
+          "area": "Datas e pavilhão",
+          "estado": "ok",
+          "nota": "11–17 e 18–24 de julho, confirmados pelo Miguel."
+        },
+        {
+          "area": "Seguro",
+          "estado": "ok",
+          "rotulo": "Tratado",
+          "nota": "Igual a 2026, franquia de cerca de 50 €."
+        },
+        {
+          "area": "Alojamento",
+          "estado": "ok",
+          "rotulo": "Igual a 2026",
+          "nota": "Quartos decididos pelos treinadores."
+        },
+        {
+          "area": "Refeições",
+          "estado": "ok",
+          "rotulo": "Igual a 2026",
+          "nota": "O fornecedor vai precisar da lista de alergias e dietas."
+        },
+        {
+          "area": "Chegada e partida",
+          "estado": "conf",
+          "nota": "Ponto e hora para as famílias."
+        },
+        {
+          "area": "Regulamento",
+          "estado": "ok",
+          "rotulo": "Em vigor (v2)",
+          "nota": "Idades dos 8 aos 18."
+        }
+      ],
+      "fora": []
+    },
+    {
       "data": "2026-12-21",
       "numero": 25,
       "manchete": "Última semana do preço de Natal",
