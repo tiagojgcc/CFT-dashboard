@@ -1334,6 +1334,103 @@
     .demo-panel { bottom:calc(108px + env(safe-area-inset-bottom)); }
   }
 </style>
+<style>
+  /* ============ HOJE, TAREFAS E TELEMÓVEL (30/12/2026) ============ */
+  .hoje-resumo, .tl-mini, .so-tlm, .side-anon { display:none; }
+  .tf { display:grid; grid-template-columns:32px minmax(0,1fr) auto; gap:10px; align-items:center; padding:9px 0; border-bottom:1px solid var(--beige-mid); }
+  .tf:last-of-type { border-bottom:none; }
+  .tf-ok { width:30px; height:30px; border-radius:50%; border:2px solid var(--sand-dark); background:var(--white); color:transparent; font-size:15px; font-weight:700; cursor:pointer; padding:0; line-height:1; position:relative; }
+  .tf-ok::after { content:''; position:absolute; inset:-9px; }   /* alvo de toque de 44px+ */
+  .tf-ok:hover { border-color:var(--green-dark); color:var(--green-dark); }
+  .tf.feita .tf-ok { background:var(--green-dark); border-color:var(--green-dark); color:#fff; }
+  .tf.feita .tf-t { text-decoration:line-through; color:var(--mid-gray); }
+  .tf .am-icon { width:30px; height:30px; border-radius:50%; }
+  .tf-t { font-size:13.5px; line-height:1.35; color:var(--charcoal); overflow-wrap:anywhere; }
+  .tf-m { font-size:12px; color:var(--mid-gray); margin-top:2px; line-height:1.35; }
+  .tf-m .late { color:#b03020; font-weight:600; }
+  .tf-prog { display:flex; align-items:center; gap:10px; margin:0 0 6px; font-size:12px; color:var(--mid-gray); }
+  .tf-bar { flex:1; height:6px; border-radius:3px; background:var(--beige-mid); overflow:hidden; } .tf-bar i { display:block; height:100%; background:var(--green-dark); border-radius:3px; }
+  .tf-all, .hr-all { display:block; width:100%; margin-top:8px; padding:11px 0 3px; border:0; border-top:1px solid var(--beige-mid); background:none; color:var(--green-dark); font:600 13px/1.3 var(--font-body); cursor:pointer; text-align:left; }
+  .hj-jornal { display:block; width:100%; text-align:left; border:0; border-left:3px solid var(--green-bright); background:var(--beige-light); padding:9px 12px; margin-top:8px; font:500 13px/1.4 var(--font-body); color:var(--charcoal); cursor:pointer; }
+  .tb-n { display:none; }
+  #btn-filtros.com-filtro { background:var(--green-dark); color:#fff; border-color:var(--green-dark); }
+  @media (min-width:1101px) { .ov-grid--3 { grid-template-columns:1fr 1fr; } #actions-mini-card { order:-1; grid-column:1 / -1; } }
+  .pl-auto { color:var(--green-dark); font-weight:600; }
+  .pl-later > summary { cursor:pointer; padding:12px 2px; font-size:13px; font-weight:600; color:var(--green-dark); }
+  #pl-card .pl-m.curta { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; cursor:pointer; }
+
+  @media (max-width: 1100px) {
+    #panel-overview.active { display:flex; flex-direction:column; }
+    .hoje-resumo { display:block; order:1; margin-bottom:14px; }
+    #panel-overview > .ov-grid--3 { order:2; } #panel-overview > .tl-card { order:3; } #panel-overview > .ov-grid--clubes { order:4; }
+    #actions-mini-card { order:-1; grid-column:1 / -1; }
+    .hr-top { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+    .hr-n { text-align:left; background:none; border:0; padding:4px 0; cursor:pointer; color:var(--charcoal); min-width:0; }
+    .hr-n b { display:block; font-family:var(--font-display); font-weight:400; font-size:30px; line-height:1; white-space:nowrap; }
+    .hr-n span { display:block; margin-top:4px; font:500 12px/1.3 var(--font-body); color:var(--mid-gray); }
+    .hr-prazo { margin-top:12px; padding:10px 12px; background:var(--beige-light); border-left:3px solid var(--orange-accent); font:400 14px/1.4 var(--font-body); }
+    .hr-h { margin:14px 0 2px; font:600 13px/1.3 var(--font-body); }
+    .hr-row { display:flex; justify-content:space-between; gap:10px; align-items:baseline; width:100%; padding:10px 0; border:0; border-top:1px solid var(--beige-mid); background:none; text-align:left; font:400 14px/1.35 var(--font-body); color:var(--charcoal); cursor:pointer; }
+    .hr-row small { display:block; font-size:12px; color:var(--mid-gray); } .hr-row time { font-size:12px; color:var(--mid-gray); white-space:nowrap; }
+    body.anonymized .hr-nome { filter:blur(6px); }
+    .tabbar .tab { position:relative; }
+    .tb-n.on { display:block; position:absolute; top:3px; left:calc(50% + 8px); min-width:16px; height:16px; padding:0 4px; border-radius:8px; background:#c0563a; color:#fff; font:700 10.5px/16px var(--font-body); font-style:normal; text-align:center; letter-spacing:0; }
+    .tabbar .tab, .tabbar-more { font-size:11px !important; letter-spacing:.04em !important; min-height:48px; justify-content:center; }
+  }
+  @media (max-width: 720px) {
+    /* Cabeçalho numa só linha: logótipo, sincronização, atualizar */
+    .appbar-inner { flex-wrap:nowrap !important; } .ab-right { flex-wrap:nowrap !important; }
+    #btn-anon, .brand-edition { display:none; }
+    .side-anon { display:block; padding:11px 8px; border:1px solid rgba(255,255,255,.2); border-radius:6px; background:none; color:var(--off-white); font:600 13px/1 var(--font-body); cursor:pointer; }
+    .so-tlm { display:inline-block; }
+    /* Hoje: inscrições, para fazer, próxima data, semanas, pagamentos, clubes */
+    #panel-overview > .ov-grid { display:contents; }
+    #panel-overview .card { margin-bottom:12px; min-height:0; }
+    #actions-mini-card { order:2; } #panel-overview > .tl-card { order:3; } .weeks-card { order:4; } .donut-card { order:5; } .clubes-card { order:6; } .clubes-week-card { order:7; }
+    .hr-n b { font-size:27px; }
+    .tf-t { font-size:15px; } .tf-m { font-size:13px; }
+    .tf .am-cta { padding:10px 11px; font-size:12px; letter-spacing:.04em; }
+    /* Linha do tempo: a próxima data; as outras só a pedido */
+    .tl-card .card-head { margin-bottom:10px; } #tl-meta, .tl-next { display:none; }
+    .tl-mini { display:block; }
+    .timeline { display:none; } .tl-card.aberta .timeline { display:flex; margin-top:10px; }
+    .tlm-bar { display:flex; gap:3px; margin-bottom:12px; } .tlm-bar i { flex:1; height:6px; border-radius:3px; background:var(--beige-mid); } .tlm-bar i.p { background:var(--green-dark); } .tlm-bar i.n { background:var(--orange-accent); }
+    .tlm-nx { display:flex; justify-content:space-between; gap:12px; align-items:baseline; font:600 16px/1.3 var(--font-body); } .tlm-nx b { color:#b4552e; white-space:nowrap; }
+    .tlm-dp { margin-top:6px; font-size:13px; line-height:1.4; color:var(--mid-gray); }
+    .tl-mini .tl-cta { margin-top:10px; padding:11px 14px; border:0; border-radius:4px; background:var(--charcoal); color:var(--off-white); font:600 13px/1 var(--font-body); }
+    .tl-point-label { font-size:13px !important; letter-spacing:.02em; text-transform:none; } .tl-point-date { font-size:12px; } .tl-point-sub { font-size:12px !important; width:100%; }
+    /* Tarefas primeiro; saldo e preços depois */
+    #panel-plano2027.active { display:flex; flex-direction:column; } #p27-kpis { order:2; } #panel-plano2027 > .p27-grid2 { order:3; }
+    #panel-plano2027 #pl-card { padding:12px; } #panel-plano2027 #pl-card .pl-list { padding:0 10px; }
+    #panel-plano2027 #pl-card .pl-item { grid-template-columns:minmax(0,1fr) auto; } #panel-plano2027 #pl-card .pl-date { grid-column:1 / -1; padding:0; margin-bottom:-6px; font-size:13px; }
+    #panel-plano2027 #pl-card .pl-t { font-size:15px; } #panel-plano2027 #pl-card .pl-m { font-size:13px; } #panel-plano2027 #pl-card .pl-who { font-size:11px; }
+    #panel-plano2027 #pl-card .pl-btn { min-height:42px; min-width:42px; font-size:13px; }
+    #panel-plano2027 #pl-card .pl-form input, #panel-plano2027 #pl-card .pl-form select { font-size:16px; min-height:42px; }
+    /* Pagamentos: botões para o dedo */
+    #panel-banco .trab-btn { min-height:42px; padding:0 14px; font-size:13px; letter-spacing:.03em; display:inline-flex; align-items:center; }
+    #panel-banco .ba-links, #panel-banco .ba-action { gap:10px; align-items:center; }
+    #panel-banco .ba-valor .pago-edit, #banco-filter { font-size:16px; min-height:42px; }
+    #panel-overview .clubes-week-card { display:none; }   /* repete a distribuição por clube */
+    /* Inscrições: um cartão por atleta em vez de uma tabela cortada */
+    .list-toolbar input.search { flex:1 1 60%; order:0; font-size:16px; height:42px; } #btn-filtros { order:1; min-height:42px; }
+    .list-toolbar > select, .list-toolbar > .quick-template:not(.so-tlm), .list-toolbar > .list-actionbar { display:none; }
+    .list-toolbar.filtros-abertos > select, .list-toolbar.filtros-abertos > .quick-template:not(.so-tlm) { display:block; order:2; } .list-toolbar.filtros-abertos select { height:42px; font-size:16px; }
+    #panel-list table, #panel-list tbody { display:block; min-width:0; } #panel-list thead { display:none; }
+    #panel-list tbody tr[data-id] { display:grid; grid-template-columns:minmax(0,1fr) auto auto; gap:4px 8px; align-items:center; padding:12px; border-bottom:1px solid var(--sand); }
+    #panel-list tbody tr[data-id] > td { display:none; padding:0; border:0; }
+    #panel-list tr[data-id] > td.atleta { display:block; grid-column:1 / 3; } #panel-list tr[data-id] > td.estado { display:block; grid-column:3; grid-row:1; }
+    #panel-list tr[data-id] > td.clube { display:block; grid-column:1; font-size:13px; } #panel-list tr[data-id] > td.c-sem { display:block; } #panel-list tr[data-id] > td.falta { display:block; font-size:14px; text-align:right; }
+    #panel-list td.falta.red::before { content:'falta '; font-weight:400; }
+    #panel-list td.atleta .atleta-name { font-size:15px; } #panel-list .trab-chevron { padding:8px 11px; }
+    #panel-list td.atleta .atleta-encarregado { font-size:12.5px; }
+    #panel-list tr.parent-expanded > td.c-desc, #panel-list tr.parent-expanded > td.devido, #panel-list tr.parent-expanded > td.pago { display:flex; grid-column:1 / -1; justify-content:space-between; align-items:center; padding:6px 0; border-top:1px solid var(--beige-mid); font-size:14px; }
+    #panel-list tr.parent-expanded > td.c-desc::before { content:'Desconto'; } #panel-list tr.parent-expanded > td.devido::before { content:'A pagar (€)'; } #panel-list tr.parent-expanded > td.pago::before { content:'Pago (€)'; }
+    #panel-list .pago-edit { width:84px !important; height:40px; font-size:16px; }
+    #panel-list tr.row-expand, #panel-list tr.row-expand > td { display:block; }
+    #panel-list tr.row-expand > td { padding:12px; }
+    #panel-list .email-tpl-pill, #panel-list .trab-act { font-size:12px; padding:11px 13px; letter-spacing:.03em; }
+  }
+</style>
 <div class="shell">
 <aside class="side" id="side" aria-label="Navegação">
   <div class="side-ed">
@@ -1348,7 +1445,7 @@
     <div class="tab" data-panel="banco"><span class="si">€</span>Pagamentos <span class="tab-count" id="tc-banco">0</span></div>
     <div class="tab" data-panel="comunicacao"><span class="si">✉</span>Comunicação</div>
     <div class="side-sec">Organização</div>
-    <div class="tab ed-27" data-panel="plano2027"><span class="si">▦</span>Plano e prazos</div>
+    <div class="tab ed-27" data-panel="plano2027"><span class="si">✓</span>Tarefas <span class="tab-count warn" id="tc-plano" style="display:none">0</span></div>
     <div class="tab" data-panel="financas"><span class="si">∑</span>Finanças</div>
     <div class="tab" data-panel="entregaveis"><span class="si">▤</span>Logística</div>
     <div class="tab" data-panel="satisfacao"><span class="si">☆</span>Satisfação</div>
@@ -1357,6 +1454,7 @@
     <div class="tab" data-panel="eliminados"><span class="si">⌫</span>Eliminados <span class="tab-count" id="tc-eliminados">0</span></div>
   </nav>
   <div class="side-foot">
+    <button class="side-anon" type="button" onclick="toggleAnonimizar(); closeSide();">🙈 Esconder nomes</button>
     <div class="nav-banco" onclick="goBancoReal()" title="Saldo real da conta APDFE — clica para ver e editar">
       <span class="nb-lbl">Conta</span><b id="nav-banco-val">—</b>
     </div>
@@ -1369,7 +1467,8 @@
   <div class="tab active" data-panel="overview"><span class="si">◎</span>Hoje</div>
   <div class="tab" data-panel="list"><span class="si">☰</span>Inscrições</div>
   <div class="tab" data-panel="banco"><span class="si">€</span>Pagamentos</div>
-  <div class="tab" data-panel="comunicacao"><span class="si">✉</span>Emails</div>
+  <div class="tab ed-27" data-panel="plano2027"><span class="si">✓</span>Tarefas<i class="tb-n" id="tb-tarefas"></i></div>
+  <div class="tab ed-26" data-panel="comunicacao"><span class="si">✉</span>Emails</div>
   <button type="button" class="tabbar-more" onclick="openSide()"><span class="si">⋯</span>Mais</button>
 </nav>
 <main class="main">
@@ -1394,12 +1493,16 @@
     <!-- Alert strip continua disponível mas só renderizada se houver crítico crítico -->
     <div id="alert-strip-host"></div>
 
+    <!-- Telemóvel e tablet: os números e as últimas inscrições primeiro (no computador estão no topo). -->
+    <div class="card hoje-resumo" id="hoje-resumo"></div>
+
     <!-- Linha 1: Timeline em toda a largura -->
     <div class="card tl-card">
       <div class="card-head">
         <div class="card-title">Linha do tempo · CFT <span class="ed-ano">2027</span></div>
         <div class="card-meta" id="tl-meta">—</div>
       </div>
+      <div class="tl-mini" id="tl-mini"></div>
       <div class="timeline" id="timeline"></div>
       <div class="tl-next" id="tl-next"></div>
     </div>
@@ -1431,7 +1534,7 @@
 
       <div class="card actions-mini" id="actions-mini-card">
         <div class="card-head">
-          <div class="card-title">A tratar</div>
+          <div class="card-title">Para fazer</div>
           <div class="card-meta" id="actions-mini-meta">—</div>
         </div>
         <div id="actions-mini-body"></div>
@@ -1470,6 +1573,7 @@
     </div>
 
     <div class="list-toolbar">
+      <button type="button" class="quick-template so-tlm" id="btn-filtros" aria-expanded="false" onclick="const a=this.parentElement.classList.toggle('filtros-abertos'); this.setAttribute('aria-expanded', a);">Filtros</button>
       <input type="text" class="search" id="search" placeholder="Procurar por nome, clube, encarregado, IBAN...">
       <select id="filt-sem"><option value="">todas as semanas</option><option value="1">Semana 1</option><option value="2">Semana 2</option></select>
       <select id="filt-clube"><option value="">todos os clubes</option></select>
@@ -1570,26 +1674,15 @@
     .jn h1 { font-family: "Playfair Display", Georgia, serif; font-weight: 700; font-size: 36px; line-height: 1.15; margin: 24px 0 10px; text-transform: none; letter-spacing: -0.01em; }
     .jn-lead { font-size: 17px; line-height: 1.6; color: #5F5E57; margin: 0 0 14px; }
     .jn svg { display: block; width: 100%; height: auto; }
-    .jn-acts { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 4px; }
-    .jn-act { padding: 2px 16px 0; border-left: 1px solid #E5D9C4; }
-    .jn-act:first-child { border-left: 0; padding-left: 0; }
-    .jn-act b { display: block; font-size: 14px; margin-bottom: 3px; }
-    .jn-act p { margin: 0; font-size: 14px; line-height: 1.5; color: #5F5E57; }
-    .jn-act.now b { color: var(--green-dark); }
     .jn h2 { font-family: var(--font-condensed); font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--green-dark); margin: 0 0 14px; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
     .jn h2 small { font-size: 11px; letter-spacing: .1em; color: #9A9483; font-weight: 600; }
     .jn-sec { margin-bottom: 34px; }
     .jn-sec:last-child { margin-bottom: 0; }
-    .jn-kpis { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 0; border-top: 1px solid #E5D9C4; border-bottom: 1px solid #E5D9C4; }
-    .jn-kpi { padding: 12px 10px; border-left: 1px solid #E5D9C4; cursor: pointer; background: none; border-top: 0; border-bottom: 0; border-right: 0; text-align: left; font: inherit; color: inherit; min-width: 0; }
-    .jn-kpi:first-child { border-left: 0; padding-left: 0; }
-    .jn-kpi:hover .jn-kpi-v { color: var(--green-dark); }
-    .jn-kpi-v { font-family: "Playfair Display", Georgia, serif; font-weight: 700; font-size: 28px; line-height: 1; }
-    .jn-kpi-v small { font-family: var(--font-body, inherit); font-size: 13px; font-weight: 400; color: #9A9483; }
-    .jn-kpi-l { font-size: 12.5px; color: #5F5E57; margin-top: 5px; line-height: 1.3; }
-    .jn-kpi.warn .jn-kpi-v { color: #B4552E; }
-    .jn-news { margin: 0 0 22px; }
-    .jn-news h3 { font-family: "Playfair Display", Georgia, serif; font-size: 21px; line-height: 1.25; margin: 0 0 6px; text-transform: none; letter-spacing: 0; }
+    .jn-news, .jn-pend { margin: 0; border-bottom: 1px solid #E5D9C4; }
+    .jn-news summary, .jn-pend summary, .jn-mais > summary { cursor: pointer; padding: 13px 0; font-size: 16px; font-weight: 600; line-height: 1.35; }
+    .jn-news[open], .jn-pend details[open] { padding-bottom: 12px; }
+    .jn-pend { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; } .jn-pend details { flex: 1; min-width: 0; } .jn-pend p { margin: 0; font-size: 15px; line-height: 1.55; color: #5F5E57; } .jn-pend .jn-btn { margin-top: 6px; white-space: nowrap; }
+    .jn-mais > summary { color: var(--green-dark); } .jn-mais .jn-sec { margin-top: 14px; }
     .jn-news p { margin: 0; font-size: 15.5px; line-height: 1.65; color: #5F5E57; }
     .jn-go { display: inline-block; margin-top: 6px; font-size: 13.5px; font-weight: 600; color: var(--green-dark); cursor: pointer; background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; }
     .jn-tip { border-left: 3px solid var(--green-bright); padding: 4px 0 4px 18px; }
@@ -1614,7 +1707,7 @@
     .jn-board small { display: block; color: #5F5E57; font-size: 13.5px; margin-top: 2px; }
     .jn a { color: inherit; text-decoration: underline; text-decoration-color: #B4AE9E; text-underline-offset: 2px; }
     .jn-old { max-width: 900px; margin: 18px auto 0; }
-    .jn-old-t { font-family: var(--font-condensed); font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--mid-gray); margin-bottom: 8px; }
+    .jn-ant > summary { padding: 12px 0; font-weight: 600; color: var(--green-dark); }
     .jn-old details { background: #FBF8F2; border: 1px solid #E5D9C4; margin-bottom: 8px; }
     .jn-old summary { cursor: pointer; padding: 12px 16px; font-size: 14px; }
     .jn-old summary b { font-family: var(--font-condensed); letter-spacing: .08em; text-transform: uppercase; margin-right: 8px; color: var(--green-dark); }
@@ -1622,16 +1715,12 @@
     .jn-new { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; background: var(--green-bright); color: #1C1C18; font-size: 10px; letter-spacing: .08em; vertical-align: middle; font-family: var(--font-condensed); font-weight: 700; }
     @media (max-width: 720px) {
       .jn-top, .jn-body { padding-left: 16px; padding-right: 16px; }
-      .jn-name { font-size: 34px; }
-      .jn h1 { font-size: 28px; }
-      .jn-lead, .jn-news p, .jn-tip p { font-size: 17px; }
+      .jn-top { padding-top: 18px; padding-bottom: 14px; } .jn-body { padding-top: 18px; } .jn-sec { margin-bottom: 24px; }
+      .jn-name { font-size: 24px; }
+      .jn h1 { font-size: 25px; }
+      .jn-lead, .jn-news p, .jn-tip p { font-size: 16px; line-height: 1.5; }
+      .jn-btn { min-height: 42px; }
       .jn ol span { font-size: 16px; }
-      .jn-acts { grid-template-columns: 1fr; }
-      .jn-act { border-left: 0; border-top: 1px solid #E5D9C4; padding: 10px 0; }
-      .jn-act:first-child { border-top: 0; }
-      .jn-kpis { grid-template-columns: repeat(2, minmax(0,1fr)); }
-      .jn-kpi { border-left: 0; padding-left: 0; border-bottom: 1px solid #E5D9C4; }
-      .jn-kpi:last-child { border-bottom: 0; }
     }
   </style>
   <div class="panel" id="panel-jornal">
@@ -1967,8 +2056,8 @@
     </style>
 
     <div class="panel-head">
-      <div class="panel-title">Plano CFT 2027</div>
-      <div class="panel-sub">5ª edição · prazos, banco e preços</div>
+      <div class="panel-title">Tarefas</div>
+      <div class="panel-sub">Tiago e Miguel · mais banco e preços em baixo</div>
     </div>
 
     <div class="p27-kpis" id="p27-kpis"></div>
@@ -2004,7 +2093,7 @@
         @media (max-width: 820px) { #pl-card .pl-cols { grid-template-columns:1fr; } }
       </style>
       <div class="card-head">
-        <div class="card-title">Plano · Tiago e Miguel</div>
+        <div class="card-title">O que falta até julho</div>
         <div class="card-meta" id="pl-meta">—</div>
       </div>
       <div id="pl-body"></div>
@@ -2440,7 +2529,7 @@ function toast(msg, isError){
 }
 
 // ============ TABS ============
-document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => showTab(t.dataset.panel)));
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => { showTab(t.dataset.panel); window.scrollTo(0, 0); }));
 function openSide(){ document.body.classList.add('side-open'); }
 function closeSide(){ document.body.classList.remove('side-open'); }
 // Esc fecha o menu do telemóvel e qualquer janela aberta; clicar fora da janela também fecha.
@@ -2497,7 +2586,7 @@ let vistaPronta = false, clubePorRepor = '';
 function guardarVista(){
   if (!vistaPronta || edAno() !== '2027') return;
   const t = document.querySelector('.side .tab.active');
-  const v = { tab: t ? t.dataset.panel : 'overview', f: {} };
+  const v = { ts: Date.now(), tab: t ? t.dataset.panel : 'overview', f: {} };
   VISTA_FILTROS.forEach(id => { v.f[id] = document.getElementById(id).value; });
   if (clubePorRepor) v.f['filt-clube'] = clubePorRepor;
   try { sessionStorage.setItem(VISTA_KEY, JSON.stringify(v)); } catch (e) {}
@@ -2505,7 +2594,8 @@ function guardarVista(){
 function reporVista(){
   let v = null;
   try { v = JSON.parse(sessionStorage.getItem(VISTA_KEY)); } catch (e) {}
-  if (v && v.f) {
+  // No telemóvel o separador fica aberto dias: passados 30 minutos volta a começar no Hoje.
+  if (v && v.f && Date.now() - (v.ts || 0) < 30 * 60000) {
     VISTA_FILTROS.forEach(id => { if (id !== 'filt-clube') document.getElementById(id).value = v.f[id] || ''; });
     clubePorRepor = v.f['filt-clube'] || '';   // as opções de clube só existem depois de chegarem os dados
     if (document.getElementById('panel-' + v.tab)) showTab(v.tab);
@@ -2533,8 +2623,8 @@ function showTab(id){
 
 // ============ JORNAL DO CFT ============
 // Briefing da manhã, igual para o Tiago e o Miguel. O texto vem de jornal/jornal.json
-// (escrito todos os dias às 07:00; ficheiro PÚBLICO: nunca dados pessoais). Os números
-// são calculados aqui, ao vivo, a partir dos dados do Dashboard. A «sugestão para hoje»
+// (escrito à segunda-feira; ficheiro PÚBLICO: nunca dados pessoais). Os números
+// ao vivo estão no Hoje; aqui só o que os dados não dizem. A «sugestão para hoje»
 // fica no Plano partilhado (aba Tarefas), por isso o que um marca o outro vê.
 let JORNAL = null;
 function jnEsc(t){ return escHtml(t == null ? '' : String(t)); }
@@ -2555,66 +2645,14 @@ async function badgeJornal(){
     if (b && ult) b.style.display = ult.data > jornalVisto() ? '' : 'none';
   } catch(e){}
 }
-const JN_LINKS = { inscricoes: ['list', 'Ver inscrições'], pagamentos: ['banco', 'Ver pagamentos'], comunicacao: ['comunicacao', 'Abrir Comunicação'], plano: ['plano2027', 'Abrir o plano'], logistica: ['entregaveis', 'Abrir Logística'], financas: ['financas', 'Abrir Finanças'] };
-function jnGo(link){ const l = JN_LINKS[link]; return l ? `<button type="button" class="jn-go" onclick="showTab('${l[0]}')">${l[1]} →</button>` : ''; }
+const JN_LINKS = { inscricoes: ['list', 'Ver inscrições'], pagamentos: ['banco', 'Ver pagamentos'], comunicacao: ['comunicacao', 'Abrir Comunicação'], plano: ['plano2027', 'Abrir as tarefas'], logistica: ['entregaveis', 'Abrir Logística'], financas: ['financas', 'Abrir Finanças'] };
+function jnGo(link){ const l = JN_LINKS[link]; return l ? `<button type="button" class="jn-go" onclick="showTab('${l[0]}'); window.scrollTo(0,0)">${l[1]} →</button>` : ''; }
 function jnDias(iso){ const t = new Date(); t.setHours(0,0,0,0); const d = new Date(iso + 'T00:00:00'); return Math.round((d - t) / 86400000); }
-// Números ao vivo (só contagens; nada sai do Dashboard).
-function jnNumeros(){
-  if (edAno() !== '2027') return null;
-  const ativos = data || [];
-  const sem = { 1: 0, 2: 0 };
-  ativos.forEach(r => parseSems(r.semana).forEach(s => { if (sem[s] !== undefined) sem[s]++; }));
-  const ontem = Date.now() - 86400000;
-  const novas = ativos.filter(r => { const t = r.timestamp ? new Date(r.timestamp).getTime() : NaN; return !isNaN(t) && t >= ontem; }).length;
-  const semPag = ativos.filter(r => { const st = paymentStatus(r).st; return st === 'pendente' || st === 'problema'; }).length;
-  return { total: ativos.length, s1: sem[1], s2: sem[2], novas, semPag };
-}
-function jnKpis(){
-  const n = jnNumeros();
-  if (!n) return '';
-  const k = (v, of, l, tab, warn) => `<button type="button" class="jn-kpi${warn ? ' warn' : ''}" ${tab === 'atraso' ? 'data-lista data-pag="naopago"' : `onclick="showTab('${tab}')"`}><div class="jn-kpi-v">${v}${of ? `<small> /${of}</small>` : ''}</div><div class="jn-kpi-l">${l}</div></button>`;
-  return `<div class="jn-sec"><h2>Números de agora <small>ao vivo do Dashboard</small></h2><div class="jn-kpis">
-    ${k(n.total, '', 'atletas inscritos', 'list')}
-    ${k(n.s1, VAGAS_SEM, 'semana 1 · 11–17 jul', 'list')}
-    ${k(n.s2, VAGAS_SEM, 'semana 2 · 18–24 jul', 'list')}
-    ${k(n.novas, '', 'novas nas últimas 24 h', 'list')}
-    ${k(n.semPag, '', 'sem pagamento ou com valor errado', 'atraso', n.semPag > 0)}
-  </div></div>`;
-}
-// Terreno do topo: o caminho até ao campo, com o preço a subir em degraus.
-function jnTerreno(dataIso){
-  const ini = new Date('2026-11-25T00:00:00'), fim = new Date('2027-07-24T00:00:00');
-  const x = d => 30 + 790 * Math.max(0, Math.min(1, (new Date(d + 'T00:00:00') - ini) / (fim - ini)));
-  const yOf = d => d <= '2026-12-31' ? 128 : d <= '2027-03-31' ? 100 : 74;
-  const xN = x('2027-01-01'), xA = x('2027-04-01'), xC1 = x('2027-07-11'), xC2 = x('2027-07-18');
-  const hx = x(dataIso), hy = yOf(dataIso);
-  // Perto de uma data marcada, «HOJE» passa para cima para não tapar a etiqueta.
-  const junto = [xN - 8, xA - 8, x('2027-06-21')].some(d => Math.abs(d - hx) < 40);
-  const t = (X, Y, s, c, w) => `<text x="${X.toFixed(0)}" y="${Y}" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="12" font-weight="${w || 600}" letter-spacing="1" fill="${c || '#5F5E57'}">${s}</text>`;
-  return `<svg viewBox="0 0 840 170" role="img" aria-label="Caminho até ao campo: o preço sobe a 1 de janeiro e a 1 de abril; o campo é de 11 a 24 de julho.">
-    <path d="M20 128 L${(xN-8).toFixed(0)} 128 C${(xN-2).toFixed(0)} 128 ${(xN-2).toFixed(0)} 100 ${(xN+6).toFixed(0)} 100 L${(xA-8).toFixed(0)} 100 C${(xA-2).toFixed(0)} 100 ${(xA-2).toFixed(0)} 74 ${(xA+6).toFixed(0)} 74 L${(xC1-22).toFixed(0)} 74 C${(xC1-14).toFixed(0)} 74 ${(xC1-10).toFixed(0)} 50 ${(xC1-4).toFixed(0)} 42 C${(xC1+4).toFixed(0)} 32 ${(xC1+10).toFixed(0)} 34 ${((xC1+xC2)/2).toFixed(0)} 44 C${(xC2-2).toFixed(0)} 32 ${(xC2+6).toFixed(0)} 30 ${(xC2+12).toFixed(0)} 42 C${(xC2+16).toFixed(0)} 50 ${(xC2+18).toFixed(0)} 58 822 60" fill="none" stroke="#1C1C18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="${(xN-8).toFixed(0)}" cy="128" r="5" fill="#1C1C18"/>${t(xN-8, 152, '31/12')}
-    <circle cx="${(xA-8).toFixed(0)}" cy="100" r="5" fill="#1C1C18"/>${t(xA-8, 124, '31/3')}
-    <circle cx="${x('2027-06-21').toFixed(0)}" cy="74" r="4.5" fill="#B4AE9E"/>${t(x('2027-06-21'), 98, '21/6 · resto')}
-    <circle cx="${(xC1-4).toFixed(0)}" cy="42" r="9" fill="#1C1C18"/><circle cx="${(xC2+12).toFixed(0)}" cy="42" r="9" fill="#1C1C18"/>
-    ${t((xC1+xC2)/2 + 4, 16, 'CAMPO · JULHO', '#1C1C18', 700)}
-    <circle cx="${hx.toFixed(0)}" cy="${hy}" r="9" fill="#78C832"/>${t(hx - (junto ? 14 : 0), hy + (junto ? -16 : 26), 'HOJE', '#2D6B3C', 700)}
-  </svg>`;
-}
-function jnActs(dataIso){
-  const dN = jnDias('2026-12-31');
-  const a = [
-    { on: dataIso <= '2026-12-31', h: 'Até 31 dez', p: '350 € ou 315 € com desconto.' + (dN >= 0 ? ` Faltam ${dN} dia${dN === 1 ? '' : 's'}.` : '') },
-    { on: dataIso > '2026-12-31' && dataIso <= '2027-03-31', h: '1 jan – 31 mar', p: '375 € ou 335 € com desconto. Em 2026, mais de metade inscreveu-se depois de março.' },
-    { on: dataIso > '2027-03-31', h: 'Abril – julho', p: '395 € ou 355 € com desconto. Resto pago até 21/6; campo de 11 a 24 de julho.' }
-  ];
-  return `<div class="jn-acts">${a.map(x => `<div class="jn-act${x.on ? ' now' : ''}"><b>${x.h}</b><p>${x.p}</p></div>`).join('')}</div>`;
-}
+function jnHa(ts, dias){ const t = ts ? new Date(ts).getTime() : NaN; return !isNaN(t) && t >= Date.now() - dias * 86400000 && t <= Date.now() + 86400000; }
 // Sugestão do dia ligada ao Plano partilhado.
 function jnSugPlano(s){ return (typeof plItems === 'function' ? plItems() : []).find(t => t.titulo === s.titulo); }
-async function jnSugAcao(ed, feito, btn){
-  const e = jnEdicoes(JORNAL || {}).find(x => x.data === ed); if (!e || !e.sugestao) return;
-  const s = e.sugestao;
+async function jnSugAcao(ed, feito, btn, i){
+  const e = jnEdicoes(JORNAL || {}).find(x => x.data === ed); const s = e && (i === undefined ? e.sugestao : (e.pendentes || [])[i]); if (!s) return;
   if (jnSugPlano(s)) { renderJornal(); return; }
   btn.disabled = true;
   const prazo = feito ? new Date().toISOString().slice(0, 10) : new Date(Date.now() + 3 * 86400000).toISOString().slice(0, 10);
@@ -2625,16 +2663,16 @@ async function jnSugAcao(ed, feito, btn){
     const novo = { id: r.id, titulo: s.titulo, descricao: desc, id_atleta: PLANO_MARK, estado: 'pendente', criado_em: new Date().toISOString() };
     tarefasBackend = [novo].concat(tarefasBackend || []);
     if (feito && r && r.id) { await Api.tarefa_resolve(r.id); novo.estado = 'resolvida'; novo.resolvido_em = new Date(Date.now() + 15 * 60000).toISOString(); novo.resolvido_por = (document.getElementById('ab-user') || {}).textContent || ''; }
-    toast(feito ? 'Marcado como feito (fica no Plano)' : 'Posto no Plano, prazo daqui a 3 dias');
+    toast(feito ? 'Marcado como feito (fica nas Tarefas)' : 'Posto nas Tarefas, prazo daqui a 3 dias');
   } catch (err) { toast('Não foi possível guardar: ' + err.message, true); }
-  renderJornal();
+  renderJornal(); renderPlano(); renderActionsMini();
 }
 function jnSugestao(e){
   const s = e.sugestao; if (!s) return '';
   const p = jnSugPlano(s);
-  const estado = p ? (p.feito ? `<span class="jn-done">✓ Feito${/[a-z]/i.test(plQuem(p.por)) ? ' por ' + jnEsc(plQuem(p.por)) : ''}</span>` : `<span class="jn-done">No plano até ${jnEsc(plFmt(p.prazo))}</span> <button type="button" class="jn-go" onclick="showTab('plano2027')">Abrir o plano →</button>`)
-    : `<button type="button" class="jn-btn" onclick="jnSugAcao('${e.data}', true, this)">✓ Feito</button><button type="button" class="jn-btn ghost" onclick="jnSugAcao('${e.data}', false, this)">Pôr no plano</button>`;
-  return `<div class="jn-sec"><h2>Sugestão para hoje</h2><div class="jn-tip">
+  const estado = p ? (p.feito ? `<span class="jn-done">✓ Feito${/[a-z]/i.test(plQuem(p.por)) ? ' por ' + jnEsc(plQuem(p.por)) : ''}</span>` : `<span class="jn-done">Nas tarefas até ${jnEsc(plFmt(p.prazo))}</span> <button type="button" class="jn-go" onclick="showTab('plano2027')">Abrir as tarefas →</button>`)
+    : `<button type="button" class="jn-btn" onclick="jnSugAcao('${e.data}', true, this)">✓ Feito</button><button type="button" class="jn-btn ghost" onclick="jnSugAcao('${e.data}', false, this)">Pôr nas tarefas</button>`;
+  return `<div class="jn-sec"><h2>Proposta para esta semana</h2><div class="jn-tip">
     <h3>${jnEsc(s.titulo)}</h3><p>${jnEsc(s.texto)}</p>
     <p class="jn-why"><b>Quem:</b> ${jnEsc(s.quem || 'Tiago ou Miguel')}${s.tempo ? ' · <b>Tempo:</b> ' + jnEsc(s.tempo) : ''}</p>
     ${s.porque ? `<p class="jn-why">Porquê: ${jnEsc(s.porque)}</p>` : ''}
@@ -2644,25 +2682,25 @@ function jnPaper(e, atual){
   const dl = new Date(e.data + 'T12:00:00').toLocaleDateString('pt-PT', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }).replace(/\./g, '');
   const li = (x) => `<li><div><b>${jnEsc(x.titulo)}</b><span>${jnEsc(x.texto)}${x.quem ? ' Quem: ' + jnEsc(x.quem) + '.' : ''}</span>${x.link ? '<br>' + jnGo(x.link) : ''}</div></li>`;
   const sec = (t, html) => html ? `<div class="jn-sec"><h2>${t}</h2>${html}</div>` : '';
-  const news = (e.noticias || []).map(n => `<div class="jn-news"><h3>${jnEsc(n.titulo)}</h3><p>${jnEsc(n.texto)}</p>${n.link ? jnGo(n.link) : ''}</div>`).join('');
+  const news = (e.noticias || []).map(n => `<details class="jn-news"><summary>${jnEsc(n.titulo)}</summary><p>${jnEsc(n.texto)}</p>${n.link ? jnGo(n.link) : ''}</details>`).join('');
   const ST = { ok: 'ok', pend: 'pend', conf: 'conf' };
   const julho = (e.julho || []).length ? `<table class="jn-board">${e.julho.map(r => `<tr><td>${jnEsc(r.area)}</td><td><span class="jn-st ${ST[r.estado] || 'conf'}">${jnEsc(r.rotulo || ({ ok: 'Confirmado', pend: 'Pendente', conf: 'Por confirmar' })[r.estado] || '')}</span><small>${jnEsc(r.nota)}</small></td></tr>`).join('')}</table>` : '';
   const fora = (e.fora || []).map(f => `<p class="jn-lead" style="font-size:15.5px">${jnEsc(f.texto)}${/^https:\/\//.test(f.link || '') ? ` (<a href="${jnEsc(f.link)}" target="_blank" rel="noopener">fonte</a>)` : ''}</p>`).join('');
+  // O que já está nas Tarefas (e os pagamentos por confirmar, que o Hoje conta ao vivo) não se repete aqui; o resto passa para lá com um toque.
+  const noPlano = new Set(atual ? plItems().map(t => t.titulo) : []);
+  const pend = (e.pendentes || []).map((x, i) => noPlano.has(x.titulo) || (atual && /(sina(l|is)|pagamentos?)\b.*\bbanco/i.test(x.titulo)) ? '' : `<div class="jn-pend"><details><summary>${jnEsc(x.titulo)}</summary><p>${jnEsc(x.texto)}${x.quem ? ' Quem: ' + jnEsc(x.quem) + '.' : ''}</p></details>${atual ? `<button type="button" class="jn-btn ghost" onclick="jnSugAcao('${e.data}', false, this, ${i})">Pôr nas tarefas</button>` : ''}</div>`).join('');
+  const mais = sec('Decidido', (e.decidido || []).length ? '<ol>' + e.decidido.map(li).join('') + '</ol>' : '') + sec('A caminho de julho', julho) + sec('Lá fora', fora);
   return `<article class="jn">
     <div class="jn-top">
       <div class="jn-name">Jornal do CFT</div><div class="jn-rule"></div>
-      <div class="jn-line">Nº ${jnEsc(e.numero)} · Ponte da Barca · ${jnEsc(dl)} · 3 min de leitura</div>
+      <div class="jn-line">Nº ${jnEsc(e.numero)} · ${jnEsc(dl)}</div>
       <h1>${jnEsc(e.manchete)}</h1>${e.lead ? `<p class="jn-lead">${jnEsc(e.lead)}</p>` : ''}
-      ${atual ? jnTerreno(e.data) + jnActs(e.data) : ''}
     </div>
     <div class="jn-body">
-      ${atual ? jnKpis() : ''}
-      ${sec('As notícias', news)}
+      ${sec('O que aconteceu', news)}
       ${jnSugestao(e)}
-      ${sec('Precisa de vocês', (e.pendentes || []).length ? '<ol>' + e.pendentes.map(li).join('') + '</ol>' : '')}
-      ${sec('Decidido', (e.decidido || []).length ? '<ol>' + e.decidido.map(li).join('') + '</ol>' : '')}
-      ${sec('A caminho de julho', julho)}
-      ${sec('Lá fora', fora)}
+      ${sec('Precisa de vocês', pend)}
+      ${mais ? `<details class="jn-mais"><summary>Decisões e preparação de julho</summary>${mais}</details>` : ''}
     </div></article>`;
 }
 async function renderJornal(force){
@@ -2673,10 +2711,10 @@ async function renderJornal(force){
     const ed = jnEdicoes(await loadJornal(force));
     if (!ed.length) { body.innerHTML = '<div class="card">Ainda não há edições.</div>'; if (sub) sub.textContent = '—'; return; }
     if (sub) sub.textContent = ed.length + (ed.length === 1 ? ' edição' : ' edições');
-    const old = ed.slice(1, 15).map(e => `<details><summary><b>${jnEsc(new Date(e.data + 'T12:00:00').toLocaleDateString('pt-PT', { day: 'numeric', month: 'short' }).replace('.', ''))}</b>${jnEsc(e.manchete || '')}</summary>${jnPaper(e, false)}</details>`).join('');
-    body.innerHTML = jnPaper(ed[0], true) + (old ? `<div class="jn-old"><div class="jn-old-t">Edições anteriores</div>${old}</div>` : '') +
-      `<div class="jn-old" style="text-align:center;font-size:12px;color:var(--mid-gray)">Nova edição todos os dias às 07:00 · <a href="#" onclick="renderJornal(true);return false;">atualizar</a></div>`;
-    marcarJornalVisto(ed[0].data);
+    const old = ed.slice(1, 5).map(e => `<details><summary><b>${jnEsc(new Date(e.data + 'T12:00:00').toLocaleDateString('pt-PT', { day: 'numeric', month: 'short' }).replace('.', ''))}</b>${jnEsc(e.manchete || '')}</summary>${jnPaper(e, false)}</details>`).join('');
+    body.innerHTML = jnPaper(ed[0], true) + (old ? `<details class="jn-old jn-ant"><summary>Edições anteriores</summary>${old}</details>` : '') +
+      `<div class="jn-old" style="text-align:center;font-size:12px;color:var(--mid-gray)">Nova edição à segunda-feira · <a href="#" onclick="renderJornal(true);return false;">atualizar</a></div>`;
+    marcarJornalVisto(ed[0].data); avisoJornalHoje();
     const b = document.getElementById('tc-jornal'); if (b) b.style.display = 'none';
   } catch(err) {
     body.innerHTML = '<div class="card">Não foi possível carregar o jornal (' + jnEsc(err.message) + ').</div>';
@@ -2692,16 +2730,54 @@ badgeJornal();
 const PLANO_MARK = 'plano';
 const PLANO_SEED = [{"t": "Analisar dashboard, site, questionário e números de 2026", "p": "2026-11-19", "d": "Claude", "n": "Conclusões nesta página", "f": true}, {"t": "Preços 2027: Natal 350 € até 24/12, 375 € até 31/3, 395 € depois; 315/335/355 € com desconto (10%)", "p": "2026-11-21", "d": "Tiago", "n": "Final a 20/11 (Tiago + Miguel). Externo 290. Publicado no site, regulamento, Form e Dashboard.", "f": true}, {"t": "Idades e vagas: 8 a 18 anos (nascidos 2009–2019; alargado a 14/12 a pedido dos treinadores), 60 vagas por semana", "p": "2026-11-21", "d": "Tiago", "n": "Decidido a 19/11. Grupos e quartos ficam com os treinadores", "f": true}, {"t": "Inscrições: página própria no camposft.com que envia para o Google Form", "p": "2026-11-21", "d": "Tiago", "n": "Decidido a 19/11. Dados caem no mesmo Sheet e o Dashboard não muda", "f": true}, {"t": "Dizer ao Claude onde está alojado o camposft.com e como se publica", "p": "2026-11-21", "d": "Tiago", "n": "Netlify, conta geral@camposft.com, projeto 'camposft'", "f": true}, {"t": "Form 2027 e Sheet \"CFT 2027 (Respostas)\" criados e testados", "p": "2026-11-21", "d": "Tiago + Claude", "n": "Inscrição de teste entrou no Sheet. Falta apagar a linha de teste.", "f": true}, {"t": "Criar o Sheet 2027 ligado ao Form e correr setupSheets", "p": "2026-11-24", "d": "Tiago", "n": "setupSheets e trigger instalados a 19/11", "f": true}, {"t": "Atualizar o Dashboard e o Apps Script para 2027 (preços, datas, Config, edição 5)", "p": "2026-11-24", "d": "Claude", "n": "Feito 20/11: 3 escalões (Natal 350/315 até 24/12, 375/335, 395/355), email automático, contador de clube. Tiago publicou a Nova versão.", "f": true}, {"t": "Email automático de confirmação de inscrição com valor a pagar, IBAN e próximos passos", "p": "2026-11-24", "d": "Claude", "n": "Ativo desde 20/11. Testado: email «Inscrição feita» chegou com valores, sinal e IBAN.", "f": true}, {"t": "Página de inscrição no site (design CFT) ligada ao Form 2027, com envio do comprovativo", "p": "2026-11-24", "d": "Claude", "n": "camposft.com/inscricao.html no ar; abre sozinha a 25/11 às 09:30", "f": true}, {"t": "Site camposft.com versão 2027 publicado (5ª edição, 2 semanas, 8–16 anos, 3 escalões de preço)", "p": "2026-11-25", "d": "Claude", "n": "Publicado a 19/11. FAQ ainda por fazer", "f": true}, {"t": "Email às famílias de 2026 (inscrições abertas)", "p": "2026-11-25", "d": "Tiago + Claude", "n": "Agendado no geral@ para quarta 25/11 às 10:00, 71 famílias em BCC. Texto aprovado pelo Tiago a 22/11.", "f": true}, {"t": "Confirmar pavilhão, alojamento, refeições e seguro para 11–24 jul", "p": "2026-11-26", "d": "Miguel", "n": "Pavilhão e datas (11–17 e 18–24/7) confirmados pelo Miguel a 20/11. Seguro: há apólice AP (franquia 50 €), a Cátia está a ver a nova apólice para 2027. Falta: alojamento e refeições.", "f": false}, {"t": "Decidir a campanha de Natal", "p": "2026-11-26", "d": "Tiago", "n": "Decidido 20/11: sem brinde; 350 € (315 € c/ desconto) só até 24/12; postal para os pais oferecerem; lembrete «últimos dias» a 18/12.", "f": true}, {"t": "Teste ponta a ponta: inscrição fictícia → Sheet → Dashboard → email", "p": "2026-11-26", "d": "Tiago + Claude", "n": "20/11: site → Sheet → Dashboard → email testado; linhas de teste apagadas.", "f": true}, {"t": "Mensagem de WhatsApp para os treinadores + post de abertura no Instagram", "p": "2026-11-27", "d": "Claude", "n": "Só WhatsApp aos treinadores (sem cartazes nem circulares aos clubes). Texto revisto a 22/11. Post de abertura agendado para sexta 27/11 às 21:00.", "f": true}, {"t": "Abrir inscrições", "p": "2026-11-25", "d": "Tiago", "n": "Abrem sozinhas a 25/11 às 09:30; email às famílias às 10:00; divulgação pública 27/11 às 21:00", "f": false}, {"t": "Rever finanças com os extratos bancários", "p": "2026-11-30", "d": "Tiago + Claude", "n": "Extratos jul–nov recebidos; a ser tratado na conversa «Finanças · Orçamento 2027» (orcamento-cft-2027-v2.xlsx). Falta jan–jun 2026.", "f": false}, {"t": "Rever as primeiras inscrições e pagamentos no Dashboard", "p": "2026-12-04", "d": "Tiago", "n": "", "f": false}, {"t": "Campanha de Natal: postal, posts e emails", "p": "2026-12-08", "d": "Tiago + Claude", "n": "Materiais prontos (postal, póster, post, story, textos). Falta o OK do Tiago para publicar/enviar.", "f": false}, {"t": "Ligação direta à Meta (API/MCP) para publicar, agendar e ver estatísticas", "p": "2026-12-15", "d": "Tiago + Claude", "n": "Depois de abrir as inscrições (25/11)", "f": false}, {"t": "Calendário de Instagram: 1 post por semana até julho", "p": "2027-01-15", "d": "Tiago + Claude", "n": "", "f": false}, {"t": "Ronda pelos clubes para grupos de 8+ atletas", "p": "2027-01-31", "d": "Tiago", "n": "Em 2026 os grupos chegaram só em maio–julho", "f": false}, {"t": "Lembrete do fim do desconto (email + Instagram)", "p": "2027-03-20", "d": "Claude", "n": "", "f": false}, {"t": "Rever o jantar com o fornecedor e reduzir deslocações entre espaços", "p": "2027-05-15", "d": "Miguel", "n": "", "f": false}, {"t": "Plano de treinos: noite mais intensa, torneios a meio da semana, condição física", "p": "2027-05-31", "d": "Tiago", "n": "Com o coordenador técnico", "f": false}, {"t": "Encomendar equipamentos", "p": "2027-05-31", "d": "Tiago", "n": "", "f": false}, {"t": "Aviso do prazo final de pagamento", "p": "2027-06-07", "d": "Tiago", "n": "Template já existe no Dashboard", "f": false}, {"t": "Pack de informação aos pais: horário, material, regras, contactos, quartos", "p": "2027-06-20", "d": "Claude", "n": "3 semanas antes", "f": false}, {"t": "Prazo final da 2ª prestação", "p": "2027-06-21", "d": "Tiago", "n": "Confirmado: resto até 21/6. Sem pagamento: aviso + 7 dias, depois inscrição anulada (regulamento).", "f": false}, {"t": "Questionário 2027 feito de raiz como página do camposft.com", "p": "2027-06-30", "d": "Claude", "n": "Piloto para inscrições no site em 2028", "f": false}, {"t": "Seguro, staff (treinadores + fisio) e distribuição de quartos fechados", "p": "2027-07-01", "d": "Miguel", "n": "", "f": false}, {"t": "Plano de comunicação durante o campo (stories diárias, mensagem aos pais)", "p": "2027-07-05", "d": "Tiago + Claude", "n": "", "f": false}, {"t": "Semana 1 do CFT 2027", "p": "2027-07-11", "d": "Tiago", "n": "11 a 17 de julho", "f": false}, {"t": "Semana 2 do CFT 2027", "p": "2027-07-18", "d": "Tiago", "n": "18 a 24 de julho", "f": false}, {"t": "Enviar o questionário de satisfação", "p": "2027-07-27", "d": "Tiago", "n": "", "f": false}, {"t": "Balanço financeiro e preços 2028", "p": "2027-09-15", "d": "Tiago", "n": "", "f": false}, {"t": "Construir inscrições diretas no site para 2028", "p": "2027-10-31", "d": "Claude", "n": "", "f": false}];
 let plShowAllDone = false;
+const plAbertos = { depois: false, claude: false };
 let plFlashId = null;      // tarefa acabada de mexer: fica destacada uns segundos
 let plFlashTimer = null;
 let plLoaded = false;     // true depois de dados frescos do servidor
 let plImporting = false;
+// Tarefas que se fecham sozinhas quando os dados mostram que estão feitas (nada é gravado:
+// é calculado ao abrir, igual para o Tiago e o Miguel). O título tem de ser igual ao do plano.
+// Devolvem { feito, quando, porque } ou { progresso }.
+const PLANO_AUTO = {
+  'Abrir inscrições': () => data.length ? { feito: true, quando: '2026-11-25', porque: 'as inscrições estão abertas' } : null,
+  'Confirmar pavilhão, alojamento, refeições e seguro para 11–24 jul': () => ({ feito: true, quando: '2026-12-14', porque: 'tudo confirmado a 14/12' }),
+  'Ligação direta à Meta (API/MCP) para publicar, agendar e ver estatísticas': () => ({ feito: true, quando: '2026-12-30', cancelada: true, porque: 'decidido não fazer; os posts continuam agendados pelo Chrome' }),
+  'Rever as primeiras inscrições e pagamentos no Dashboard': () => {
+    // «Primeiras» = as 10 primeiras, para não reabrir a cada inscrição nova.
+    const p = data.slice().sort((a, b) => (a.num || 9999) - (b.num || 9999)).slice(0, 10), c = p.filter(r => r.bank_confirmed_em).length;
+    if (p.length === 10 && c === 10) return { feito: true, quando: p.map(r => plDia(r.bank_confirmed_em)).sort().pop(), porque: 'as 10 primeiras estão confirmadas no banco' };
+    return p.length ? { progresso: `${c} de ${p.length} confirmadas no banco` } : null;
+  },
+  'Campanha de Natal: postal, posts e emails': () => plHoje() > '2026-12-31' ? { feito: true, quando: '2026-12-31', porque: 'a campanha acabou a 31/12' } : { progresso: 'fecha sozinha a 1 de janeiro', espera: true },
+  'Ronda pelos clubes para grupos de 8+ atletas': () => {
+    const c = {}; data.forEach(r => { if (r.clube && !/^sem clube$/i.test(r.clube)) c[r.clube] = (c[r.clube] || 0) + parseSems(r.semana).length; });
+    const m = Object.values(c).sort((a, b) => b - a)[0]; return m ? { progresso: `maior clube: ${m} ${m === 1 ? 'inscrição' : 'inscrições'} (desconto às 8)` } : null;
+  },
+  'Prazo final da 2ª prestação': () => {
+    const pagos = data.filter(r => !emFalta(r)).length;
+    if (data.length && plHoje() > '2027-06-21' && pagos === data.length) return { feito: true, quando: '2027-06-21', porque: 'está tudo pago' };
+    return data.length ? { progresso: `${pagos} de ${data.length} já pagaram tudo` } : null;
+  },
+  'Semana 1 do CFT 2027': () => plHoje() > '2027-07-17' ? { feito: true, quando: '2027-07-17', porque: 'a semana terminou' } : plHoje() >= '2027-07-11' ? { progresso: 'a decorrer', espera: true } : null,
+  'Semana 2 do CFT 2027': () => plHoje() > '2027-07-24' ? { feito: true, quando: '2027-07-24', porque: 'a semana terminou' } : plHoje() >= '2027-07-18' ? { progresso: 'a decorrer', espera: true } : null
+};
+function plDia(v){ const d = v ? new Date(v) : new Date(); return isNaN(d) ? '' : `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+function plHoje(){ return plDia(); }
 function plItems(){
   return (tarefasBackend || []).filter(t => t.id_atleta === PLANO_MARK).map(t => {
     let m = {}; try { m = JSON.parse(t.descricao || '{}') || {}; } catch (e) {}
-    return { id: t.id, titulo: t.titulo, prazo: m.prazo || '', dono: m.dono || '', nota: m.nota || '', feito: t.estado === 'resolvida', quando: t.resolvido_em || '', por: t.resolvido_por || '', criado: t.criado_em || '' };
+    const x = { id: t.id, titulo: t.titulo, prazo: m.prazo || '', dono: m.dono || '', nota: m.nota || '', feito: t.estado === 'resolvida', quando: t.resolvido_em || '', por: t.resolvido_por || '', criado: t.criado_em || '' };
+    const regra = !x.feito && edAno() === '2027' && temDados && Object.prototype.hasOwnProperty.call(PLANO_AUTO, x.titulo) ? PLANO_AUTO[x.titulo]() : null;
+    if (regra && regra.feito) Object.assign(x, { feito: true, auto: true, quando: regra.quando, porque: regra.porque, cancelada: !!regra.cancelada });
+    else if (regra) { x.progresso = regra.progresso; x.espera = !!regra.espera; }
+    return x;
   });
 }
+// Marcadas no momento da cópia do plano antigo: não têm data verdadeira.
+function plDaCopia(t){ return !!(t.criado && t.quando && !t.auto && (plDia(t.criado) === '2026-11-23' || PLANO_SEED.some(x => x.f && x.t === t.titulo)) && Math.abs(new Date(t.quando) - new Date(t.criado)) < 10 * 60000); }
+function plRecente(t, dias){ return !t.cancelada && !plDaCopia(t) && jnHa(t.quando, dias); }
+function plDoClaude(t){ return /^\s*claude\s*$/i.test(t.dono); }
+function plUrgente(t){ return !plDoClaude(t) && !t.espera && !!t.prazo && t.prazo <= plDia(Date.now() + 14 * 86400000); }
 function plFmt(iso){ if (!iso) return '—'; const [y,m,d] = iso.split('-').map(Number); return new Date(y, m-1, d).toLocaleDateString('pt-PT', { day:'numeric', month:'short' }).replace('.', ''); }
 function plQuem(email){
   const e = String(email || '').toLowerCase();
@@ -2711,15 +2787,14 @@ function plQuem(email){
 }
 function plWhen(v){ const d = v ? new Date(v) : null; return d && !isNaN(d) ? d.toLocaleDateString('pt-PT', { day:'numeric', month:'short' }).replace('.', '') : ''; }
 function plRow(t, hoje){
-  const late = !t.feito && t.prazo && t.prazo < hoje;
+  const late = !t.feito && !t.espera && t.prazo && t.prazo < hoje;
   // As que já vinham feitas do plano antigo foram marcadas no momento da cópia: não mostra essa data.
-  const marcadaNaCopia = t.criado && t.quando && Math.abs(new Date(t.quando) - new Date(t.criado)) < 10 * 60000;
-  const feitoTxt = t.feito && t.quando && !marcadaNaCopia ? `feito a ${plWhen(t.quando)}${t.por ? ' por ' + escHtml(plQuem(t.por)) : ''} · ` : '';
+  const feitoTxt = t.auto ? `<span class="pl-auto">${t.cancelada ? 'Cancelada' : 'Fechou sozinha'}</span> · ${escHtml(t.porque)}` : t.feito && t.quando && !plDaCopia(t) ? `feito a ${plWhen(t.quando)}${t.por ? ' por ' + escHtml(plQuem(t.por)) : ''} · ` : '';
   return `<div class="pl-item${t.feito ? ' done' : ''}${late ? ' late' : ''}${t.id === plFlashId ? ' pl-flash' : ''}" data-pl="${t.id}">
     <div class="pl-date">${plFmt(t.prazo)}</div>
     <div><div class="pl-t">${escHtml(t.titulo)}</div>
-      <div class="pl-m">${t.dono ? `<span class="pl-who">${escHtml(t.dono)}</span>` : ''}${late ? '<b style="color:#c0392b">em atraso</b> ' : ''}${feitoTxt}${escHtml(t.nota)}</div></div>
-    ${t.feito
+      <div class="pl-m curta" onclick="this.classList.toggle('curta')">${t.dono ? `<span class="pl-who">${escHtml(t.dono)}</span>` : ''}${late ? '<b style="color:#c0392b">em atraso</b> ' : ''}${t.progresso ? `<b>${escHtml(t.progresso)}</b>${t.nota ? ' · ' : ''}` : ''}${feitoTxt}${t.auto ? '' : escHtml(t.nota)}</div></div>
+    ${t.auto ? '<span></span>' : t.feito
       ? `<button class="pl-btn" onclick="plToggle('${t.id}', false, this)" title="Voltar a pôr por fazer">↺</button>`
       : `<button class="pl-btn" onclick="plToggle('${t.id}', true, this)" title="Marcar como feito">✓ Feito</button>`}
   </div>`;
@@ -2736,17 +2811,21 @@ function renderPlano(){
     if (plLoaded && edAno() === '2027' && !plImporting) plImport();
     return;
   }
-  const hoje = new Date().toISOString().slice(0, 10);
+  const hoje = plHoje();
   const todo = items.filter(t => !t.feito).sort((a, b) => (a.prazo || '9').localeCompare(b.prazo || '9'));
   const tsOf = t => { const d = t.quando ? new Date(t.quando).getTime() : 0; return isNaN(d) ? 0 : d; };
   const done = items.filter(t => t.feito).sort((a, b) => (tsOf(b) - tsOf(a)) || (b.prazo || '').localeCompare(a.prazo || ''));
-  const late = todo.filter(t => t.prazo && t.prazo < hoje).length;
+  const late = todo.filter(t => !t.espera && t.prazo && t.prazo < hoje).length;
+  const agora = todo.filter(plUrgente), claude = todo.filter(plDoClaude), depois = todo.filter(t => !plUrgente(t) && !plDoClaude(t));
+  const urg = agora.length;
+  [['tb-tarefas', 'on'], ['tc-plano', '']].forEach(([id, c]) => { const b = document.getElementById(id); if (!b) return; b.textContent = urg; if (c) b.classList.toggle(c, urg > 0); else b.style.display = urg ? '' : 'none'; });
   if (meta) meta.textContent = `${done.length} de ${items.length} feitas${late ? ' · ' + late + ' em atraso' : ''}`;
-  let doneShown = plShowAllDone ? done : done.slice(0, 8);
+  const grupo = (k, titulo, l) => l.length ? `<details class="pl-later" ${plAbertos[k] || l.some(t => t.id === plFlashId) ? 'open' : ''} ontoggle="plAbertos.${k}=this.open"><summary>${titulo} (${l.length})</summary>${l.map(t => plRow(t, hoje)).join('')}</details>` : '';
+  let doneShown = plShowAllDone ? done : done.slice(0, 5);
   if (plFlashId && !doneShown.some(t => t.id === plFlashId)) { const f = done.find(t => t.id === plFlashId); if (f) doneShown = [f].concat(doneShown); }
   host.innerHTML = `<div class="pl-cols">
-    <div class="pl-col"><div class="pl-col-h"><span>Por fazer</span><b>${todo.length}</b></div>
-      <div class="pl-list">${todo.map(t => plRow(t, hoje)).join('') || '<div class="pl-m" style="padding:12px 2px">Tudo feito 🎉</div>'}</div>
+    <div class="pl-col"><div class="pl-col-h"><span>Para agora</span><b>${agora.length}</b></div>
+      <div class="pl-list">${agora.map(t => plRow(t, hoje)).join('') || '<div class="pl-m" style="padding:12px 2px">✓ Nada em atraso nem para as próximas duas semanas.</div>'}${grupo('depois', 'Mais tarde', depois)}${grupo('claude', 'A cargo do Claude', claude)}</div>
       <form class="pl-form" onsubmit="plAdd(event)">
         <input id="pl-new-t" placeholder="Nova tarefa (ex.: encomendar medalhas)" required minlength="3">
         <input id="pl-new-d" type="date" required aria-label="Prazo">
@@ -2759,7 +2838,7 @@ function renderPlano(){
       ${done.length > doneShown.length ? `<button class="pl-more" onclick="plShowAllDone=true;renderPlano()">Ver as ${done.length} feitas</button>` : ''}
     </div>
   </div>`;
-  if (plFlashId) {
+  if (plFlashId && document.getElementById('panel-plano2027').classList.contains('active')) {
     const el = host.querySelector(`[data-pl="${plFlashId}"]`);
     if (el && el.scrollIntoView) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
@@ -2767,9 +2846,12 @@ function renderPlano(){
 function plFlash(id){
   plFlashId = id;
   clearTimeout(plFlashTimer);
-  plFlashTimer = setTimeout(() => { plFlashId = null; }, 6000);
+  plFlashTimer = setTimeout(() => { plFlashId = null; renderActionsMini(); }, 6000);
 }
+const plEmCurso = new Set();   // um duplo toque não pode marcar e desmarcar
 async function plToggle(id, feito, btn){
+  if (plEmCurso.has(id)) return;
+  plEmCurso.add(id);
   if (btn) btn.disabled = true;
   const t = (tarefasBackend || []).find(x => x.id === id);
   const antes = t ? { estado: t.estado, em: t.resolvido_em, por: t.resolvido_por } : null;
@@ -2779,9 +2861,10 @@ async function plToggle(id, feito, btn){
     t.resolvido_por = feito ? (document.getElementById('ab-user') || {}).textContent || '' : '';
   }
   plFlash(id);
-  renderPlano();
+  renderPlano(); renderActionsMini();
   try { await (feito ? Api.tarefa_resolve(id) : Api.tarefa_reopen(id)); toast(feito ? 'Marcado como feito' : 'Voltou a por fazer'); }
-  catch (e) { if (t && antes) { t.estado = antes.estado; t.resolvido_em = antes.em; t.resolvido_por = antes.por; } renderPlano(); toast('Não foi possível guardar: ' + e.message, true); }
+  catch (e) { if (t && antes) { t.estado = antes.estado; t.resolvido_em = antes.em; t.resolvido_por = antes.por; } renderPlano(); renderActionsMini(); toast('Não foi possível guardar: ' + e.message, true); }
+  finally { plEmCurso.delete(id); }
 }
 async function plAdd(ev){
   ev.preventDefault();
@@ -2791,8 +2874,8 @@ async function plAdd(ev){
   if (titulo.length < 3 || !prazo) return;
   try {
     const r = await Api.tarefa_create(titulo, JSON.stringify({ prazo, dono, nota: '' }), PLANO_MARK, '');
-    tarefasBackend = [{ id: r.id, titulo, descricao: JSON.stringify({ prazo, dono, nota: '' }), id_atleta: PLANO_MARK, estado: 'pendente' }].concat(tarefasBackend || []);
-    plFlash(r.id); renderPlano(); toast('Tarefa adicionada');
+    tarefasBackend = [{ id: r.id, titulo, descricao: JSON.stringify({ prazo, dono, nota: '' }), id_atleta: PLANO_MARK, estado: 'pendente', criado_em: new Date().toISOString() }].concat(tarefasBackend || []);
+    plFlash(r.id); renderPlano(); renderActionsMini(); toast('Tarefa adicionada');
   } catch (e) { toast('Não foi possível adicionar: ' + e.message, true); }
 }
 async function plImport(){
@@ -2803,6 +2886,7 @@ async function plImport(){
     // Volta a ler do servidor: se o outro admin já importou, não duplica.
     const all = await Api.getAll();
     if (all && all.tarefas) tarefasBackend = all.tarefas;
+    if (plItems().length >= PLANO_SEED.length) { renderPlano(); renderActionsMini(); return; }
     // Se já existir alguma tarefa do plano, só acrescenta as que faltam (retoma
     // uma cópia interrompida sem duplicar).
     const ja = new Set(plItems().map(t => t.titulo));
@@ -3002,7 +3086,7 @@ function renderWeeks(){
           <div class="week-name">Semana ${n}</div>
           <div class="week-dates">${dates[n]}</div>
         </div>
-        <div class="week-bar"><div class="week-bar-fill ${pct < 12 ? 'thin' : ''}" style="width:${pct}%; background:${wc[n]};">
+        <div class="week-bar"><div class="week-bar-fill ${pct < 22 ? 'thin' : ''}" style="width:${pct}%; background:${wc[n]};">
           <span class="pct-label">${pct}%</span>
         </div></div>
         <div class="week-num">${weekCounts[n]}<span class="of"> /${VAGAS_SEM}</span><span class="free">${livres} livres</span></div>
@@ -3283,6 +3367,10 @@ function getFilteredRows(){
 }
 
 function renderTable(){
+  // No telemóvel os filtros estão recolhidos: se houver algum ativo, mostra-os, para a lista não parecer incompleta.
+  const nF = ['filt-sem', 'filt-clube', 'filt-tipo', 'filt-pag'].filter(id => document.getElementById(id).value).length, bF = document.getElementById('btn-filtros');
+  bF.textContent = nF ? `Filtros (${nF})` : 'Filtros'; bF.classList.toggle('com-filtro', nF > 0);
+  if (nF) { bF.parentElement.classList.add('filtros-abertos'); bF.setAttribute('aria-expanded', 'true'); }
   const clubeSelect = document.getElementById('filt-clube');
   const currentVal = clubeSelect.value || clubePorRepor;
   clubeSelect.innerHTML = '<option value="">todos os clubes</option>' +
@@ -3374,18 +3462,18 @@ function renderTable(){
       chevronTitle = isExpanded ? 'Fechar painel' : 'Abrir painel · enviar email';
     }
     const chevron = `<span class="${chevronCls}" onclick="event.stopPropagation(); toggleAtletaExpand('${r.id}')" title="${escAttr(chevronTitle)}">${chevronGlyph}</span>`;
-    const dataRow = `<tr class="${isSel ? 'selected' : ''}${isExpanded ? ' parent-expanded' : ''} ${linhaAlerta(r)}" data-id="${r.id}">
+    const dataRow = `<tr class="${isSel ? 'selected' : ''}${isExpanded ? ' parent-expanded' : ''} ${linhaAlerta(r)}" data-id="${r.id}" onclick="if (innerWidth <= 720 && !event.target.closest('a,button,input,select,.copiavel,[data-copiar],[onclick]:not(tr)')) toggleAtletaExpand('${r.id}')">
       <td class="col-check"><span class="row-check ${isSel ? 'checked' : ''}" onclick="toggleRow('${r.id}')">${isSel ? '✓' : ''}</span></td>
       <td class="num-cell">${r.num != null ? String(r.num).padStart(2,'0') : '—'}</td>
       <td class="atleta"><div class="atleta-linha">
-        <div class="atleta-txt"><div class="atleta-name-row"><span class="atleta-name" onclick="openAtletaDetail('${r.id}')" title="Ver histórico do dinheiro">${escHtml(r.nome)}</span>${flags}${chevron}</div>
+        <div class="atleta-txt"><div class="atleta-name-row"><span class="atleta-name" onclick="event.stopPropagation(); innerWidth <= 720 ? toggleAtletaExpand('${r.id}') : openAtletaDetail('${r.id}')" title="Ver histórico do dinheiro">${escHtml(r.nome)}</span>${flags}${chevron}</div>
         <div class="atleta-encarregado" title="${escAttr((r.encarregado || 'Encarregado') + ' · útil para identificar transferências bancárias')}"><span class="enc-nome">${escHtml(r.encarregado || '')}</span>${(r._raw && r._raw.iban) ? `&nbsp;·&nbsp;<span class="atleta-iban" title="IBAN do encarregado (cópia ao clicar)" data-copiar="${escAttr(String(r._raw.iban).replace(/\s+/g, ''))}">${escHtml(String(r._raw.iban).replace(/\s+/g,'').slice(-4).padStart(4,'•'))}</span>` : ''}</div>
         </div><div class="atleta-icons">${contactBtns}${acts}</div>
       </div></td>
       <td class="clube">${escHtml(r.clube)}</td>
-      <td>${semBadge(r.semana)}</td>
+      <td class="c-sem">${semBadge(r.semana)}</td>
       <td><span class="badge ${r.tipo === 'Interno' ? 'b-int' : 'b-ext'}" style="cursor:pointer;" title="Carregar para alterar (Interno ↔ Externo)" onclick="openOpcao('${r.id}')">${r.tipo === 'Interno' ? 'int' : 'ext'}</span></td>
-      <td>${descCell}</td>
+      <td class="c-desc">${descCell}</td>
       <td class="devido col-num">${devidoCell}</td>
       <td class="pago col-num"><span class="pago-linha">${ocrBtn}${compLink}${valPagoCell}</span></td>
       <td class="falta col-num ${falta && falta > 0 ? 'red' : (falta === 0 ? 'green' : '')}">${falta == null ? '?' : falta === 0 ? '—' : fmt(falta)}</td>
@@ -3562,6 +3650,7 @@ function renderAtletaPanel(r, item, isResolved){
     <div class="email-panel-actions">
       ${sendBtn}
       ${waBtn}
+      <button type="button" class="trab-act so-tlm" onclick="openAtletaDetail('${r.id}')">Histórico do dinheiro</button>
     </div>
   </div>`;
   return `<tr class="row-expand" data-parent="${r.id}"><td colspan="11">
@@ -4671,7 +4760,7 @@ function bancoRenderAtleta(r){
   const ext = suggestedExtratoFile(r);
   const extLink = ext
     ? `<a href="${escAttr(ext.url)}" target="_blank" rel="noopener" class="trab-btn" title="Abrir extrato bancário do mês de inscrição">🗂 ${escHtml(ext.name)}${ext.hint ? ' (' + ext.hint + ')' : ''}</a>`
-    : '<span style="color:var(--mid-gray);font-size:11px;">sem extrato</span>';
+    : '';
   const tsLabel = r.ts ? new Date(r.ts).toLocaleDateString('pt-PT', { day:'2-digit', month:'2-digit', year:'2-digit' }) : '—';
   const semValor = !(Number(r.val_pago) > 0);
   const action = semValor
@@ -5592,6 +5681,17 @@ function renderTimeline(){
     ? `próximo · ${next.label.toLowerCase()} · ${_fmtDateShort(next.date)}`
     : 'todos os marcos passados';
 
+  const mini = document.getElementById('tl-mini');
+  if (mini) {
+    const depois = nextIdx >= 0 ? marcos[nextIdx + 1] : null, d = next ? daysUntil(next.date) : 0;
+    const aberta = mini.closest('.tl-card').classList.contains('aberta');
+    mini.innerHTML = `<div class="tlm-bar" aria-hidden="true">${marcos.map(m => `<i class="${m.date < today ? 'p' : (next && m.key === next.key ? 'n' : '')}"></i>`).join('')}</div>
+      ${next ? `<div class="tlm-nx"><span>${escHtml(next.label)}</span><b>${d === 0 ? 'hoje' : d === 1 ? 'amanhã' : 'em ' + d + ' dias'}</b></div>` : '<div class="tlm-nx"><span>A última semana já decorreu</span></div>'}
+      ${depois ? `<div class="tlm-dp">Depois: ${escHtml(depois.label.charAt(0).toLowerCase() + depois.label.slice(1))}, ${escHtml(_fmtDateShort(depois.date))}</div>` : ''}
+      ${next && next.cta ? `<button class="tl-cta" onclick="${next.cta.fn}()">${escHtml(next.cta.text)}</button>` : ''}
+      <button type="button" class="tf-all" aria-expanded="${aberta}" onclick="this.closest('.tl-card').classList.toggle('aberta'); renderTimeline();">${aberta ? 'Esconder as datas' : `Ver as ${N} datas`}</button>`;
+  }
+
   if (!nextEl) return;
   if (!next) {
     nextEl.className = 'tl-next done';
@@ -5729,48 +5829,81 @@ function renderActionsMini(){
   });
   if (primeiroClube && totalSemPromo > 0) {
     const ids = JSON.stringify(primeiroClube.ids);
-    rows.push(`<div class="actions-mini-row">
+    rows.push(`<div class="tf">
       <span class="am-icon promo">⊕</span>
-      <span class="am-text">Promover desconto · <b>${escHtml(primeiroClube.clube)}</b> (falta${primeiroClube.faltam === 1 ? '' : 'm'} ${primeiroClube.faltam}) — ${primeiroClube.ids.length} sem promo enviada</span>
+      <span class="tf-t">Promover desconto · <b>${escHtml(primeiroClube.clube)}</b> (falta${primeiroClube.faltam === 1 ? '' : 'm'} ${primeiroClube.faltam}) — ${primeiroClube.ids.length} sem promo enviada</span>
       <button class="am-cta primary" onclick='enviarPromoClube(${ids})'>✉ enviar</button>
     </div>`);
   }
 
-  // Linha 2: Pagamento em falta · sem contacto há > 7 dias
-  const reenviar = data.filter(semContactoPagamento);
+  // Tarefas que nascem dos dados: desaparecem sozinhas quando ficam tratadas.
+  const linha = (icone, cls, texto, nota, botao) => rows.push(`<div class="tf"><span class="am-icon ${cls}">${icone}</span><div><div class="tf-t">${texto}</div>${nota ? `<div class="tf-m">${nota}</div>` : ''}</div>${botao}</div>`);
+  const pl = (n, um, varios) => n === 1 ? um : varios;
   const porLer = data.filter(r => r.ativo && r.comprovativo_url && !(Number(r.val_pago) > 0) && !r.bank_confirmed_em);
-  if (porLer.length > 0) {
-    rows.push(`<div class="actions-mini-row">
-      <span class="am-icon warn">€</span>
-      <span class="am-text"><b>${porLer.length}</b> comprovativo${porLer.length === 1 ? '' : 's'} sem valor lido · ver e escrever o valor</span>
-      <button class="am-cta" onclick="showTab('banco');">ver pagamentos</button>
-    </div>`);
-  }
-  if (reenviar.length > 0) {
-    rows.push(`<div class="actions-mini-row">
-      <span class="am-icon warn">!</span>
-      <span class="am-text">Pagamento em falta · <b>${reenviar.length}</b> atleta${reenviar.length === 1 ? '' : 's'} sem contacto há &gt; 7 dias</span>
-      <button class="am-cta" data-lista data-pag="semcontacto">ver inscrições</button>
-    </div>`);
-  }
+  if (porLer.length) linha('€', 'warn', `Escrever o valor de <b>${porLer.length}</b> ${pl(porLer.length, 'comprovativo', 'comprovativos')}`, 'O valor não foi lido', '<button class="am-cta" onclick="abrirPorConfirmar();">Abrir</button>');
+  const porConfirmar = data.filter(porConfirmarNoBanco);
+  if (porConfirmar.length) linha('€', '', `Confirmar <b>${porConfirmar.length}</b> ${pl(porConfirmar.length, 'pagamento', 'pagamentos')} no banco`, `${data.length - porLer.length - porConfirmar.length > 0 ? `${data.filter(r => r.bank_confirmed_em).length} de ${data.length} inscrições já confirmadas` : 'Sai daqui quando confirmares'}`, '<button class="am-cta" onclick="abrirPorConfirmar();">Abrir</button>');
+  const reenviar = data.filter(semContactoPagamento);
+  if (reenviar.length) linha('!', 'warn', `Contactar <b>${reenviar.length}</b> ${pl(reenviar.length, 'família', 'famílias')} com pagamento em falta`, 'Sem contacto há mais de 7 dias', '<button class="am-cta" data-lista data-pag="semcontacto">Abrir</button>');
 
-  // Linha 3: Pagamentos por confirmar (val_pago > 0 mas valor_confirmado=false)
-  const porConfirmar = data.filter(r => r.ativo && r.val_pago > 0 && !r.valor_confirmado);
-  if (porConfirmar.length > 0) {
-    rows.push(`<div class="actions-mini-row">
-      <span class="am-icon">⚠</span>
-      <span class="am-text"><b>${porConfirmar.length}</b> pagamento${porConfirmar.length === 1 ? '' : 's'} por confirmar manualmente</span>
-      <button class="am-cta" data-lista data-pag="confirmar">ver inscrições</button>
-    </div>`);
-  }
+  const devolver = data.filter(r => paymentStatus(r).st === 'devolver');
+  if (devolver.length) linha('€', '', `Devolver dinheiro a <b>${devolver.length}</b> ${pl(devolver.length, 'família', 'famílias')}`, 'Pagaram a mais', '<button class="am-cta" data-lista data-pag="devolver">Abrir</button>');
 
-  if (rows.length === 0) {
-    body.innerHTML = '<div class="actions-mini-clean">✓ tudo limpo · hoje</div>';
-    if (meta) meta.textContent = '0 itens';
-    return;
+  // Tarefas do plano: em atraso ou para as próximas 2 semanas. As do Claude não entram aqui.
+  let rodape = '', topo = '', nPlano = 0;
+  if (edAno() === '2027') {
+    const itens = plItems(), hoje = plHoje(), eu = plQuem(Auth.email).toLowerCase(), minha = t => /^(tiago|miguel)$/.test(eu) && t.dono.toLowerCase().includes(eu) ? 0 : 1;
+    const perto = itens.filter(t => (!t.feito && plUrgente(t) && !(porConfirmar.length && t.titulo === 'Rever as primeiras inscrições e pagamentos no Dashboard')) || t.id === plFlashId).sort((x, y) => minha(x) - minha(y) || (x.prazo || '9').localeCompare(y.prazo || '9'));   // primeiro as de quem está a ver
+    const porFazer = perto.filter(t => !t.feito);
+    nPlano = porFazer.length;
+    let vis = perto.slice(0, 4);
+    const fl = perto.find(t => t.id === plFlashId); if (fl && !vis.includes(fl)) vis = vis.slice(0, 3).concat(fl);
+    vis.forEach(t => {
+      const dias = t.prazo ? Math.round((new Date(t.prazo + 'T12:00:00') - new Date(hoje + 'T12:00:00')) / 86400000) : null;
+      const quando = t.feito ? 'Feito. Toca outra vez para anular' : dias === null ? '' : dias < 0 ? `<span class="late">em atraso desde ${plFmt(t.prazo)}</span>` : dias === 0 ? 'hoje' : dias === 1 ? 'amanhã' : `até ${plFmt(t.prazo)}`;
+      rows.push(`<div class="tf${t.feito ? ' feita' : ''}" data-tf="${escAttr(t.id)}"><button type="button" class="tf-ok" aria-label="${t.feito ? 'Voltar a pôr por fazer' : 'Marcar como feito'}: ${escAttr(t.titulo)}" onclick="plToggle('${escAttr(t.id)}', ${!t.feito}, this)">✓</button><div><div class="tf-t">${escHtml(t.titulo)}</div><div class="tf-m">${[escHtml(t.dono), quando, t.progresso ? escHtml(t.progresso) : ''].filter(Boolean).join(' · ')}</div></div><span></span></div>`);
+    });
+    if (itens.length) {
+      const f = itens.filter(t => t.feito).length;
+      const semana = itens.filter(t => t.feito && plRecente(t, 7)).length;
+      topo = `<div class="tf-prog"><div class="tf-bar"><i style="width:${Math.round(f / itens.length * 100)}%"></i></div><span>${f} de ${itens.length} feitas${semana ? ` · ${semana} esta semana` : ''}</span></div>`;
+      const mostradas = vis.filter(t => !t.feito).length;
+      rodape = `<button type="button" class="tf-all" onclick="showTab('plano2027'); window.scrollTo(0,0);">${nPlano > mostradas ? `Mais ${nPlano - mostradas} para agora · ver todas` : 'Ver todas as tarefas'} →</button>`;
+    }
   }
-  body.innerHTML = rows.join('');
-  if (meta) meta.textContent = rows.length + ' ite' + (rows.length === 1 ? 'm' : 'ns');
+  body.innerHTML = topo + (rows.length ? rows.join('') : '<div class="actions-mini-clean">✓ Tudo em dia</div>') + '<div id="hj-jornal"></div>' + rodape;
+  if (meta) meta.textContent = '';
+  avisoJornalHoje();
+}
+// Um pagamento só deixa de estar por confirmar quando foi visto no extrato (igual ao separador Pagamentos).
+function porConfirmarNoBanco(r){ return !!r.ativo && Number(r.val_pago) > 0 && !r.bank_confirmed_em; }
+function abrirPorConfirmar(){ const f = document.getElementById('banco-filter'); if (f) f.value = 'pendente'; showTab('banco'); window.scrollTo(0, 0); }
+// O jornal da semana aparece no Hoje numa linha, só enquanto não for lido.
+async function avisoJornalHoje(){
+  try {
+    const e = edAno() === '2027' ? jnEdicoes(await loadJornal())[0] : null, h = document.getElementById('hj-jornal');
+    if (h) h.innerHTML = e && e.data > jornalVisto() ? `<button type="button" class="hj-jornal" onclick="showTab('jornal'); window.scrollTo(0,0);">Resumo da semana: ${jnEsc(e.manchete)} →</button>` : '';
+  } catch (err) {}
+}
+
+// ============ RESUMO DO HOJE (telemóvel e tablet) ============
+function renderResumo(){
+  const host = document.getElementById('hoje-resumo'); if (!host) return;
+  const pago = data.reduce((t, r) => t + (Number(r.val_pago) || 0), 0);
+  const falta = data.reduce((t, r) => t + (emFalta(r) ? paymentStatus(r).falta : 0), 0);
+  const novas = data.filter(r => jnHa(r.timestamp, 7)).length;
+  const ult = data.filter(r => r.timestamp).sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp)).slice(0, 3);
+  const quando = ts => { const d = -daysUntil(new Date(ts)); return d <= 0 ? 'hoje' : d === 1 ? 'ontem' : d < 7 ? `há ${d} dias` : _fmtDateShort(new Date(ts)); };
+  const prox = _cftMarcos().map(m => ({ m, d: daysUntil(m.date) })).find(x => x.d >= 0 && x.d <= 7);   // só quando está perto
+  host.innerHTML = `<div class="hr-top">
+      <button type="button" class="hr-n" data-lista><b>${data.length}</b><span>${data.length === 1 ? 'inscrito' : 'inscritos'}</span></button>
+      <button type="button" class="hr-n" data-lista><b>${novas ? '+' + novas : 0}</b><span>em 7 dias</span></button>
+      <button type="button" class="hr-n" onclick="showTab('banco'); window.scrollTo(0,0)"><b>${fmt(pago)}</b><span>recebido</span></button>
+      <button type="button" class="hr-n" data-lista data-pag="falta"><b>${fmt(falta)}</b><span>por receber</span></button>
+    </div>
+    ${prox ? `<div class="hr-prazo"><b>${prox.d === 0 ? 'Hoje' : prox.d === 1 ? 'Amanhã' : 'Em ' + prox.d + ' dias'}:</b> ${escHtml(prox.m.label.charAt(0).toLowerCase() + prox.m.label.slice(1))}</div>` : ''}
+    ${ult.length ? `<div class="hr-h">Últimas inscrições</div>${ult.map(r => `<button type="button" class="hr-row" onclick="irParaLista(); abrirAtletaNaLista('${escAttr(r.id)}')"><span><span class="hr-nome">${escHtml(r.nome)}</span><small>${escHtml(r.clube)} · semana ${parseSems(r.semana).join(' e ')}</small></span><time>${quando(r.timestamp)}</time></button>`).join('')}
+    <button type="button" class="hr-all" data-lista>Ver todas as inscrições →</button>` : '<div class="hr-h">Ainda não há inscrições.</div>'}`;
 }
 
 // Bulk envio de avisoPrazo a quem tem pagamento por concluir e não recebeu
@@ -6318,6 +6451,7 @@ function renderAll(){
   if (document.getElementById('panel-jornal') && document.getElementById('panel-jornal').classList.contains('active')) renderJornal();
   renderAppbar();
   renderTimeline();
+  renderResumo();
   renderActionsMini();
   renderWeeks();
   renderClubes();
@@ -6372,6 +6506,7 @@ Auth.onChange((token, email) => {
   // 1. Render instantâneo a partir do cache local (se existir e for recente)
   const cached = Api.getCachedSync();
   if (cached) {
+    tarefasBackend = cached.tarefas || [];
     dataAll = cached.atletas;
     data = dataAll.filter(a => a.ativo);
     historicoBackend = cached.historico;
@@ -7024,6 +7159,7 @@ function setEdicao(ano){
     const cached = Api.getCachedSync();
     dataAll = cached ? cached.atletas : []; data = dataAll.filter(a => a.ativo);
     if (cached) { historicoBackend = cached.historico; emailsBackend = cached.emails; configBackend = cached.config; }
+    tarefasBackend = cached ? (cached.tarefas || []) : []; plLoaded = false;   // sem isto, o plano de uma edição passava para a outra
     // Filtros e seleção são de uma edição só: não passam para a outra.
     selected.clear(); expandedAtletas.clear(); clubePorRepor = '';
     VISTA_FILTROS.forEach(id => { document.getElementById(id).value = ''; });
@@ -7040,7 +7176,7 @@ function setEdicao(ano){
   showTab('overview');
 }
 // O chip «Conta» abre o Plano e prazos, onde está o saldo editável.
-function goBancoReal(){ setEdicao('2027'); showTab('plano2027'); closeSide(); }
+function goBancoReal(){ setEdicao('2027'); showTab('plano2027'); closeSide(); const k = document.getElementById('p27-kpis'); if (k && matchMedia('(max-width:720px)').matches) k.scrollIntoView({ block: 'center' }); }
 
 // ============ BANCO · saldo real partilhado (chip no nav + Plano 2027) ============
 // Fonte: extrato NovoBanco (APDFE). Atualizar à mão quando houver movimentos.

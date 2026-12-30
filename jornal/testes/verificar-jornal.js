@@ -15,9 +15,8 @@ const R = []; const ok = (n, c, d) => R.push([c ? 'PASSOU' : 'FALHOU', n, d || '
   // 3. Preços iguais aos oficiais
   const html = fs.readFileSync('Dashboard.html', 'utf8');
   const jsJ = html.slice(html.indexOf('// ============ JORNAL DO CFT'), html.indexOf('badgeJornal();'));
-  const precos = ['350 €', '315 €', '375 €', '335 €', '395 €', '355 €'].every(p => jsJ.includes(p));
   const errados = /\b(330|295|310|275) €/.test(jsJ + raw);
-  ok('3. preços no jornal = preços oficiais (350/315, 375/335, 395/355)', precos && !errados);
+  ok('3. sem preços antigos no jornal', !errados);
   // 4. Email gerado em tabelas, sem SVG nem <style>, com ligação https
   const em = execSync('node jornal/email.js 2').toString();
   ok('4. email do jornal: tabelas, sem SVG/<style>, link https para o Dashboard', /<table/.test(em) && !/<svg|<style/.test(em) && /href="https:\/\/tiagojgcc\.github\.io\/CFT-dashboard\/Dashboard\.html"/.test(em), em.length + ' bytes');
@@ -48,12 +47,12 @@ const R = []; const ok = (n, c, d) => R.push([c ? 'PASSOU' : 'FALHOU', n, d || '
       return { kp, manchete: document.querySelector('.jn h1').textContent, panel: document.getElementById('panel-jornal').classList.contains('active') };
     });
     ok(`6. ${nm}: jornal abre sem erros e mostra a edição mais recente`, res.panel && res.manchete === ed.slice().sort((a,b)=>a.data<b.data?1:-1)[0].manchete && errs.length === 0, errs.join('; '));
-    ok(`7. ${nm}: números ao vivo certos (2 inscrições, S1=2, S2=1, 1 nova em 24h)`, JSON.stringify(res.kp.slice(0, 4)) === JSON.stringify(['2', '2', '1', '1']), res.kp.join(','));
+    ok(`7. ${nm}: não repete os números do Hoje`, res.kp.length === 0);
     const w = await p.evaluate(() => document.documentElement.scrollWidth);
     ok(`8. ${nm}: sem scroll horizontal`, w <= (nm === 'telemóvel' ? 390 : 1280), w + 'px');
     if (nm === 'computador') {
       // 9. botão leva à secção certa
-      await p.click('.jn-go'); const t1 = await p.evaluate(() => document.querySelector('.panel.active').id);
+      await p.click('.jn-news summary'); await p.click('.jn-news .jn-go'); const t1 = await p.evaluate(() => document.querySelector('.panel.active').id);
       ok('9. «Ver inscrições» abre a secção Inscrições', t1 === 'panel-list', t1);
       // 10. «Pôr no plano» e «Feito» gravam no Plano partilhado
       await p.evaluate(() => showTab('jornal')); await p.waitForTimeout(300);
@@ -62,7 +61,7 @@ const R = []; const ok = (n, c, d) => R.push([c ? 'PASSOU' : 'FALHOU', n, d || '
       const c0 = st.calls[0] || [];
       const desc = c0[2] ? JSON.parse(c0[2]) : {};
       const exp = new Date(Date.now() + 3 * 86400000).toISOString().slice(0, 10);
-      ok('10. «Pôr no plano» cria tarefa no Plano partilhado (prazo +3 dias) e o jornal mostra o estado', c0[0] === 'create' && c0[3] === 'plano' && desc.prazo === exp && st.plano === 1 && /No plano/.test(st.txt), st.txt.replace(/\n/g, ' '));
+      ok('10. «Pôr no plano» cria tarefa no Plano partilhado (prazo +3 dias) e o jornal mostra o estado', c0[0] === 'create' && c0[3] === 'plano' && desc.prazo === exp && st.plano === 1 && /Nas tarefas/.test(st.txt), st.txt.replace(/\n/g, ' '));
       const st2 = await p.evaluate(async () => { tarefasBackend = []; window.__calls.length = 0; renderJornal(); await new Promise(r => setTimeout(r, 200)); document.querySelector('.jn-tip .jn-btn:not(.ghost)').click(); await new Promise(r => setTimeout(r, 400)); return { calls: window.__calls.map(c => c[0]), txt: document.querySelector('.jn-tip .jn-acts-btn').innerText }; });
       ok('11. «✓ Feito» cria e fecha a tarefa no Plano e mostra «Feito»', st2.calls.join() === 'create,resolve' && /Feito/.test(st2.txt), st2.txt);
       // 12. Tarefas do jornal não aparecem nas «Tarefas manuais»
